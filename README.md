@@ -1,0 +1,402 @@
+# LIFT
+
+**A revenue-recovery agent that reports what it caused, not what it collected.**
+
+Razorpay AI Buildathon · Track 03, AI Revenue Recovery
+
+---
+
+## The number, and the number under it
+
+Seed 4242. 400 subscription payments that failed. A randomly chosen 34.5% of
+them were left completely alone.
+
+```
+                        n      recovered        by value      gross        spent
+control (untouched)   138          29.0%           19.5%    ₹17,560         ₹728
+treatment (the agent) 262          57.3%           61.0%  ₹1,37,800         ₹931
+
+  lift by count      +28.3pp   95% CI +18.6pp to +37.9pp
+  lift by value      +41.5pp   95% CI +29.7pp to +52.9pp
+
+  gross recovered    ₹1,37,800   what a dunning tool would invoice for
+  of which unearned      32.0%   the control arm collected this without us
+  net lift             ₹81,835   caused, less what acting cost, less the billing that walked
+```
+
+**Nearly a third of gross recovery is revenue that arrived anyway.** Every
+vendor in this category reports the gross figure and calls it attribution. The
+published baseline for businesses running *no* dunning automation at all is
+20–31%, and Stripe Smart Retries audits at 25–35% — so a large part of what any
+tool claims is money that was coming regardless. Nobody subtracts it.
+
+Subtracting it is the whole project.
+
+```bash
+npm install && npm test && npm run batch
+```
+
+110 tests, about 13 seconds, no network, no API key, no runtime dependencies.
+
+---
+
+## Is the estimator honest
+
+A hold-out arm is an *estimate* of what was caused. Because this world is
+synthetic, every record can also be run down both branches, which gives the
+exact counterfactual per record. A real merchant can never do that.
+
+So the question is whether the estimator tells the truth about a truth it
+cannot see:
+
+```
+                  oracle, per record    hold-out estimate    95% interval
+lift by count               +25.3pp              +28.3pp    +18.6pp to +37.9pp
+lift by value               +34.7pp              +41.5pp    +29.7pp to +52.9pp
+```
+
+The truth falls inside the interval. This is asserted as a test, not merely
+printed — `the reported interval contains the truth` in `lib/run.test.ts`. The
+oracle is the part that stays in the simulation. The estimator is the part that
+transfers to a real merchant, and it has been shown to be honest about a fact it
+was denied.
+
+---
+
+## The result worth arguing with
+
+The same 400 records, run under three policies. Not an experiment — a simulation
+can run one population three ways and a merchant cannot — but it is the only way
+to show what the gates are for.
+
+`greedy` is not a straw man. It is the policy you get when the objective is
+"recover more" and nothing else is written down: re-present every day, message
+every day, never stop.
+
+```
+policy      recovered      spent      walked            net caused   refused by gates
+control         26.8%     ₹2,100      0 (₹0)              ₹-2,100                  0
+planner         61.5%     ₹1,381      4 (₹10,996)         ₹97,222                  0
+greedy          39.1%     ₹3,220    129 (₹1,07,121)      ₹-71,529              3,534
+```
+
+**The agent that maximises recovery recovers less.** Greedy spends all three
+NPCI retries by day four, before most blocking conditions have cleared, and
+chases people until they stop listening — at which point nothing recovers them.
+It destroys ₹71,529.
+
+---
+
+## How it works
+
+A failed recurring debit is not one problem. It is seven, they are invisible in
+the decline code, and the right action differs for each.
+
+### 1. The control arm is not an empty arm
+
+A cleared condition is not a recovered payment. The salary lands and nothing
+happens, because nobody re-presented the debit. Money moves when **both** are
+true: the block lifts, *and* something re-presents on or after that day.
+
+So the control arm is the rail's own schedule — days 1, 3 and 7, being the one
+execution attempt plus the three retries NPCI permits per mandate, spaced the
+way published dunning guidance recommends when nothing is known about the
+customer. That is what any claimed recovery has to beat.
+
+### 2. Diagnosis is counted, not prompted
+
+Seven hidden causes, deliberately many-to-many with the decline codes. An
+expired card under an e-mandate reports `CARD_EXPIRED`, but the mandate died
+with it. An issuer timing out on a balance check reports `ISSUER_UNAVAILABLE`,
+so "the rail was down" and "there was no money" share a wire message.
+
+The posterior is a naive-Bayes count over evidence a merchant actually holds:
+rail, decline codes, tenure, prior recovered failures, and a survival term — a
+retry that failed on day *d* says the block had not lifted by day *d*.
+
+Fitted on seed 101, reported on seed 909, which it has never seen:
+
+```
+top-cause accuracy            72.5%     (majority-class baseline 43.3%)
+expected calibration error     2.25%
+```
+
+Calibration is the property that matters. A number that is merely *ranked*
+correctly cannot be multiplied by a rupee amount; one that is calibrated can.
+When this says seventy per cent it is right about seventy per cent of the time,
+and that is what makes the next step arithmetic instead of vibes.
+
+### 3. The schedule is a dynamic program, not a heuristic
+
+There are three retries, ever. Spending one on day 1 against a thin balance
+whose salary lands on the 22nd is not a wasted API call — it is a retry that is
+no longer available on the 22nd. A fixed schedule cannot represent that thought.
+
+So the action is the solution to a finite-horizon dynamic program over
+`(day, retries left, contacts left, last failure, contact cooldown)`, re-solved
+as belief updates. Belief at any node is **exact**, not approximated: "a retry
+failed on day *d*" is precisely the survival term, so the posterior is the
+day-zero prior reweighted by survival and by one factor of `(1 − respond)` per
+ignored ask.
+
+### 4. The payday is where the lift comes from
+
+The largest cause is a thin balance, at 43.6% of the batch. A thin balance is
+not a permanent condition; it is a wait, and the length of the wait is a date
+the merchant does not hold.
+
+What the merchant *can* see is the day of the month on which this customer's
+previous failures were eventually paid — they watched the money arrive. About
+45% of thin-balance customers have at least one such observation. That becomes a
+posterior over their salary date, and that replaces the population clearing
+curve with the customer's own.
+
+One real record, from the run:
+
+```
+THIN_BALANCE  ₹149  block lifts d10  knows payday: 3rd   →   d9 re-present, d10 re-present
+```
+
+It waits nine days doing nothing and strikes on the day the balance lands. The
+default 1/3/7 schedule misses that record entirely.
+
+### 5. Silence is the only handle on churn
+
+Silent churn is 6.8% of the batch and its day-zero recall is **0.6%**. It is
+genuinely invisible in a decline code: it arrives wearing the costume of every
+soft failure.
+
+It cannot be diagnosed, only elicited. Each correctly targeted ask that goes
+unanswered is evidence against every cause that would have produced a reply:
+
+```
+                          churn recall    churn precision
+day 0, nothing asked              0.8%              64.3%
+day 7, two asks ignored          34.2%              27.8%
+day 18, four asks ignored        51.9%              21.9%
+```
+
+Recall climbs and precision collapses. At the point the agent can find half the
+churners it is wrong about four in five of the people it names — **which is why
+the stopping rule is an expected-value calculation and not a churn detector.**
+Churn belief is one term in the arithmetic, never a switch.
+
+---
+
+## Where the model is, and where it deliberately is not
+
+Two jobs. Neither is a decision.
+
+**Writing to the customer.** The model drafts; `check()` in `lib/message.ts`
+decides whether the draft may be sent. Six clauses, each preventing a failure a
+model actually commits:
+
+- every digit in the message must come from the amount we supplied — this one
+  clause catches invented deadlines, invented order numbers and invented
+  balances;
+- exactly one link placeholder, never zero and never two;
+- the amount stated exactly as given;
+- under 320 characters;
+- no threat register — legal action, credit scores, "urgent", "immediately". A
+  model asked to write about an overdue payment reaches for this unprompted,
+  and the RBI Fair Practices Code forbids it.
+
+A draft failing any clause is discarded for a template. Every template passes
+the same editor, pinned by a test across each kind, language and amount, so the
+worst message this system can send is a correct dull one.
+
+**Reading replies.** Contested, so both were built and both are scored on 39
+hand-written English/Hinglish replies. A keyword matcher gets **76.9%**, with a
+test pinning it above 70% so nobody can quietly weaken the baseline to flatter
+the model. `npm run replies` prints the comparison; whichever wins is what runs.
+
+The validator is stricter than the classifier. A promise to pay on the 7th is
+accepted only if the customer literally wrote a 7 — no inference. Below 0.55
+confidence the reading is discarded and it goes to a person.
+
+**And where it is not.** Diagnosis is a calibrated posterior. Scheduling is a
+dynamic program. Both were candidates for a model and both are better as
+arithmetic, because arithmetic can be calibrated and a model's stated confidence
+answers to nothing.
+
+### The claim this project will not make
+
+The measured batch uses templates, not model drafts.
+
+The simulated customer does not read. Whether they respond is drawn from the
+cause of their failure, not the wording of the message. This project therefore
+**cannot** measure whether better copy recovers more money, and any figure
+saying so would be an artefact of a probability I chose and then rediscovered.
+
+The model earns its place on the two things that can be checked. That is a
+smaller claim than "AI improves recovery by n%", and it is one that holds.
+
+---
+
+## The gates
+
+Ordinary code, no model anywhere near it, each rule carrying its source. Every
+refusal in the ledger names both.
+
+| rule | what it says | source |
+|---|---|---|
+| `npci_retry_budget` | one execution attempt plus at most three retries per mandate | NPCI UPI Autopay retry rules |
+| `autopay_window` | debits processed before 10:00, 13:00–17:00, after 21:30 only | NPCI non-peak processing windows |
+| `pre_debit_notice` | notification at least 24 hours before the debit | RBI Digital Payments — E-Mandate Framework, 2026 |
+| `afa_ceiling` | above ₹15,000 needs AFA; ₹1,00,000 for insurance, mutual funds, credit-card bills | same |
+| `contact_hours` | nothing before 08:00 or after 19:00 | RBI Fair Practices Code, recovery agent conduct |
+| `contact_spacing` | at least three days between messages | FPC forbids harassment without setting a number; this one is ours and is stated as ours |
+| `contact_ceiling` | contacts to one customer in one cycle are capped | same |
+| `idempotent` | the same action never runs twice on the same record on the same day | a duplicated debit is a refund and an apology |
+| `horizon`, `stopped` | fixed before the run; a stopping rule you can reverse is not one |  |
+
+Two things make these controls rather than paragraphs in a prompt. Responsibility
+for an outsourced recovery agent sits with the regulated entity, so "the model
+agreed not to" is not a defence. And a refused action is *evidence*: it produces
+a ledger line naming the rule and where it comes from.
+
+Every rule has a test proving it **refuses**, and the coverage check compares
+the rule registry against the table of refusal cases — so a rule added without
+one fails the build rather than shipping unexercised.
+
+---
+
+## What is fitted, and on what
+
+Three parameters were chosen by looking at data. All three are declared, and
+none was tuned on the batch the headline comes from.
+
+**Cause prevalence** was fitted so the untouched control arm reproduces the
+published no-automation benchmark. It lands at 29.1% by count and 29.0% by
+value against a 20–31% band. This is legitimate calibration and it is also the
+single assumption every number here rests on. `npm run calibrate`.
+
+**The diagnosis model** is fitted on seed 101 (60,000 records) and reported on
+seed 909. `npm run calibration`.
+
+**The contact shadow price** was swept on tuning seed 777 over 1,200 records and
+never on 4242. `npm run sensitivity`:
+
+```
+₹0        net -₹73,025    3,689 messages, 384 customers alienated
+₹320      net ₹2,14,112     281 messages,  24 alienated   ← chosen
+₹1,280+   net ₹1,88,314       0 messages,   0 alienated
+```
+
+Two things there matter more than the optimum. Priced at zero, the agent is
+**net negative** — making contact expensive to itself is what makes it work at
+all. And past ₹1,280 it stops messaging entirely and becomes a retry-only agent
+still worth ₹1,88,314, so **the entire case for contacting anybody is the
+₹25,798 between that floor and the peak: about 14%.** That is a good deal
+smaller than the gross figure a dunning vendor puts on a slide.
+
+---
+
+## Limits
+
+- **It is a simulation.** The world is a model I built, calibrated to published
+  Indian payment figures, and it is not a market. The estimator is the part
+  designed to transfer; the numbers are about this world.
+- **The prevalence table is fitted to hit a published band.** Stated above,
+  stated in `lib/world.ts`, and it is the load-bearing assumption.
+- **The 21-day horizon structurally cannot recover** a customer whose payday
+  falls more than 21 days after the failure. Widening it would recover them and
+  would move every number here, so the horizon is fixed before the run rather
+  than chosen afterwards. There is a test for this.
+- **Alienated customers are costed at one billing cycle each.** A floor, not an
+  estimate — a subscriber who leaves takes every future cycle with them.
+  Understating it flatters the agent least.
+- **The planner's model of the world is not the world's.** It prices a reminder
+  as working 12% of the time; the world only lets a reminder work on someone who
+  already has the money. That misspecification is real and is not corrected for.
+- **No Razorpay API is wired yet.** Test-mode orders, subscriptions, the
+  test-charge failure path and a live webhook receiver are the next step, and
+  the ledger is shaped for them.
+- **No model has been scored on the reply set yet.** Without a key,
+  `npm run replies` scores the offline stub and says so in as many words.
+
+---
+
+## Running it
+
+```bash
+npm install
+npm test              # 110 tests, offline, no keys
+npm run batch         # the headline run, seed 4242
+npm run report        # writes report.html — one file, no server needed
+npm run view          # or serve it at localhost:4242
+
+npm run calibrate     # does the control arm match the published benchmark
+npm run calibration   # diagnosis accuracy and calibration, held out
+npm run sensitivity   # the contact-price sweep, on the tuning seed
+npm run replies       # keyword matcher vs model, on labelled replies
+npm run probe         # what the planner decides, grouped by what was really wrong
+npm run rules         # every gate and its source
+npm run train         # refit the diagnosis model
+```
+
+Optional, and free: set `GROQ_API_KEY` (30 requests a minute, 14,400 a day, no
+card) or `GEMINI_API_KEY`. Every response is cached to disk **and committed**,
+so `npm run batch` replays real model answers with no key, no network and no
+cost.
+
+---
+
+## Layout
+
+```
+lib/
+  types.ts       the domain, split into what a merchant sees and what is true
+  world.ts       seven causes, their prevalence, and the sources for each constant
+  generate.ts    draws a batch and the truth underneath it
+  outcome.ts     the physics: a block lifting is not a payment arriving
+  learn.ts       fits the diagnosis model on labelled history
+  diagnose.ts    the calibrated posterior. No model involved
+  payday.ts      this customer's salary date, from the days they paid before
+  plan.ts        the dynamic program
+  gates.ts       nine rules, each with its source
+  policy.ts      what may be proposed, and the state a gate needs
+  ledger.ts      every decision, allowed or refused, with the reasoning
+  run.ts         the loop; all three policies through the same gates
+  measure.ts     gross, lift, net, and the oracle check
+  llm.ts         provider, PII guard, committed disk cache
+  message.ts     the model drafts, the editor decides
+  reply.ts       typed readings, validated harder than they are classified
+```
+
+`lib/boundary.test.ts` enforces the one rule the whole measurement rests on:
+nothing on the agent side may read the hidden state. The allowlist is inverted —
+a file added tomorrow is on the agent side by default and fails until somebody
+decides otherwise in a diff, with a stated reason.
+
+---
+
+## What broke
+
+[`DECISIONS.md`](DECISIONS.md) is the log, written as it happened. The short
+version of the ones that changed the design:
+
+- **The control arm was wrong for a day.** `selfHealDay` treated a cleared
+  condition as a recovered payment. Fixing it turned the project from a
+  curiosity into a mechanism.
+- **Three planner tests failed and the agent was right in all three**, including
+  refusing to hold a retry for a payday beyond the horizon — which is now a
+  test documenting a real limitation.
+- **The same cost was counted twice**, as both the planner's price for a message
+  and a ledger line. Splitting it moved the tuned optimum and turned the
+  free-contact case from merely poor to net negative.
+- **The anti-hallucination check was discarding real promises.** `\b15\b` does
+  not match "the 15th", so the guard against invented dates was also throwing
+  away the most common form of the one reading that changes the plan.
+- **Greedy quietly became the control policy.** A refactor put a null check
+  first; greedy has no planner, so it fell through. Nothing looked wrong except
+  one test that pinned an effect rather than an implementation.
+
+---
+
+## Prior work
+
+[BATCH](https://batchscan.vercel.app) — 36,000 lines, 972 tests, a food-label
+scanner built on the same discipline: show the source for every claim, never
+present a composite without its components, state uncertainty rather than
+hiding it, and never let an absence of evidence read as a pass.

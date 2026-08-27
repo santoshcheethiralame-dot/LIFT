@@ -15,7 +15,8 @@
     "replies": "tsx scripts/replies.ts",
     "message": "tsx scripts/message-demo.ts",
     "report": "tsx scripts/report.ts",
-    "view": "tsx scripts/serve.ts"
+    "view": "tsx scripts/serve.ts",
+    "calibrate": "tsx scripts/calibrate.ts"
   },
   "devDependencies": {
     "@types/node": "^20",
