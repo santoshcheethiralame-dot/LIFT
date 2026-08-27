@@ -60,11 +60,13 @@ function drawLatent(
   r: () => number,
   cause: Cause,
   failureDayOfMonth: number,
+  drift: Drift | undefined,
 ): Latent {
   const profile = profileFor(cause);
+  const hazardScale = drift?.hazard ?? 1;
   const hazardDay = firstHazardDay(
     r,
-    [profile.clearHazardPerDay],
+    [Math.min(1, profile.clearHazardPerDay * hazardScale)],
     HORIZON_DAYS,
   );
 
@@ -72,7 +74,8 @@ function drawLatent(
   let clears = hazardDay;
 
   if (cause === 'THIN_BALANCE') {
-    payday = weighted(r, PAYDAY_WEIGHTS);
+    const drawn = weighted(r, PAYDAY_WEIGHTS);
+    payday = ((drawn - 1 + (drift?.paydayShift ?? 0) + 30) % 30) + 1;
     const wait = daysUntilPayday(failureDayOfMonth, payday);
     // Money lands, and then takes a day or so to still be there.
     const settled = wait + intBetween(r, 0, 1);
@@ -150,14 +153,51 @@ function drawObservable(
   };
 }
 
+/**
+ * A world that is not the world the model was fitted on.
+ *
+ * Every diagnosis figure in this project is measured on a held-out *seed* from
+ * the same generator, which controls for sampling and controls for nothing
+ * else. A real merchant's population differs from the one you trained on in
+ * ways no reshuffle reproduces: a different customer mix, a stickier rail, a
+ * payroll calendar that is not yours.
+ *
+ * So the parameters can be moved and the whole thing re-run against a world it
+ * was never shown. What survives that is the part worth believing.
+ */
+export type Drift = {
+  /** Multipliers on each cause's share, renormalised afterwards. */
+  prevalence?: Partial<Record<Cause, number>>;
+  /** Scales every self-clearing hazard. Below 1 is a world that stays broken. */
+  hazard?: number;
+  /** Shifts every salary date, for a population paid on a different calendar. */
+  paydayShift?: number;
+};
+
 export type GenerateOptions = {
   seed: number;
   count: number;
+  /** Move the world away from the one the model was fitted on. */
+  drift?: Drift;
   /** First day of the month failures are spread across. Fixed, never "now". */
   monthStartIso?: string;
   /** Share assigned to the untouched control arm. */
   controlShare?: number;
 };
+
+/** Prevalence with the drift multipliers applied and renormalised. */
+function driftedPrevalence(
+  rail: Rail,
+  drift: Drift | undefined,
+): readonly (readonly [Cause, number])[] {
+  const base = prevalenceTable(rail);
+  if (!drift?.prevalence) return base;
+  const scaled = base.map(
+    ([cause, w]) => [cause, w * (drift.prevalence?.[cause] ?? 1)] as const,
+  );
+  const total = scaled.reduce((s, [, w]) => s + w, 0);
+  return total <= 0 ? base : scaled.map(([cause, w]) => [cause, w / total] as const);
+}
 
 export function generateBatch(opts: GenerateOptions): Batch {
   const { seed, count } = opts;
@@ -172,7 +212,7 @@ export function generateBatch(opts: GenerateOptions): Batch {
   for (let i = 0; i < count; i++) {
     const id = `atr_${String(seed).padStart(4, '0')}${String(i).padStart(6, '0')}`;
     const rail = weighted(r, RAILS);
-    const cause = weighted(r, prevalenceTable(rail));
+    const cause = weighted(r, driftedPrevalence(rail, opts.drift));
 
     // Failures are spread across a billing month, which is what makes the
     // payday model bite: the same cause is a three-day wait or a nineteen-day
@@ -184,7 +224,7 @@ export function generateBatch(opts: GenerateOptions): Batch {
 
     // Latent first: what the customer's payday is decides what the merchant
     // saw the last time this happened.
-    const latent = drawLatent(r, cause, failureDayOfMonth);
+    const latent = drawLatent(r, cause, failureDayOfMonth, opts.drift);
     records.push({
       observable: drawObservable(r, id, rail, cause, failureIso, latent),
       latent,

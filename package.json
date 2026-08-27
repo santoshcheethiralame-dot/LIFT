@@ -20,7 +20,8 @@
     "webhook": "tsx scripts/webhook.ts",
     "codes": "tsx scripts/codes.ts",
     "stability": "tsx scripts/stability.ts",
-    "silence": "tsx scripts/silence.ts"
+    "silence": "tsx scripts/silence.ts",
+    "drift": "tsx scripts/drift.ts"
   },
   "devDependencies": {
     "@types/node": "^20",
