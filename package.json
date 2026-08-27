@@ -1,0 +1,15 @@
+{
+  "name": "lift",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Recovery measured against a control arm, not against zero.",
+  "scripts": {
+    "test": "tsx --test \"lib/*.test.ts\"",
+    "batch": "tsx scripts/run-batch.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "tsx": "^4.23.12",
+    "typescript": "^5"
+  }
+}
