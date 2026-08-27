@@ -36,15 +36,41 @@ import { loadModel } from './diagnose.js';
 import { toppedUpBy } from './payday.js';
 
 /**
- * The expected cost of one more message to a customer already being chased:
- * some part of the chance they leave over being chased, priced at what a
- * subscriber is worth. Declared rather than discovered, and every headline
- * number is reported against a sweep of it.
+ * What the planner charges *itself* for one more message.
+ *
+ * This is a shadow price, not an accounting line. The real cost of over-
+ * contacting is customers walking, and that is measured directly, in the
+ * customers who walked. Charging both would count the same harm twice.
+ * Nothing in the ledger uses this number; only the planner's own arithmetic
+ * does, which is exactly what a shadow price is for.
+ *
+ * Chosen by sweeping it on tuning seed 777 over 1,200 records and taking the
+ * value that maximised net caused revenue. It is never tuned on the seed the
+ * headline is reported from; fitting a policy parameter to the batch you then
+ * report is the exact failure this project exists to argue against. Run
+ * `npm run sensitivity` to see the sweep.
+ *
+ * Two things in that sweep matter more than the optimum.
+ *
+ * At zero, the agent sends 3,689 messages, alienates 384 customers, recovers
+ * *less* than it does here, and is net negative: it destroys value. Making
+ * contact expensive to itself is what makes it work at all.
+ *
+ * Past about ₹1,280 it stops messaging entirely and becomes a retry-only
+ * agent, which is still worth ₹1,88,314. So the entire case for messaging
+ * anybody is the ₹25,798 between that floor and the peak -- around 14%. That
+ * is the honest size of the thing, and it is a good deal smaller than the
+ * gross recovery figure a dunning vendor would put on a slide.
  */
-export const CONTACT_COST_PAISE = 4_000;
+export const CONTACT_SHADOW_PRICE_PAISE = 32_000;
 
-/** Operational cost of putting one more re-presentment through the rail. */
+/**
+ * What things actually cost to do, as a merchant would book them. Small, real,
+ * and entirely separate from the shadow price above: a WhatsApp message costs
+ * about a rupee to send whatever it does to the relationship.
+ */
 export const RETRY_COST_PAISE = 200;
+export const SEND_COST_PAISE = 100;
 
 /**
  * What it costs to keep a record open for another day: the monitoring, the
@@ -106,6 +132,12 @@ export type PlanInput = {
   failureDayOfMonth: number;
   /** Days of the month this customer's past failures were eventually paid. */
   observedRecoveryDays: readonly number[];
+  /**
+   * What one more message is charged at. Defaults to the declared constant;
+   * overridable so the sensitivity of every headline number to it can be swept
+   * rather than asserted.
+   */
+  contactCostPaise?: number;
   day: number;
   retriesLeft: number;
   contactsLeft: number;
@@ -221,55 +253,86 @@ function askSuccess(
   return p;
 }
 
+/** The part of a plan that does not change from day to day. */
+export type PlanContext = Omit<
+  PlanInput,
+  'day' | 'retriesLeft' | 'contactsLeft' | 'lastFailureDay' | 'lastContactDay'
+>;
+
+/** The part that does. */
+export type PlanState = Pick<
+  PlanInput,
+  'day' | 'retriesLeft' | 'contactsLeft' | 'lastFailureDay' | 'lastContactDay'
+>;
+
 /**
- * Solve the tree forward from `input`. Memoised on the state, which stays
- * small: reachable states are a few thousand for any real record.
+ * Solve the tree once for a record and hand back something that can be asked
+ * for a decision on any day.
+ *
+ * The value function does not depend on which day you happen to be standing
+ * on, only on the state, so one memo serves the whole record. Rebuilding it
+ * every morning was correct and cost about a hundred times what it needed to.
  */
-export function plan(input: PlanInput, model = loadModel()): Decision {
+export function makePlanner(
+  context: PlanContext,
+  model = loadModel(),
+): (state: PlanState) => Decision {
+  const input = { ...context, day: 0, retriesLeft: 0, contactsLeft: 0, lastFailureDay: 0, lastContactDay: NEVER } as PlanInput;
   const curves = curvesFor(input, model);
   const memo = new Map<string, number>();
-  const A = input.amountPaise;
+  const A = context.amountPaise;
+  const contactCost = context.contactCostPaise ?? CONTACT_SHADOW_PRICE_PAISE;
 
+  /**
+   * `cooldown` is days remaining before another message is allowed, 0 to 3.
+   *
+   * The day of the last contact only ever mattered through that comparison,
+   * and carrying the raw day multiplied the state space by five for no
+   * information. This is the same policy, computed in a fifth of the time.
+   */
   const value = (
     day: number,
     retries: number,
     contacts: number,
     lastFail: number,
-    lastContact: number,
+    cooldown: number,
   ): number => {
     if (day >= HORIZON_DAYS) return 0;
-    const key = day + '|' + retries + '|' + contacts + '|' + lastFail + '|' + lastContact;
+    const key = day + '|' + retries + '|' + contacts + '|' + lastFail + '|' + cooldown;
     const hit = memo.get(key);
     if (hit !== undefined) return hit;
 
-    const asksIgnored = input.contactBudget - contacts;
+    const asksIgnored = context.contactBudget - contacts;
     const belief = beliefAt(input, curves, lastFail, asksIgnored);
 
     // Stopping is always available and always worth nothing. Every other
     // branch has to beat zero to be taken, which is the stopping rule.
     let best = 0;
 
+    const cooler = cooldown > 0 ? cooldown - 1 : 0;
+
     // Waiting keeps every option open and is not free: the record stays open.
     best = Math.max(
       best,
-      DAILY_DISCOUNT * value(day + 1, retries, contacts, lastFail, lastContact) -
+      DAILY_DISCOUNT * value(day + 1, retries, contacts, lastFail, cooler) -
         CARRY_COST_PAISE_PER_DAY,
     );
 
     if (retries > 0) {
       const p = clearsBy(belief, curves, lastFail, day);
       const win = p * A;
-      const lose = (1 - p) * value(day + 1, retries - 1, contacts, day, lastContact);
+      const lose = (1 - p) * value(day + 1, retries - 1, contacts, day, cooler);
       best = Math.max(best, DAILY_DISCOUNT * (win + lose) - RETRY_COST_PAISE);
     }
 
-    const spaced = lastContact === NEVER || day - lastContact >= CONTACT_SPACING_DAYS;
-    if (contacts > 0 && spaced) {
+    if (contacts > 0 && cooldown === 0) {
       for (const kind of ASK_KINDS) {
         const q = askSuccess(belief, curves, kind);
         const win = q * A * Math.pow(DAILY_DISCOUNT, ASK_SETTLE_DAYS);
-        const lose = (1 - q) * value(day + 1, retries, contacts - 1, lastFail, day);
-        best = Math.max(best, DAILY_DISCOUNT * (win + lose) - CONTACT_COST_PAISE);
+        const lose =
+          (1 - q) *
+          value(day + 1, retries, contacts - 1, lastFail, CONTACT_SPACING_DAYS - 1);
+        best = Math.max(best, DAILY_DISCOUNT * (win + lose) - contactCost);
       }
     }
 
@@ -277,9 +340,17 @@ export function plan(input: PlanInput, model = loadModel()): Decision {
     return best;
   };
 
-  const { day, retriesLeft, contactsLeft, lastFailureDay, lastContactDay } = input;
-  const asksIgnored = input.contactBudget - contactsLeft;
+  return (state: PlanState): Decision => decide(state);
+
+  function decide(state: PlanState): Decision {
+  const { day, retriesLeft, contactsLeft, lastFailureDay, lastContactDay } = state;
+  const asksIgnored = context.contactBudget - contactsLeft;
   const belief = beliefAt(input, curves, lastFailureDay, asksIgnored);
+  const cooldown =
+    lastContactDay === NEVER
+      ? 0
+      : Math.max(0, CONTACT_SPACING_DAYS - (day - lastContactDay));
+  const cooler = cooldown > 0 ? cooldown - 1 : 0;
 
   const options: { kind: ActionKind | 'wait'; ev: number; because: string }[] = [
     {
@@ -291,7 +362,7 @@ export function plan(input: PlanInput, model = loadModel()): Decision {
       kind: 'wait',
       ev:
         DAILY_DISCOUNT *
-          value(day + 1, retriesLeft, contactsLeft, lastFailureDay, lastContactDay) -
+          value(day + 1, retriesLeft, contactsLeft, lastFailureDay, cooler) -
         CARRY_COST_PAISE_PER_DAY,
       because: 'a retry held for later is worth more than a retry spent today',
     },
@@ -305,7 +376,7 @@ export function plan(input: PlanInput, model = loadModel()): Decision {
         DAILY_DISCOUNT *
           (p * A +
             (1 - p) *
-              value(day + 1, retriesLeft - 1, contactsLeft, day, lastContactDay)) -
+              value(day + 1, retriesLeft - 1, contactsLeft, day, cooler)) -
         RETRY_COST_PAISE,
       because:
         (p * 100).toFixed(0) +
@@ -314,9 +385,7 @@ export function plan(input: PlanInput, model = loadModel()): Decision {
     });
   }
 
-  const spaced =
-    lastContactDay === NEVER || day - lastContactDay >= CONTACT_SPACING_DAYS;
-  if (contactsLeft > 0 && spaced) {
+  if (contactsLeft > 0 && cooldown === 0) {
     for (const kind of ASK_KINDS) {
       const q = askSuccess(belief, curves, kind);
       options.push({
@@ -325,8 +394,14 @@ export function plan(input: PlanInput, model = loadModel()): Decision {
           DAILY_DISCOUNT *
             (q * A * Math.pow(DAILY_DISCOUNT, ASK_SETTLE_DAYS) +
               (1 - q) *
-                value(day + 1, retriesLeft, contactsLeft - 1, lastFailureDay, day)) -
-          CONTACT_COST_PAISE,
+                value(
+                  day + 1,
+                  retriesLeft,
+                  contactsLeft - 1,
+                  lastFailureDay,
+                  CONTACT_SPACING_DAYS - 1,
+                )) -
+          contactCost,
         because: (q * 100).toFixed(0) + '% chance this is the ask that fixes it',
       });
     }
@@ -342,4 +417,16 @@ export function plan(input: PlanInput, model = loadModel()): Decision {
     belief,
     because: chosen.because,
   };
+  }
+}
+
+/**
+ * One decision, solving the tree from scratch. Convenient for tests and for
+ * reasoning about a single record; `makePlanner` is what the run loop uses.
+ */
+export function plan(input: PlanInput, model = loadModel()): Decision {
+  const { day, retriesLeft, contactsLeft, lastFailureDay, lastContactDay, ...context } = input;
+  return makePlanner(context, model)({
+    day, retriesLeft, contactsLeft, lastFailureDay, lastContactDay,
+  });
 }

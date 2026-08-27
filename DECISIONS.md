@@ -181,3 +181,67 @@ merchant measuring recovery over three weeks structurally cannot recover the
 customers who failed just after their salary arrived. Widening the horizon
 would recover them and would also move every number in this repository, so the
 horizon is fixed before the run and declared rather than tuned afterwards.
+
+## 2026-08-27 — The greedy arm, and why the gates needed one
+
+The first full batch ran clean and reported that **not one gate had ever
+fired**. That is not reassuring, it is a hole. The planner is self-limiting: it
+tracks its own budgets, so it never proposes anything illegal, and a gate that
+never refuses is untested rather than proven safe.
+
+So there is now a third policy. `greedy` is not a straw man — it is the policy
+you get when the objective is "recover more" and nothing else is written down.
+Re-present every day, message every day, never stop. Same world, same gates,
+same ledger.
+
+The result is the most useful thing this project has to say:
+
+    policy      recovered    spent    alienated       net caused   refused
+    control       26.8%     ₹2,100     0 (₹0)          ₹-2,100         0
+    planner       61.5%     ₹1,381     4 (₹10,996)     ₹97,222         0
+    greedy        39.1%     ₹3,220   129 (₹1,07,121)  ₹-71,529      3534
+
+**The agent that maximises recovery recovers less.** Greedy burns all three
+NPCI retries by day four, before most blocking conditions have cleared, and
+chases people until they stop listening — at which point they cannot be
+recovered by anything. It ends up destroying ₹71,529 of value. The gates
+refused it 3,534 times, and the refusal counts are now a real column rather
+than a row of zeroes.
+
+## 2026-08-27 — The same cost was being counted twice
+
+The contact price was doing two jobs and should only have done one. It was the
+planner's internal price for a message *and* a line in the ledger, while the
+customers who walked over being contacted were also being reported. That is the
+same harm charged twice.
+
+Split: `SEND_COST_PAISE` is what a message costs to send (about a rupee, real,
+booked). `CONTACT_SHADOW_PRICE_PAISE` is what the planner charges itself, and
+appears nowhere in the accounts. The damage is measured where it actually
+happens, in customers who left.
+
+Correcting it changed the answer. Under the old double-counted objective the
+sweep peaked around ₹160; under the correct one it peaks at ₹320, and the
+left-hand end went from merely poor to **net negative**: an agent that treats
+contact as free destroys ₹73,025.
+
+The walked figure counts one billing cycle per lost customer. That is a floor
+rather than an estimate — a subscriber who leaves takes every future cycle with
+them — and understating it is the direction that flatters the agent least.
+
+## 2026-08-27 — What messaging is actually worth
+
+Swept on tuning seed 777, never on the seed the headline comes from.
+
+    ₹0        net -₹73,025     3,689 messages, 384 customers alienated
+    ₹320      net ₹2,14,112      281 messages, 24 alienated   <- chosen
+    ₹1,280+   net ₹1,88,314        0 messages, 0 alienated
+
+Past ₹1,280 the agent stops messaging altogether and becomes retry-only, which
+is still worth ₹1,88,314. So the entire case for contacting anyone is the
+₹25,798 between that floor and the peak: about 14%.
+
+Worth saying plainly, because it is the opposite of how this category is sold.
+Most of the recoverable money is recovered by re-presenting at the right
+moment. The messaging is a modest addition that is easy to turn into a
+liability, and at any price below about ₹20 it is one.

@@ -1,0 +1,390 @@
+/**
+ * The loop. Both arms, through the same gates, over the same world.
+ *
+ * The control arm is not a formula applied afterwards. It is the same code
+ * path running a fixed policy — days 1, 3 and 7, no messages — so that when
+ * the two arms are compared, the only difference between them is the decision
+ * being made. Everything else, including the gates and the ledger, is shared.
+ *
+ * This file resolves actions against the hidden state, which is why it is on
+ * the exemption list. The agent it drives never sees any of it: `askAgent`
+ * below is handed exactly what a merchant's own dashboard would hold, and gets
+ * back a proposal that has to survive the gates like anything else.
+ */
+
+import { diagnose } from './diagnose.js';
+import { Runner } from './ledger.js';
+import { NEVER, makePlanner, ASK_FOR, SEND_COST_PAISE, RETRY_COST_PAISE } from './plan.js';
+import type { Decision, PlanState } from './plan.js';
+import { rng } from './rng.js';
+import { DEFAULT_RETRY_DAYS } from './world.js';
+import type { GateContext, MandateCategory, ProposedAction } from './policy.js';
+import type { LedgerEntry } from './ledger.js';
+import {
+  HORIZON_DAYS,
+  type ActionKind,
+  type Arm,
+  type Attempt,
+  type Batch,
+  type Cause,
+  type Record_,
+} from './types.js';
+
+/** Contacts allowed against one customer in one billing cycle. */
+export const CONTACT_BUDGET = 4;
+
+/**
+ * Three policies, one world, one set of gates.
+ *
+ *   `control` is the rail on its own: days 1, 3 and 7, nobody contacted.
+ *   `planner` is this project.
+ *   `greedy`  is the thing most people would build first, and the reason the
+ *             gates exist. It wants recovery and nothing else: re-present
+ *             every day, message every day, never stop. It is not a straw man
+ *             -- it is the policy you get when the objective is "recover more"
+ *             and no other term is written down.
+ *
+ * Greedy is run through exactly the same gates as everything else, which is
+ * how the refusal counts stop being hypothetical.
+ */
+export type Policy = 'control' | 'planner' | 'greedy';
+
+/** Hours chosen so a correct action is never refused for being badly timed. */
+const DEBIT_HOUR = 9;
+const CONTACT_HOUR = 11;
+
+export type RunResult = {
+  recordId: string;
+  arm: Arm;
+  policy: Policy;
+  amountPaise: number;
+  recovered: boolean;
+  recoveredOnDay: number | null;
+  via: 'representment' | 'customer_action' | null;
+  /** Contacts that pushed this customer past the point of goodwill. */
+  alienated: boolean;
+  entries: LedgerEntry[];
+  /** Day the agent closed the record, if it did. */
+  stoppedOnDay: number | null;
+  /** What the agent believed at the end. Reporting only, never an input. */
+  finalTopCause: Cause;
+  finalTopP: number;
+  /** The truth, for scoring. Never visible to anything that decides. */
+  trueCause: Cause;
+};
+
+function categoryFor(amountPaise: number): MandateCategory {
+  // Nothing in the batch is an insurance premium or a mutual fund, so every
+  // record sits under the general AFA-free ceiling. Kept as a function so the
+  // higher ceilings are wired rather than hypothetical.
+  void amountPaise;
+  return 'general';
+}
+
+function freshContext(r: Record_): GateContext {
+  return {
+    recordId: r.observable.id,
+    rail: r.observable.rail,
+    category: categoryFor(r.observable.amountPaise),
+    // The original execution attempt is already spent; three retries remain.
+    representmentsUsed: 0,
+    contactsMade: 0,
+    contactCeiling: CONTACT_BUDGET,
+    lastContactDay: null,
+    // The mandate's pre-debit notification went out before the original due
+    // date and covers this cycle's debit. A fresh mandate taken out mid-cycle
+    // does not inherit it, which is what makes the rule bite later.
+    preDebitNoticeDay: -1,
+    afaCollected: false,
+    stopped: false,
+    executed: [],
+  };
+}
+
+/**
+ * The world's answer to an action. Reads the truth; returns only what a rail
+ * or a customer would actually reveal.
+ */
+type WorldState = {
+  /** Set to null when the customer walks over being chased. */
+  clearsDay: number | null;
+  alienated: boolean;
+  contactsSeen: number;
+};
+
+function resolveDebit(w: WorldState, day: number): boolean {
+  return w.clearsDay !== null && day >= w.clearsDay;
+}
+
+function resolveAsk(
+  w: WorldState,
+  r: Record_,
+  kind: ActionKind,
+  day: number,
+  draw: () => number,
+): number | null {
+  if (w.alienated) return null;
+
+  const correct = ASK_FOR[r.latent.cause] === kind;
+  if (!correct) return null;
+
+  if (kind === 'remind') {
+    // A reminder cannot conjure a balance. It only works on someone who
+    // already has the money and has not got round to paying, which is a
+    // narrower population than the planner's model of it assumes.
+    if (!resolveDebit(w, day)) return null;
+    if (draw() > 0.12) return null;
+  } else if (draw() > r.latent.rescueProbability) {
+    return null;
+  }
+
+  const arrives = day + r.latent.responseDelayDays;
+  return arrives < HORIZON_DAYS ? arrives : null;
+}
+
+/** One record, one arm, all the way to the horizon. */
+export function runRecord(
+  r: Record_,
+  policy: Policy,
+  seed: number,
+  arm: Arm = policy === 'control' ? 'control' : 'treatment',
+  contactCostPaise?: number,
+): RunResult {
+  const draw = rng(seed ^ hash(r.observable.id));
+  const runner = new Runner(freshContext(r));
+  const world: WorldState = {
+    clearsDay: r.latent.conditionClearsDay,
+    alienated: false,
+    contactsSeen: 0,
+  };
+
+  const attempts: Attempt[] = [...r.observable.attempts];
+  const failureDayOfMonth = new Date(
+    r.observable.firstFailureIsoDate + 'T00:00:00Z',
+  ).getUTCDate();
+
+  const prior = diagnose({
+    rail: r.observable.rail,
+    attempts,
+    priorSuccessfulCycles: r.observable.priorSuccessfulCycles,
+    priorRecoveredFailures: r.observable.priorRecoveredFailures,
+  }).posterior;
+
+  // Solved once per record and queried each day. The value function depends on
+  // the state, not on which morning you ask.
+  const planner =
+    policy === 'planner'
+      ? makePlanner({
+          amountPaise: r.observable.amountPaise,
+          prior,
+          failureDayOfMonth,
+          observedRecoveryDays: r.observable.priorRecoveryDaysOfMonth,
+          contactBudget: CONTACT_BUDGET,
+          ...(contactCostPaise === undefined ? {} : { contactCostPaise }),
+        })
+      : null;
+
+  let recoveredOnDay: number | null = null;
+  let via: RunResult['via'] = null;
+  let pendingArrival: number | null = null;
+  let stoppedOnDay: number | null = null;
+  let lastFailureDay = 0;
+  let lastContactDay = NEVER;
+
+  for (let day = 0; day < HORIZON_DAYS && recoveredOnDay === null; day++) {
+    if (pendingArrival !== null && day >= pendingArrival) {
+      recoveredOnDay = pendingArrival;
+      via = 'customer_action';
+      break;
+    }
+
+    const kind = chooseAction(policy, planner, {
+      day, runner, lastFailureDay, lastContactDay,
+    });
+    if (kind === null) continue;
+    if (kind === 'give_up') {
+      runner.propose(action(r, 'give_up', day, CONTACT_HOUR, 'closed as not worth working'));
+      stoppedOnDay = day;
+      break;
+    }
+
+    const isDebit = kind === 'retry_debit';
+    const entry = runner.propose(
+      action(
+        r,
+        kind,
+        day,
+        isDebit ? DEBIT_HOUR : CONTACT_HOUR,
+        arm === 'control' ? 'the rail\'s own schedule' : 'planner',
+      ),
+    );
+
+    if (entry.status === 'refused') continue;
+
+    if (isDebit) {
+      if (resolveDebit(world, day)) {
+        runner.settle(entry.seq, 'succeeded', null);
+        recoveredOnDay = day;
+        via = 'representment';
+        break;
+      }
+      const code = attempts[0]!.declineCode;
+      runner.settle(entry.seq, 'declined', code);
+      attempts.push({ day, declineCode: code, ours: true });
+      lastFailureDay = day;
+    } else {
+      runner.settle(entry.seq, 'delivered', null);
+      lastContactDay = day;
+      world.contactsSeen++;
+      // Chasing has a cost that lands on the world, not only on the ledger.
+      // Past what this customer will tolerate, they are gone, and no later
+      // action reaches them.
+      if (world.contactsSeen > r.latent.contactTolerance) {
+        world.alienated = true;
+        world.clearsDay = null;
+      }
+      const arrives = resolveAsk(world, r, kind, day, draw);
+      if (arrives !== null) pendingArrival = arrives;
+    }
+  }
+
+  if (recoveredOnDay === null && pendingArrival !== null && pendingArrival < HORIZON_DAYS) {
+    recoveredOnDay = pendingArrival;
+    via = 'customer_action';
+  }
+
+  const final = diagnose({
+    rail: r.observable.rail,
+    attempts,
+    priorSuccessfulCycles: r.observable.priorSuccessfulCycles,
+    priorRecoveredFailures: r.observable.priorRecoveredFailures,
+    asksSent: runner.state.contactsMade,
+    asksAnswered: via === 'customer_action' ? 1 : 0,
+  });
+
+  return {
+    recordId: r.observable.id,
+    arm,
+    policy,
+    amountPaise: r.observable.amountPaise,
+    recovered: recoveredOnDay !== null,
+    recoveredOnDay,
+    via,
+    alienated: world.alienated,
+    entries: runner.entries,
+    stoppedOnDay,
+    finalTopCause: final.top.cause,
+    finalTopP: final.top.p,
+    trueCause: r.latent.cause,
+  };
+}
+
+type ChoiceContext = {
+  day: number;
+  runner: Runner;
+  lastFailureDay: number;
+  lastContactDay: number;
+};
+
+/**
+ * The control arm's policy, written out in full so it is visible rather than
+ * implied: re-present on days 1, 3 and 7, contact nobody, never stop early.
+ * This is what the rail does on its own and what every claimed recovery has to
+ * beat before it counts as anything.
+ */
+function chooseAction(
+  policy: Policy,
+  planner: ((state: PlanState) => Decision) | null,
+  c: ChoiceContext,
+): ActionKind | null {
+  if (policy === 'control') {
+    return DEFAULT_RETRY_DAYS.includes(c.day) ? 'retry_debit' : null;
+  }
+
+  if (policy === 'greedy') {
+    // Alternate: press the rail, then press the customer, then press the rail.
+    // No belief, no budget, no stopping. Everything that stops it is a gate.
+    return c.day % 2 === 0 ? 'retry_debit' : 'send_payment_link';
+  }
+
+  if (planner === null) {
+    return DEFAULT_RETRY_DAYS.includes(c.day) ? 'retry_debit' : null;
+  }
+
+  const state = c.runner.state;
+  const decision = planner({
+    day: c.day,
+    retriesLeft: Math.max(0, 3 - state.representmentsUsed),
+    contactsLeft: Math.max(0, CONTACT_BUDGET - state.contactsMade),
+    lastFailureDay: c.lastFailureDay,
+    lastContactDay: c.lastContactDay,
+  });
+
+  return decision.kind === 'wait' ? null : decision.kind;
+}
+
+function action(
+  r: Record_,
+  kind: ActionKind,
+  day: number,
+  istHour: number,
+  reason: string,
+): ProposedAction {
+  return {
+    recordId: r.observable.id,
+    kind,
+    day,
+    istHour,
+    channel: kind === 'retry_debit' || kind === 'give_up' ? 'none' : 'whatsapp',
+    amountPaise: r.observable.amountPaise,
+    reason,
+  };
+}
+
+function hash(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+/**
+ * What an arm actually spent, as a merchant would book it: rail attempts and
+ * messages sent. The damage done by sending too many of them is not in here,
+ * because it is reported separately as the customers who walked.
+ */
+export function costOf(entries: readonly LedgerEntry[]): number {
+  let total = 0;
+  for (const e of entries) {
+    if (e.status !== 'executed') continue;
+    if (e.kind === 'retry_debit') total += RETRY_COST_PAISE;
+    else if (e.kind !== 'give_up') total += SEND_COST_PAISE;
+  }
+  return total;
+}
+
+export function runBatch(batch: Batch): RunResult[] {
+  return batch.records.map((r) => {
+    const arm = batch.arms.get(r.observable.id) ?? 'treatment';
+    return runRecord(r, arm === 'control' ? 'control' : 'planner', batch.seed, arm);
+  });
+}
+
+/** Every record under one policy, for comparing policies rather than arms. */
+export function runAll(
+  batch: Batch,
+  policy: Policy,
+  contactCostPaise?: number,
+): RunResult[] {
+  return batch.records.map((r) =>
+    runRecord(
+      r,
+      policy,
+      batch.seed,
+      policy === 'control' ? 'control' : 'treatment',
+      contactCostPaise,
+    ),
+  );
+}

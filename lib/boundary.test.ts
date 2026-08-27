@@ -27,6 +27,10 @@ const MAY_SEE_THE_TRUTH: Record<string, string> = {
   // ordinary practice. What comes out of learn.ts is a JSON file of estimated
   // probabilities, and that file is the only thing the agent ever reads.
   'learn.ts': 'fits on labelled history, and emits a model the agent reads instead',
+  // The loop resolves actions against the world, the way a rail would. What it
+  // hands the agent is what a merchant dashboard holds: a decline code and a
+  // date. Everything it knows beyond that stays on its side of the call.
+  'run.ts': 'is the world; answers the agent only in what a rail would say',
 };
 
 const LIB = dirname(fileURLToPath(import.meta.url));
