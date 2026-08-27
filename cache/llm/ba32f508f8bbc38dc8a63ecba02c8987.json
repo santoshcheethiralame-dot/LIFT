@@ -1,0 +1,10 @@
+{
+  "provider": "stub",
+  "request": {
+    "task": "read-reply",
+    "system": "You classify one short reply from a customer about a failed subscription payment.\nReplies may be in English, Hindi written in Latin script, or a mixture.\nAnswer with JSON only, no other text, in this shape:\n{\"kind\": \"...\", \"onDayOfMonth\": 0, \"confidence\": 0.0}\nkind must be exactly one of:\n  promise_to_pay  - they say they will pay, and name a day\n  already_paid    - they say it is already done\n  cancel_request  - they want the subscription stopped\n  disputes        - they say the charge is wrong or not theirs\n  question        - they are asking something\n  unclear         - anything else, or you are not sure\nonDayOfMonth is 1 to 31, and only for promise_to_pay. Use 0 otherwise.\nOnly give a day that literally appears in the message. Never infer one.\nconfidence is 0 to 1. Be honest: use a low number when the message is short or ambiguous.",
+    "user": "kis cheez ka payment hai ye?",
+    "maxTokens": 120
+  },
+  "response": "{\"kind\":\"question\",\"confidence\":0.6}"
+}

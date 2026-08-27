@@ -2,6 +2,7 @@
   "name": "lift",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "Recovery measured against a control arm, not against zero.",
   "scripts": {
     "test": "tsx --test \"lib/*.test.ts\"",
@@ -10,7 +11,9 @@
     "sensitivity": "tsx scripts/sensitivity.ts",
     "calibration": "tsx scripts/calibration-report.ts",
     "rules": "tsx scripts/rules.ts",
-    "probe": "tsx scripts/probe.ts"
+    "probe": "tsx scripts/probe.ts",
+    "replies": "tsx scripts/replies.ts",
+    "message": "tsx scripts/message-demo.ts"
   },
   "devDependencies": {
     "@types/node": "^20",

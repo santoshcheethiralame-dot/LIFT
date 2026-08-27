@@ -1,0 +1,10 @@
+{
+  "provider": "stub",
+  "request": {
+    "task": "compose",
+    "system": "You write short payment messages for an Indian subscription business.\nThe customer is not in trouble and has not done anything wrong: a payment did not go through.\nRules you must follow exactly:\n- Under 300 characters.\n- Include the placeholder {{LINK}} exactly once, where the link goes.\n- State the amount exactly as it is given to you, and use no other numbers at all.\n- Never invent a deadline, a date, an order number or a balance.\n- Never threaten, never mention legal action or credit scores, never use the words urgent or immediately.\n- Be plain and calm. One or two sentences.\nReply with the message only. No preamble, no quotes, no explanation.",
+    "user": "intent: update-instrument\namount: ₹1,999\nlanguage: en",
+    "maxTokens": 200
+  },
+  "response": "Your card has expired, so the ₹1,999 payment did not go through. Add a new one here: {{LINK}}"
+}

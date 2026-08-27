@@ -245,3 +245,71 @@ Worth saying plainly, because it is the opposite of how this category is sold.
 Most of the recoverable money is recovered by re-presenting at the right
 moment. The messaging is a modest addition that is easy to turn into a
 liability, and at any price below about ₹20 it is one.
+
+## 2026-08-27 — The model writes and reads. It does not decide.
+
+Two jobs, both narrow, both with code that can overrule the output.
+
+**Writing.** A recovery message has to be short, in the language the customer
+actually reads, and specific about what went wrong without sounding like a
+demand. Templates do that badly across two languages and seven causes. So the
+model drafts, and `check()` decides whether the draft may be sent. Six clauses,
+each there because the failure it prevents is one a model actually commits:
+
+- every digit in the message must come from the amount we supplied, which is
+  what catches an invented deadline, an invented order number and an invented
+  balance;
+- exactly one link placeholder, never zero and never two;
+- the amount stated exactly as given;
+- under 320 characters;
+- no threat register — legal action, credit scores, "urgent", "immediately".
+  A model asked to write about an overdue payment reaches for this unprompted,
+  because that is what the internet's writing on the subject looks like, and
+  the Fair Practices Code forbids it.
+
+A draft that fails any clause is discarded for a template. The templates all
+pass the same check, pinned by a test across every kind, language and amount,
+so the worst message this system can send is a correct dull one.
+
+**Reading.** Contested, so both were built. A keyword matcher scores 76.9% on
+39 hand-written replies; the model is scored on the same set by `npm run
+replies`, and whichever wins is what runs. Deciding that by measurement rather
+than by taste is the point of building both.
+
+The validator is stricter than the classifier. A promise to pay on the 7th is
+only accepted if the customer literally wrote a 7 — no inference, no
+approximation. A model that names a day nobody said has manufactured a
+commitment, and the agent would then stand down for three days on the strength
+of it. Below a confidence of 0.55 the reading is discarded and it goes to a
+person, because chasing someone who already paid is worse than ten seconds of
+somebody's attention.
+
+## 2026-08-27 — The number this project will not report
+
+The messages in the measured batch are templates, not model drafts. This is
+deliberate and it costs us the more impressive claim.
+
+The simulated customer does not read. Whether they respond is drawn from the
+cause of their failure, not from the wording of the message. So this project
+**cannot** measure whether better copy recovers more money, and any figure it
+produced saying so would be an artefact of a probability I chose and then
+discovered.
+
+The model earns its place on the two things that can actually be checked: its
+drafts survive an editor that refuses six specific failure modes, and it reads
+replies against a labelled set with a keyword baseline next to it. That is a
+smaller claim than "AI improves recovery by n%", and it is one that holds.
+
+## 2026-08-27 — The check that was throwing away real promises
+
+Writing the test for the anti-hallucination rule found the rule was broken.
+
+The check asserts that a day the model reports must literally appear in the
+customer's message, and it used a word boundary: `\b15\b`. That does not match
+"the 15th", because a letter follows the digits and there is no boundary
+between them. So the guard against invented dates was also silently discarding
+every genuine promise written the ordinary English way — the most common form
+of the single reading that changes the plan.
+
+Now `appearsIn()`, with the ordinal suffixes, and a test that also pins the
+other direction: 15 must not be found inside 150.
