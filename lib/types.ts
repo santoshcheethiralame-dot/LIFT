@@ -89,6 +89,16 @@ export type AtRisk = {
   priorSuccessfulCycles: number;
   /** Whether this customer has failed a cycle before and come back. */
   priorRecoveredFailures: number;
+  /**
+   * The days of the month on which those earlier failures were eventually
+   * paid. Observable, because the merchant watched the money arrive.
+   *
+   * For a customer whose problem is a thin balance this is the closest thing
+   * to their salary date that anybody outside their bank can see, and it is
+   * the single most valuable field on this record: the default schedule of
+   * days 1, 3 and 7 exists precisely because nobody looked at it.
+   */
+  priorRecoveryDaysOfMonth: number[];
   /** Attempts so far, oldest first. Always at least the original failure. */
   attempts: Attempt[];
   /** Contacts already made this cycle, by us or anyone. */

@@ -24,6 +24,7 @@ function baseline(): { action: ProposedAction; context: GateContext } {
       representmentsUsed: 1,
       contactsMade: 0,
       contactCeiling: 3,
+      lastContactDay: null,
       preDebitNoticeDay: 1,
       afaCollected: false,
       stopped: false,
@@ -75,6 +76,12 @@ const REFUSALS: Record<
   contact_hours: (b) => ({
     ...b,
     action: { ...b.action, kind: 'remind', istHour: 20, channel: 'whatsapp' },
+  }),
+
+  contact_spacing: (b) => ({
+    ...b,
+    action: { ...b.action, kind: 'remind', channel: 'whatsapp', day: 4 },
+    context: { ...b.context, lastContactDay: 2 },
   }),
 
   contact_ceiling: (b) => ({

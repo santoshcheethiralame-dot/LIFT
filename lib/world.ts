@@ -33,6 +33,15 @@ export type CauseProfile = {
   clearHazardPerDay: number;
   /** Probability the correct intervention rescues an otherwise-dead record. */
   rescueProbability: number;
+  /**
+   * Mean number of billing cycles this customer has already paid without
+   * incident. Tenure is weak evidence and it is real evidence: a customer who
+   * has paid for two years is not the same proposition as one who signed up in
+   * March, and the decline code says nothing about which you have.
+   */
+  tenureMean: number;
+  /** Share of these customers who have failed a cycle before and come back. */
+  priorFailureRate: number;
   /** One line, for the exception list. Written for a finance operator to read. */
   plainly: string;
 };
@@ -62,6 +71,8 @@ export const CAUSES: readonly CauseProfile[] = [
     // customer with no modelled payday still has some chance of topping up.
     clearHazardPerDay: 0.012,
     rescueProbability: 0.0,
+    tenureMean: 9,
+    priorFailureRate: 0.45,
     plainly: 'Balance was short at the moment of debit.',
   },
   {
@@ -78,6 +89,8 @@ export const CAUSES: readonly CauseProfile[] = [
     presentsAsSoft: true,
     clearHazardPerDay: 0.62,
     rescueProbability: 0.0,
+    tenureMean: 11,
+    priorFailureRate: 0.22,
     plainly: 'The issuer or rail was degraded when we presented.',
   },
   {
@@ -97,6 +110,8 @@ export const CAUSES: readonly CauseProfile[] = [
     presentsAsSoft: false,
     clearHazardPerDay: 0,
     rescueProbability: 0.36,
+    tenureMean: 8,
+    priorFailureRate: 0.25,
     plainly: 'The mandate is revoked or expired. No retry can succeed.',
   },
   {
@@ -115,6 +130,8 @@ export const CAUSES: readonly CauseProfile[] = [
     // Some customers replace a card without being asked.
     clearHazardPerDay: 0.011,
     rescueProbability: 0.47,
+    tenureMean: 14,
+    priorFailureRate: 0.18,
     plainly: 'The instrument needs the customer to replace or re-authorise it.',
   },
   {
@@ -127,6 +144,8 @@ export const CAUSES: readonly CauseProfile[] = [
     presentsAsSoft: true,
     clearHazardPerDay: 0.015,
     rescueProbability: 0.41,
+    tenureMean: 10,
+    priorFailureRate: 0.20,
     plainly: 'The debit exceeded a per-transaction ceiling and needed AFA.',
   },
   {
@@ -142,6 +161,8 @@ export const CAUSES: readonly CauseProfile[] = [
     presentsAsSoft: true,
     clearHazardPerDay: 0.02,
     rescueProbability: 0.44,
+    tenureMean: 9,
+    priorFailureRate: 0.28,
     plainly: 'The issuer declined on risk. The same rail will keep declining.',
   },
   {
@@ -158,6 +179,8 @@ export const CAUSES: readonly CauseProfile[] = [
     presentsAsSoft: true,
     clearHazardPerDay: 0,
     rescueProbability: 0,
+    tenureMean: 4,
+    priorFailureRate: 0.30,
     plainly: 'The customer has already left and has not said so.',
   },
 ];

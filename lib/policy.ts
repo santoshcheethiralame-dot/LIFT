@@ -47,6 +47,8 @@ export type GateContext = {
   contactsMade: number;
   /** Ceiling for this customer, set by policy rather than by the model. */
   contactCeiling: number;
+  /** Day of the last contact, or null if this customer has not been messaged. */
+  lastContactDay: number | null;
   /** Day a pre-debit notice was sent, or null if none has been. */
   preDebitNoticeDay: number | null;
   /** Whether an additional factor of authentication has been collected. */

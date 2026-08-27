@@ -103,15 +103,38 @@ function drawObservable(
   rail: Rail,
   cause: Cause,
   failureIso: string,
+  latent: Latent,
 ): AtRisk {
   const profile = profileFor(cause);
   const declineCode = weighted(r, profile.emits);
 
   // A customer who has paid many cycles without incident is a different
-  // proposition from one who failed on their second. Both are observable, and
-  // both are weak signals rather than answers.
-  const priorSuccessfulCycles = intBetween(r, 0, 26);
-  const priorRecoveredFailures = chance(r, 0.28) ? intBetween(r, 1, 3) : 0;
+  // proposition from one who failed on their second. Both are observable, both
+  // are drawn from the cause, and both are weak signals rather than answers --
+  // which is the point. If tenure settled the question there would be nothing
+  // to diagnose.
+  const priorSuccessfulCycles = Math.min(
+    36,
+    Math.round(-profile.tenureMean * Math.log(1 - r())),
+  );
+  const priorRecoveredFailures = chance(r, profile.priorFailureRate)
+    ? intBetween(r, 1, 3)
+    : 0;
+
+  // Where the problem is a balance, past recoveries landed near the day the
+  // money arrives, give or take a day. Where it is anything else, the day a
+  // past failure happened to clear says nothing about a salary date, so it
+  // falls wherever it falls -- which is what stops this from being a free
+  // label for the cause.
+  const priorRecoveryDaysOfMonth: number[] = [];
+  for (let i = 0; i < priorRecoveredFailures; i++) {
+    if (latent.paydayOfMonth !== null) {
+      const jitter = intBetween(r, 0, 1);
+      priorRecoveryDaysOfMonth.push(((latent.paydayOfMonth + jitter - 1) % 30) + 1);
+    } else {
+      priorRecoveryDaysOfMonth.push(intBetween(r, 1, 30));
+    }
+  }
 
   return {
     id,
@@ -120,6 +143,7 @@ function drawObservable(
     amountPaise: weighted(r, TICKETS),
     priorSuccessfulCycles,
     priorRecoveredFailures,
+    priorRecoveryDaysOfMonth,
     attempts: [{ day: 0, declineCode, ours: false }],
     contactsMade: 0,
     firstFailureIsoDate: failureIso,
@@ -158,9 +182,12 @@ export function generateBatch(opts: GenerateOptions): Batch {
     const failureIso = failure.toISOString().slice(0, 10);
     const failureDayOfMonth = failure.getUTCDate();
 
+    // Latent first: what the customer's payday is decides what the merchant
+    // saw the last time this happened.
+    const latent = drawLatent(r, cause, failureDayOfMonth);
     records.push({
-      observable: drawObservable(r, id, rail, cause, failureIso),
-      latent: drawLatent(r, cause, failureDayOfMonth),
+      observable: drawObservable(r, id, rail, cause, failureIso, latent),
+      latent,
     });
 
     // Assigned before anything runs, by a coin the agent never sees. Randomised

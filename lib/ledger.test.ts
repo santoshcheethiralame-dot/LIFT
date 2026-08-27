@@ -12,6 +12,7 @@ function ctx(over: Partial<GateContext> = {}): GateContext {
     representmentsUsed: 0,
     contactsMade: 0,
     contactCeiling: 3,
+    lastContactDay: null,
     preDebitNoticeDay: 0,
     afaCollected: false,
     stopped: false,

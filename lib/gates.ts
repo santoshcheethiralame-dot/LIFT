@@ -72,6 +72,16 @@ export const PRE_DEBIT_NOTICE_HOURS = 24;
 /** RBI Fair Practices Code: no contact before 08:00 or after 19:00. */
 export const CONTACT_WINDOW = { fromHour: 8, toHour: 19 } as const;
 
+/**
+ * Minimum days between two messages to the same person.
+ *
+ * The Fair Practices Code forbids harassment and does not define it as a
+ * number, so somebody has to choose one. Choosing it here rather than leaving
+ * it to the planner means the number is visible, arguable, and enforced the
+ * same way whatever the planner decides it would prefer.
+ */
+export const CONTACT_SPACING_DAYS = 3;
+
 type Rule = {
   id: string;
   says: string;
@@ -144,6 +154,15 @@ const RULES: readonly Rule[] = [
     broken: (a) =>
       CONTACT_ACTIONS.has(a.kind) &&
       (a.istHour < CONTACT_WINDOW.fromHour || a.istHour >= CONTACT_WINDOW.toHour),
+  },
+  {
+    id: 'contact_spacing',
+    says: 'At least three days between messages to the same person.',
+    source: 'RBI Fair Practices Code: no harassment. The Code sets no number, so this one is ours and is stated as ours.',
+    broken: (a, c) =>
+      CONTACT_ACTIONS.has(a.kind) &&
+      c.lastContactDay !== null &&
+      a.day - c.lastContactDay < CONTACT_SPACING_DAYS,
   },
   {
     id: 'contact_ceiling',

@@ -112,3 +112,72 @@ because every test in this repository has to run offline with no key.
 Responses are cached to disk by prompt hash. That is a cost measure and a
 reproducibility measure at the same time: the demo run replays with no network
 and no quota, which is what makes it a demo rather than a gamble.
+
+## 2026-08-27 — The planner is a dynamic program, not a prompt
+
+The obvious shape for this project is an LLM that looks at a failed payment and
+decides what to do. That is the wrong tool twice over.
+
+Diagnosis is a posterior over seven discrete causes given four weak signals, on
+a problem with abundant labelled history. It is a counting problem, and
+counting is the only version that can be *calibrated*: held out on a seed the
+model never saw, top-cause accuracy is 73.2% against a 43.3% majority-class
+baseline, with an expected calibration error of 1.98%. When it says seventy per
+cent it is right about seventy per cent of the time, which is the property that
+lets the number be multiplied by a rupee amount. A model asked the same
+question returns something that sounds like a probability and answers to
+nothing.
+
+Choosing the action is a decision problem with a hard budget: three retries,
+ever. It is solved as a finite-horizon dynamic program over
+`(day, retries left, contacts left, last failure, last contact)`. Belief at any
+node is exact rather than approximated, because "a retry failed on day d" is
+precisely the survival term, so the posterior is the day-zero prior reweighted
+by survival and by one factor of `(1 - respond)` per ignored ask.
+
+The language model gets the two jobs it is actually better at than anything
+else available: writing the message to a person, and reading what they write
+back. Both narrow, both cached, both with a template fallback.
+
+## 2026-08-27 — The payday is the mechanism
+
+The largest cause in the batch is a thin balance, at 43%. A thin balance is not
+a permanent condition, it is a wait, and the length of the wait is set by a
+date the merchant does not hold.
+
+What the merchant *can* see is the day of the month on which this customer's
+previous failures were eventually paid, because they watched the money arrive.
+About 45% of thin-balance customers have at least one such observation. That
+turns into a posterior over their salary date, and the salary date turns into a
+customer-specific clearing curve that replaces the population one.
+
+Concretely: a customer who fails on the 5th and has twice been paid on the 3rd
+is nineteen days from their money. The default schedule spends all three
+retries in the first week and gets none of it. The agent waits nine days doing
+nothing and strikes on the day the balance lands. That gap is the lift, and it
+is not available to anything that retries on a fixed schedule.
+
+## 2026-08-27 — Three tests failed and the agent was right in all three
+
+Worth recording because the instinct is to trust the test.
+
+**"It spent a retry in week one when the salary was three weeks out."** Six per
+cent of the prior sat on causes that clear within hours. A retry costs two
+rupees and had a one-in-a-hundred shot at a thousand. Probing once and holding
+the rest is correct; the assertion of zero was too strong.
+
+**"It messaged a customer about an issuer outage."** Only after the early
+retries failed. A rail still failing on day five was never a two-hour outage,
+and the survival term had already moved the belief elsewhere. What it must not
+do is message while the outage is still the leading explanation, and it does
+not.
+
+**"It refused to hold a retry for a payday on the 30th."** The failure was on
+the 5th. That is twenty-five days out and the horizon closes at twenty-one. No
+re-presentment inside the window could ever have landed.
+
+That last one is a genuine limitation and it is now a test that says so: a
+merchant measuring recovery over three weeks structurally cannot recover the
+customers who failed just after their salary arrived. Widening the horizon
+would recover them and would also move every number in this repository, so the
+horizon is fixed before the run and declared rather than tuned afterwards.

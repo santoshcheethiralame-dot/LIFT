@@ -16,13 +16,18 @@ import { fileURLToPath } from 'node:url';
  * on the agent side by default and fails this test until someone decides
  * otherwise, on purpose, in a diff.
  */
-const SIMULATOR_SIDE = new Set([
-  'types.ts',      // declares it
-  'generate.ts',   // writes it
-  'world.ts',      // parameterises it
-  'outcome.ts',    // resolves it
-  'rng.ts',        // draws it
-]);
+const MAY_SEE_THE_TRUTH: Record<string, string> = {
+  'types.ts': 'declares it',
+  'generate.ts': 'writes it',
+  'world.ts': 'parameterises it',
+  'outcome.ts': 'resolves it',
+  'rng.ts': 'draws it',
+  // Training is allowed to see labels; inference is not. A merchant does
+  // eventually find out why a payment failed, and fitting on that history is
+  // ordinary practice. What comes out of learn.ts is a JSON file of estimated
+  // probabilities, and that file is the only thing the agent ever reads.
+  'learn.ts': 'fits on labelled history, and emits a model the agent reads instead',
+};
 
 const LIB = dirname(fileURLToPath(import.meta.url));
 
@@ -31,7 +36,7 @@ test('nothing on the agent side reads the hidden state', () => {
   for (const file of readdirSync(LIB)) {
     if (!file.endsWith('.ts')) continue;
     if (file.endsWith('.test.ts')) continue;
-    if (SIMULATOR_SIDE.has(file)) continue;
+    if (file in MAY_SEE_THE_TRUTH) continue;
     const src = readFileSync(join(LIB, file), 'utf8');
     // Comments may discuss it; code may not reach for it.
     const stripped = src
@@ -48,9 +53,10 @@ test('nothing on the agent side reads the hidden state', () => {
   );
 });
 
-test('the allowlist names only files that exist', () => {
+test('every exemption names a file that exists and says why', () => {
   const present = new Set(readdirSync(LIB).filter((f) => f.endsWith('.ts')));
-  for (const named of SIMULATOR_SIDE) {
-    assert.ok(present.has(named), `allowlist names ${named}, which does not exist`);
+  for (const [named, why] of Object.entries(MAY_SEE_THE_TRUTH)) {
+    assert.ok(present.has(named), `exemption names ${named}, which does not exist`);
+    assert.ok(why.length > 5, `${named} is exempt for no stated reason`);
   }
 });

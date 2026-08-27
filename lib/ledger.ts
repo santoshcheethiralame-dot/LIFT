@@ -112,6 +112,7 @@ export class Runner {
       this.context = {
         ...this.context,
         contactsMade: this.context.contactsMade + 1,
+        lastContactDay: action.day,
       };
       // A contact that asks for a fresh mandate or an instrument update is
       // also the pre-debit notice for whatever debit follows it.
