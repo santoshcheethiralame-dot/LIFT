@@ -44,6 +44,16 @@ export type ProposedAction = {
   /** The leading hypothesis at the moment of the decision, and its weight. */
   topCause?: string;
   topP?: number;
+  /**
+   * The three heaviest hypotheses, in order.
+   *
+   * A leading cause on its own hides the shape of the belief: "94% thin
+   * balance" and "42% over-ceiling, 38% risk-block" are both reported as a
+   * top cause, and they are completely different epistemic states. The second
+   * one is a coin toss the agent is about to act on, and the reader should be
+   * able to see that.
+   */
+  belief3?: { cause: string; p: number }[];
 };
 
 /** The state a gate needs, all of it observable. */

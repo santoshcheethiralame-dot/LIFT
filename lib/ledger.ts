@@ -45,6 +45,8 @@ export type LedgerEntry = {
   stopValuePaise?: number;
   topCause?: string;
   topP?: number;
+  /** The three heaviest hypotheses at the moment of the decision. */
+  belief3?: { cause: string; p: number }[];
 } & (Executed | Refused);
 
 /**
@@ -88,6 +90,7 @@ export class Runner {
       ...(action.stopValuePaise === undefined ? {} : { stopValuePaise: action.stopValuePaise }),
       ...(action.topCause === undefined ? {} : { topCause: action.topCause }),
       ...(action.topP === undefined ? {} : { topP: action.topP }),
+      ...(action.belief3 === undefined ? {} : { belief3: action.belief3 }),
     };
 
     if (!verdict.allowed) {

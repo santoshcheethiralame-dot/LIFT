@@ -71,6 +71,15 @@ export type RunResult = {
   finalTopP: number;
   /** The truth, for scoring. Never visible to anything that decides. */
   trueCause: Cause;
+  /**
+   * The day the blocking condition actually lifted, or null if it never did.
+   *
+   * Reporting only, and it is the most useful thing the report can draw: laid
+   * against the days the agent acted, it shows at a glance whether a retry
+   * landed after the money arrived or was spent before it. The agent has no
+   * access to this and never did.
+   */
+  blockLiftedOnDay: number | null;
 };
 
 function categoryFor(amountPaise: number): MandateCategory {
@@ -283,6 +292,7 @@ export function runRecord(
     finalTopCause: final.top.cause,
     finalTopP: final.top.p,
     trueCause: r.latent.cause,
+    blockLiftedOnDay: r.latent.conditionClearsDay,
   };
 }
 
@@ -308,6 +318,7 @@ type Chosen = {
     stopValuePaise?: number;
     topCause?: string;
     topP?: number;
+    belief3?: { cause: string; p: number }[];
   };
 };
 
@@ -348,10 +359,10 @@ function chooseAction(
     lastContactDay: c.lastContactDay,
   });
 
-  let top = { cause: '', p: 0 };
-  for (const [cause, p] of Object.entries(decision.belief)) {
-    if (p > top.p) top = { cause, p };
-  }
+  const ranked = Object.entries(decision.belief)
+    .map(([cause, p]) => ({ cause, p: Number(p.toFixed(4)) }))
+    .sort((a, b) => b.p - a.p);
+  const top = ranked[0] ?? { cause: '', p: 0 };
 
   return {
     kind: decision.kind === 'wait' ? null : decision.kind,
@@ -360,7 +371,8 @@ function chooseAction(
       expectedValuePaise: Math.round(decision.expectedValuePaise),
       stopValuePaise: decision.stopValuePaise,
       topCause: top.cause,
-      topP: Number(top.p.toFixed(4)),
+      topP: top.p,
+      belief3: ranked.slice(0, 3),
     },
   };
 }

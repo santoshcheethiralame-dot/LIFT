@@ -304,6 +304,83 @@ function policyBars(): string {
     aria-label="Net value caused by each policy, diverging from zero">${out.join('')}</svg>`;
 }
 
+/**
+ * Twenty-one days on one axis: when the agent acted, and when the money
+ * actually became available.
+ *
+ * This is the one drawing in the report that puts an agent-side fact and a
+ * world-side fact on the same line, and it is worth the asymmetry. Read
+ * together they answer the only question that matters about a schedule — was
+ * the retry spent before the block lifted, or after. The agent never saw the
+ * lift day and could not have; the reader can, and can therefore mark its
+ * homework.
+ */
+function timeline(r: RunResult): string {
+  const W = 760, L = 8, R = W - 8, y = 30;
+  const x = (d: number) => L + (d / (HORIZON_DAYS - 1)) * (R - L);
+  const out: string[] = [];
+
+  out.push(`<line x1="${L}" y1="${y}" x2="${R}" y2="${y}" class="tl-ax"/>`);
+  for (let d = 0; d < HORIZON_DAYS; d += 7) {
+    out.push(`<line x1="${x(d).toFixed(1)}" y1="${y - 4}" x2="${x(d).toFixed(1)}" y2="${y + 4}" class="tl-ax"/>`);
+    out.push(`<text x="${x(d).toFixed(1)}" y="${y + 17}" class="tl-t" text-anchor="middle">d${d}</text>`);
+  }
+
+  // The window in which money was actually collectable.
+  if (r.blockLiftedOnDay !== null) {
+    out.push(`<rect x="${x(r.blockLiftedOnDay).toFixed(1)}" y="${y - 13}" width="${(R - x(r.blockLiftedOnDay)).toFixed(1)}" height="26" class="tl-open"/>`);
+    out.push(`<line x1="${x(r.blockLiftedOnDay).toFixed(1)}" y1="${y - 13}" x2="${x(r.blockLiftedOnDay).toFixed(1)}" y2="${y + 13}" class="tl-lift"/>`);
+    out.push(`<text x="${(x(r.blockLiftedOnDay) + 5).toFixed(1)}" y="${y - 17}" class="tl-lift-t">block lifts d${r.blockLiftedOnDay}</text>`);
+  } else {
+    out.push(`<text x="${L}" y="${y - 17}" class="tl-t">the block never lifted — no re-presentment could have worked</text>`);
+  }
+
+  r.entries.forEach((e, i) => {
+    const cx = x(e.day);
+    const refused = e.status === 'refused';
+    const paid = e.status === 'executed' && e.railResult === 'succeeded';
+    const isDebit = e.kind === 'retry_debit';
+    const cls = refused ? 'tl-ref' : paid ? 'tl-paid' : isDebit ? 'tl-debit' : 'tl-ask';
+    out.push(`<g class="tl-mark ${cls}" style="--i:${i}" data-day="${e.day}" data-seq="${e.seq}"
+      data-tip="d${e.day} · ${esc(KIND_LABEL[e.kind] ?? e.kind)} · ${refused ? 'refused' : paid ? 'paid' : e.railResult === 'declined' ? 'declined' : 'sent'}">
+      <circle cx="${cx.toFixed(1)}" cy="${y}" r="9" class="tl-hit"/>
+      ${isDebit
+        ? `<rect x="${(cx - 3.5).toFixed(1)}" y="${y - 7}" width="7" height="14" rx="1.5" class="tl-shape"/>`
+        : `<circle cx="${cx.toFixed(1)}" cy="${y}" r="4.5" class="tl-shape"/>`}
+    </g>`);
+  });
+
+  if (r.recovered && r.recoveredOnDay !== null) {
+    out.push(`<text x="${Math.min(x(r.recoveredOnDay) + 8, R - 60).toFixed(1)}" y="${y + 30}" class="tl-paid-t">paid d${r.recoveredOnDay}</text>`);
+  }
+
+  return `<svg viewBox="0 0 ${W} 56" class="tl" role="img"
+    aria-label="Timeline of actions across ${HORIZON_DAYS} days${r.blockLiftedOnDay !== null ? ', block lifted on day ' + r.blockLiftedOnDay : ', block never lifted'}">${out.join('')}</svg>`;
+}
+
+/**
+ * The shape of a belief, not just its leading edge.
+ *
+ * "94% thin balance" and "42% over-ceiling, 38% risk-block" both report as a
+ * top cause and are entirely different situations — the second is a coin toss
+ * the agent is about to act on. Three segments, widths proportional, the rest
+ * left as unlabelled remainder.
+ */
+function beliefBar(e: { belief3?: { cause: string; p: number }[] }): string {
+  const b = e.belief3;
+  if (!b || b.length === 0) return '<span class="quiet">—</span>';
+  const segs = b
+    .map((x, i) => `<i class="bb-${i}" style="width:${(x.p * 100).toFixed(1)}%" title="${esc(x.cause)} ${(x.p * 100).toFixed(1)}%"></i>`)
+    .join('');
+  const rest = Math.max(0, 1 - b.reduce((s, x) => s + x.p, 0));
+  return `<span class="bwrap">
+    <span class="bbar">${segs}<i class="bb-r" style="width:${(rest * 100).toFixed(1)}%"></i></span>
+    <span class="btxt">${esc(b[0]!.cause)} <span class="quiet">${(b[0]!.p * 100).toFixed(0)}%</span>${
+      b[1] ? ` <span class="quiet">· then ${esc(b[1].cause)} ${(b[1].p * 100).toFixed(0)}%</span>` : ''
+    }</span>
+  </span>`;
+}
+
 /** Belief over the life of a record, drawn as the line those numbers describe. */
 function sparkline(r: RunResult): string {
   const pts = r.entries
@@ -355,10 +432,8 @@ function ledgerRows(r: RunResult): string {
       const ev = e.expectedValuePaise === undefined
         ? '<span class="quiet">—</span>'
         : `${rs(e.expectedValuePaise)} <span class="quiet">vs ${rs(e.stopValuePaise ?? 0)} to stop</span>`;
-      const belief = e.topCause === undefined
-        ? '<span class="quiet">—</span>'
-        : `${esc(e.topCause)} <span class="quiet">${pc(e.topP ?? 0)}</span>`;
-      return `<tr class="${refused ? 'r' : ''}">
+      const belief = beliefBar(e);
+      return `<tr class="${refused ? 'r' : ''}" data-seq="${e.seq}">
         <td class="num">d${e.day}<span class="quiet"> ${String(e.istHour).padStart(2, '0')}:00</span></td>
         <td>${esc(KIND_LABEL[e.kind] ?? e.kind)}</td>
         <td>${outcome}</td>
@@ -413,6 +488,7 @@ const recordCards = listed
         <span class="rsum quiet">${esc(summaryOf(r))}</span>
         <span class="quiet dxs">thought <b>${esc(r.finalTopCause)}</b>, was <b class="${right ? 'ok' : 'no'}">${esc(r.trueCause)}</b></span>
       </summary>
+      <div class="tlwrap">${timeline(r)}</div>
       <div class="scroll">
         <table class="ledger">
           <thead><tr><th>when</th><th>action</th><th></th><th>worth</th><th>believed</th><th>because</th></tr></thead>
@@ -676,6 +752,61 @@ b.ok{color:var(--good-ink)} b.no{color:var(--crit-ink)}
 .refusal .src{display:block;color:var(--quiet);font-size:11px;margin-top:2px}
 .empty{padding:26px;text-align:center;color:var(--quiet);border:1px dashed var(--rule-2);border-radius:4px}
 
+/* ---------- record timeline ---------- */
+.tlwrap{padding:16px 16px 6px;border-bottom:1px solid var(--rule);background:var(--panel)}
+.tl{display:block;width:100%;height:auto;overflow:visible;max-width:760px}
+.tl-ax{stroke:var(--rule-2);stroke-width:1}
+.tl-t{fill:var(--quiet);font-family:ui-monospace,Menlo,monospace;font-size:9.5px}
+.tl-open{fill:var(--good);opacity:.09}
+.tl-lift{stroke:var(--good);stroke-width:1.5;stroke-dasharray:2 2}
+.tl-lift-t{fill:var(--good-ink);font-family:ui-monospace,Menlo,monospace;font-size:9.5px}
+.tl-paid-t{fill:var(--good-ink);font-family:ui-monospace,Menlo,monospace;font-size:9.5px}
+.tl-hit{fill:transparent}
+.tl-shape{transition:transform .16s cubic-bezier(.34,1.4,.64,1)}
+.tl-debit .tl-shape{fill:var(--ink-2)}
+.tl-ask .tl-shape{fill:var(--wire)}
+.tl-paid .tl-shape{fill:var(--good)}
+.tl-ref .tl-shape{fill:none;stroke:var(--crit);stroke-width:1.5;stroke-dasharray:2 1.6}
+.tl-mark{cursor:pointer}
+.tl-mark:hover .tl-shape,.tl-mark.on .tl-shape{transform:scale(1.45);transform-box:fill-box;transform-origin:center}
+.ledger tr.on td{background:var(--acc-w)}
+
+/* ---------- belief shape ---------- */
+.bwrap{display:block;min-width:150px}
+.bbar{display:flex;height:5px;border-radius:3px;overflow:hidden;background:var(--panel-3);gap:1px}
+.bbar i{display:block;height:100%}
+.bb-0{background:var(--acc)} .bb-1{background:var(--wire)} .bb-2{background:var(--rule-2)}
+.bb-r{background:transparent}
+.btxt{display:block;font-size:11.5px;margin-top:4px}
+
+/* ---------- theme toggle ---------- */
+.tgl{
+  margin-left:auto;display:flex;align-items:center;gap:0;border:1px solid var(--rule-2);
+  border-radius:20px;overflow:hidden;background:var(--panel);flex:none;
+}
+.tgl button{
+  font:inherit;font-size:11px;padding:4px 10px;border:0;background:transparent;color:var(--quiet);
+  cursor:pointer;transition:background .16s,color .16s;
+}
+.tgl button[aria-pressed="true"]{background:var(--acc);color:#fff}
+:root[data-theme="light"] .tgl button[aria-pressed="true"]{color:#fff}
+
+/* ---------- filter-responsive summary ---------- */
+.substats{
+  display:flex;gap:22px;flex-wrap:wrap;padding:12px 16px;margin-bottom:10px;
+  border:1px solid var(--rule);border-radius:4px;background:var(--panel-2);font-size:12.5px;
+}
+.substats b{font-variant-numeric:tabular-nums;font-size:14px}
+.substats span{color:var(--quiet)}
+
+/* ---------- keyboard hint ---------- */
+.kbd{
+  font-family:ui-monospace,Menlo,monospace;font-size:10.5px;border:1px solid var(--rule-2);
+  border-bottom-width:2px;border-radius:3px;padding:1px 5px;color:var(--ink-2);background:var(--panel);
+}
+.rec.kbfocus{outline:2px solid var(--acc);outline-offset:1px}
+.copied{color:var(--good-ink)!important}
+
 /* ---------- tooltip ---------- */
 #tip{
   position:fixed;z-index:60;pointer-events:none;opacity:0;
@@ -725,6 +856,18 @@ footer{
 @keyframes draw{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
 .rec[open] .spark-line{stroke-dasharray:120}
 
+@keyframes rowIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+@keyframes tlPop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+.rec[open] .tl-mark{
+  animation:tlPop .3s cubic-bezier(.34,1.4,.64,1) both;
+  animation-delay:calc(var(--i) * 55ms);
+  transform-box:fill-box;transform-origin:center;
+}
+.rec[open] .tlwrap{animation:rowIn .26s ease-out both}
+.rec[open] .ledger tbody tr{animation:rowIn .24s ease-out both;animation-delay:calc(var(--i,0) * 26ms)}
+.rec.reflow{animation:rowIn .2s ease-out both}
+nav a{position:relative}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -756,6 +899,11 @@ footer{
   <li><a href="#gates">Gates</a></li>
   <li><a href="#exceptions">Exceptions</a></li>
   <li><a href="#records">Records</a></li>
+  <li class="tgl" role="group" aria-label="Colour theme">
+    <button data-t="light" aria-pressed="false">light</button>
+    <button data-t="auto" aria-pressed="true">auto</button>
+    <button data-t="dark" aria-pressed="false">dark</button>
+  </li>
 </ul></nav>
 
 <div class="wrap">
@@ -974,6 +1122,12 @@ footer{
     <span class="count" id="count"></span>
   </div>
 
+  <div class="substats" id="substats" aria-live="polite"></div>
+  <p class="lede" style="font-size:12.5px;margin:-4px 0 14px">
+    <span class="kbd">/</span> search · <span class="kbd">j</span>&nbsp;<span class="kbd">k</span> move ·
+    <span class="kbd">enter</span> open · <span class="kbd">esc</span> clear
+  </p>
+
   <div id="records-list">${recordCards}</div>
   <div id="empty" class="empty" hidden>Nothing matches. Clear the search or pick a different filter.</div>
 </section>
@@ -1084,6 +1238,32 @@ footer{
     });
     countEl.textContent = shown.toLocaleString("en-IN") + " of " + recs.length;
     emptyEl.hidden = shown !== 0;
+    stats(shown);
+  }
+
+  /* What the current filter actually selects. A count alone tells you the
+     filter worked; this tells you what it found. */
+  var statsEl = document.getElementById("substats");
+  function stats(shown){
+    if (!shown) { statsEl.hidden = true; return; }
+    statsEl.hidden = false;
+    var v = recs.filter(function(r){ return !r.hidden; });
+    var rec = 0, val = 0, recVal = 0, refused = 0, walked = 0;
+    v.forEach(function(r){
+      var a = +r.dataset.amt;
+      val += a;
+      if (r.dataset.out === "y") { rec++; recVal += a; }
+      if (r.dataset.refused === "y") refused++;
+      if (r.querySelector(".tag.crit") && /walked/.test(r.querySelector("summary").textContent)) walked++;
+    });
+    var inr = function(p){ return "₹" + Math.round(p / 100).toLocaleString("en-IN"); };
+    statsEl.innerHTML =
+      "<span>recovered <b>" + (rec / v.length * 100).toFixed(1) + "%</b></span>" +
+      "<span>by value <b>" + (val ? (recVal / val * 100).toFixed(1) : "0.0") + "%</b></span>" +
+      "<span>at risk <b>" + inr(val) + "</b></span>" +
+      "<span>recovered <b>" + inr(recVal) + "</b></span>" +
+      "<span>with a refusal <b>" + refused + "</b></span>" +
+      "<span>walked <b>" + walked + "</b></span>";
   }
 
   function resort(){
@@ -1111,12 +1291,116 @@ footer{
   });
   apply();
 
+  /* Theme. Three states, because "auto" is a real choice and not the absence
+     of one: it follows the operating system and must be reachable again after
+     someone has overridden it. */
+  var tglBtns = [].slice.call(document.querySelectorAll(".tgl button"));
+  function setTheme(t){
+    if (t === "auto") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme", t);
+    try { localStorage.setItem("lift-theme", t); } catch (e) {}
+    tglBtns.forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.t === t)); });
+  }
+  tglBtns.forEach(function(b){ b.addEventListener("click", function(){ setTheme(b.dataset.t); }); });
+  try {
+    var saved = localStorage.getItem("lift-theme");
+    if (saved) setTheme(saved);
+  } catch (e) {}
+
+  /* Timeline and ledger are two views of the same events; hovering either
+     highlights the other. A mark on a line and a row in a table are the same
+     decision, and the reader should not have to work that out. */
+  document.addEventListener("mouseover", function(ev){
+    var mk = ev.target.closest ? ev.target.closest(".tl-mark") : null;
+    if (mk) {
+      var rec = mk.closest(".rec");
+      var row = rec && rec.querySelector('tr[data-seq="' + mk.dataset.seq + '"]');
+      if (row) row.classList.add("on");
+      return;
+    }
+    var tr = ev.target.closest ? ev.target.closest(".ledger tr[data-seq]") : null;
+    if (tr) {
+      var rec2 = tr.closest(".rec");
+      var m2 = rec2 && rec2.querySelector('.tl-mark[data-seq="' + tr.dataset.seq + '"]');
+      if (m2) m2.classList.add("on");
+    }
+  });
+  document.addEventListener("mouseout", function(ev){
+    var mk = ev.target.closest ? ev.target.closest(".tl-mark") : null;
+    if (mk) {
+      var rec = mk.closest(".rec");
+      var row = rec && rec.querySelector('tr[data-seq="' + mk.dataset.seq + '"]');
+      if (row) row.classList.remove("on");
+    }
+    var tr = ev.target.closest ? ev.target.closest(".ledger tr[data-seq]") : null;
+    if (tr) {
+      var rec2 = tr.closest(".rec");
+      var m2 = rec2 && rec2.querySelector('.tl-mark[data-seq="' + tr.dataset.seq + '"]');
+      if (m2) m2.classList.remove("on");
+    }
+  });
+
+  /* Clicking a record id copies its deep link rather than merely following it,
+     because the reason to want that link is to send it to somebody. */
+  document.addEventListener("click", function(ev){
+    var a = ev.target.closest ? ev.target.closest(".rec .id") : null;
+    if (!a) return;
+    ev.preventDefault(); ev.stopPropagation();
+    var url = location.href.split("#")[0] + a.getAttribute("href");
+    var done = function(){
+      var was = a.textContent;
+      a.textContent = "copied";
+      a.classList.add("copied");
+      setTimeout(function(){ a.textContent = was; a.classList.remove("copied"); }, 1100);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function(){ location.hash = a.getAttribute("href"); });
+    } else { location.hash = a.getAttribute("href"); }
+  });
+
+  /* Keyboard. A panel reading 460 records with a mouse is a panel that stops
+     after four. */
+  var kbIndex = -1;
+  function visible(){ return recs.filter(function(r){ return !r.hidden; }); }
+  function focusAt(i){
+    var v = visible();
+    if (!v.length) return;
+    kbIndex = Math.max(0, Math.min(i, v.length - 1));
+    recs.forEach(function(r){ r.classList.remove("kbfocus"); });
+    var el = v[kbIndex];
+    el.classList.add("kbfocus");
+    el.scrollIntoView({ block: "center" });
+  }
+  document.addEventListener("keydown", function(ev){
+    var typing = /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName);
+    if (ev.key === "/" && !typing) { ev.preventDefault(); q.focus(); q.select(); return; }
+    if (ev.key === "Escape") {
+      if (typing) { q.value = ""; apply(); q.blur(); }
+      recs.forEach(function(r){ r.classList.remove("kbfocus"); });
+      kbIndex = -1;
+      return;
+    }
+    if (typing) return;
+    if (ev.key === "j") { ev.preventDefault(); focusAt(kbIndex + 1); }
+    else if (ev.key === "k") { ev.preventDefault(); focusAt(kbIndex - 1); }
+    else if (ev.key === "Enter") {
+      var v = visible();
+      if (kbIndex >= 0 && v[kbIndex]) { v[kbIndex].open = !v[kbIndex].open; }
+    }
+  });
+
   /* A deep link should open the record it points at. */
   function openHash(){
     if (!location.hash) return;
     var el = document.querySelector(location.hash);
     if (el && el.tagName === "DETAILS") { el.open = true; el.scrollIntoView({ block: "center" }); }
   }
+  /* Index the ledger rows so their entrance can stagger. */
+  recs.forEach(function(r){
+    var rows = r.querySelectorAll(".ledger tbody tr");
+    for (var i = 0; i < rows.length; i++) rows[i].style.setProperty("--i", String(i));
+  });
+
   addEventListener("hashchange", openHash);
   openHash();
 })();

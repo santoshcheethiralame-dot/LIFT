@@ -487,6 +487,9 @@ npm install
 npm test              # 127 tests, offline, no keys
 npm run batch         # the headline run, seed 4242
 npm run report        # writes report.html — one file, no server needed
+                      #   hero interval · stability strip · attribution waterfall
+                      #   diverging policies · per-record timeline and audit trail
+                      #   search, sort, keyboard (/ j k enter), light/dark/auto
 npm run view          # or serve it at localhost:4242
 
 npm run stability     # the same method across 30 independent seeds

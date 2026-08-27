@@ -583,3 +583,53 @@ which is exactly the intended fallback and is why it is built that way round.
 
 `prefers-reduced-motion` kills all of it, and there is a print stylesheet
 because somebody will export this to PDF.
+
+## 2026-08-27 — The one drawing that mixes both sides of the boundary
+
+Each record now opens onto a twenty-one day timeline: a mark for every action
+the agent took, and a shaded region for the window in which the money was
+actually collectable.
+
+That second thing is world-side knowledge, and putting it on an agent-side view
+is the only place in this project where the two are deliberately mixed. It earns
+the exception, because read together they answer the only question that matters
+about a schedule — was the retry spent *before* the block lifted, or after. The
+agent never saw the lift day and could not have. The reader can, and can
+therefore mark its homework rather than take the outcome on trust.
+
+The timeline and the ledger are two views of the same events, so hovering
+either highlights the other. A mark on a line and a row in a table are the same
+decision and the reader should not have to work that out.
+
+## 2026-08-27 — A top cause hides the shape of a belief
+
+The ledger reported "THIN_BALANCE 94.6%". That is one number where there were
+seven, and it flattens two completely different situations into the same
+display: 94% on one cause is near-certainty, while 42% against 38% is a coin
+toss the agent is about to act on regardless.
+
+Ledger rows now carry the three heaviest hypotheses as a proportional bar with
+the runner-up named. The cost is three numbers per entry; the gain is that an
+agent acting on a near-tie looks different from one acting on a conviction.
+
+## 2026-08-27 — Features that carry information, motion that shows a relationship
+
+Added, and each earns its place by doing a job:
+
+- **Theme control with three states.** Auto is a real choice rather than the
+  absence of one, and must be reachable again after an override. Persisted.
+- **Live subset statistics.** A count tells you the filter worked; these tell
+  you what it found. Filtering to greedy shows 13.3% recovered against 43%
+  overall — the headline result, visible by narrowing a list.
+- **Keyboard.** `/` to search, `j`/`k` to move, `enter` to open, `esc` to clear.
+  A panel reading 460 records with a mouse is a panel that stops after four.
+- **Copy-link on the record id**, because the reason to want that link is to
+  send it to somebody.
+
+Motion is entrance-only and every piece of it shows a relationship: timeline
+marks appear in the order the agent acted, ledger rows stagger in the same
+sequence, the interval grows outward from its point estimate. Nothing loops,
+nothing floats, nothing moves that is not explaining an order or a link.
+
+Cost of all of it: 2.5 MB, 52,756 nodes, 722 ms to load, 7 ms to filter, 75 ms
+to sort. Measured rather than assumed.
