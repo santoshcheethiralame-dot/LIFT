@@ -76,3 +76,39 @@ Now 29.6% by count and 29.0% by value. **This is a fitted parameter and it is
 declared as one.** The prevalence table was tuned so the control arm reproduces
 a published benchmark. That is legitimate calibration and it is also the single
 assumption every number in this repository rests on.
+
+## 2026-08-27 — The gates are code, and the boundary is a test
+
+Nine rules, each with the source it comes from, each with a test that proves it
+*refuses* rather than a test that proves it passes. A rule added without a
+refusal test fails the suite: the coverage check compares the rule registry
+against the table of refusal cases, so it cannot rot quietly.
+
+Two of them are worth writing down because the convenient reading was
+available and was wrong:
+
+- **A plain reminder is not a pre-debit notice.** A notice has to say what is
+  about to be debited; "you have a payment due" does not. Letting a reminder
+  satisfy the 24-hour rule would have been one line and would have made the
+  agent look better on every record.
+- **A refused debit spends no retry budget.** Gating before the rail rather
+  than after it is the entire reason refusing early is cheap. Three refused
+  proposals leave all three NPCI retries available; three declined ones do not.
+
+The boundary check is deliberately inverted. Files are forbidden from reading
+the hidden state *unless named on an allowlist*, so a file added tomorrow is on
+the agent side by default and fails until somebody decides otherwise in a diff.
+Getting this backwards is how a lift figure quietly becomes a measurement of
+nothing.
+
+## 2026-08-27 — $0, and what that decides
+
+Groq's free tier is 30 requests a minute and 14,400 a day with no card; the
+Gemini free Flash tier is 250-1,500 a day. A batch run touches the model a few
+hundred times and will be run many times over nine days, so Groq is primary and
+Gemini is the fallback. Behind a provider interface with a deterministic stub,
+because every test in this repository has to run offline with no key.
+
+Responses are cached to disk by prompt hash. That is a cost measure and a
+reproducibility measure at the same time: the demo run replays with no network
+and no quota, which is what makes it a demo rather than a gamble.
