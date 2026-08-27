@@ -475,3 +475,52 @@ Replacing the slug with the fact in plain English fixed it outright:
 
 Worth recording because the instinct on reading the first output was that the
 model was weak. It was not; it was uninformed, and by me.
+
+## 2026-08-27 — The cache was serving a truncation, permanently
+
+With the Razorpay demo running, one of three drafted messages fell back to a
+template. The printed reason was `empty`: the model had returned nothing.
+
+It had not. The cache key was built from provider, task, system and user — and
+**not from `maxTokens`**. Earlier runs had used a 120-token cap, under which a
+reasoning model spends its whole budget thinking and returns an empty string
+rather than an error. That empty string was recorded. Raising the cap to 700
+changed nothing, because the key was identical and the cache answered first.
+
+A silent, permanent, self-inflicted wrong answer, surfacing a long way from its
+cause — the symptom was a message quality problem and the fault was in the
+cache.
+
+Two fixes, and the second is the more important:
+
+- `maxTokens` is part of the key. A budget is not a knob, it is part of the
+  question.
+- **An empty response is never cached at all.** It is a failure — a truncated
+  model, a refused generation — and recording a failure makes it permanent.
+  Paying for the call again is cheaper than serving a lie for ever.
+
+The one poisoned entry was purged. Worth writing down because the instinct on
+seeing `[template] ... rejected: empty` was that the model was weak, and the
+model had never been asked.
+
+## 2026-08-27 — Live against the rail, and what that does not prove
+
+`npm run rzp:demo -- --write` takes the batch's own decisions and executes the
+"send a payment link" ones against the real test-mode API. Real calls, real
+`plink_` ids, real URLs.
+
+Only decisions that passed the gates are sent, which matters: putting a refused
+action on the rail anyway would make the gates decorative. The `reference_id`
+carries our record id so the two ledgers can be reconciled rather than matched
+by guesswork.
+
+What it proves is narrow and worth saying precisely: the actions the agent
+decides on are actions the rail accepts, in the shape it wants. It does not show
+recovery of real money, because the population is simulated.
+
+One finding from the account itself: **Subscriptions and Plans return 401 while
+payments, orders, payment links and settlements return 200.** That is not a
+credential problem — the same key works everywhere else — it is the product not
+being enabled. Subscriptions were the intended source of real `payment.failed`
+events via the test charge, so that path is written and remains untested against
+a live account. Stated rather than left to be discovered.

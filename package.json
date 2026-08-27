@@ -21,7 +21,9 @@
     "codes": "tsx scripts/codes.ts",
     "stability": "tsx scripts/stability.ts",
     "silence": "tsx scripts/silence.ts",
-    "drift": "tsx scripts/drift.ts"
+    "drift": "tsx scripts/drift.ts",
+    "rzp": "tsx --env-file=.env.local scripts/rzp-check.ts",
+    "rzp:demo": "tsx --env-file=.env.local scripts/rzp-demo.ts"
   },
   "devDependencies": {
     "@types/node": "^20",

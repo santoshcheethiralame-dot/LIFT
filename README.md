@@ -351,6 +351,41 @@ calibrated posterior and corrupt it with nothing looking wrong.
 has no customer present, so seeing one against a mandate means the integration
 is wrong, not the customer.
 
+### It runs against the real API
+
+`npm run rzp` checks the account read-only. `npm run rzp:demo -- --write` takes
+the batch's own decisions and executes the ones that were "send a payment link"
+against Razorpay's test-mode API — a real call, a real `plink_` id, a real URL:
+
+```
+record 42000085  ₹2,999
+  decided   day 0, 42% chance this is the ask that fixes it
+  worth     ₹2,025 against ₹0 to stop
+  believed  OVER_CEILING at 64%
+  message   [model] Automatic payment ₹2,999 ke liye fail ho gaya hai, isliye
+            aap seedha is link se payment kar sakte hain {{LINK}}
+  created   plink_TUpE5KS8dcP4Ku  created
+  url       https://rzp.io/rzp/waV3Zsi
+```
+
+Only decisions that **passed the gates** are sent. An action that was refused is
+not an action, and putting it on the rail anyway would make the gates
+decorative. The `reference_id` carries our record id, so what the agent decided
+can be reconciled against what the rail did rather than matched up by guesswork
+afterwards.
+
+Two honest notes. The population is simulated, so this shows the agent's actions
+are ones the rail accepts in the shape it wants — not that it recovered real
+money. And **Subscriptions and Plans return 401 on this account while payments,
+orders, payment links and settlements return 200**, which means the product is
+not enabled rather than the key being wrong. The subscription test-charge path —
+the natural source of real `payment.failed` events — is therefore wired and
+untested against a live account.
+
+Nothing writes by default: `rzp:demo` is a dry run unless passed `--write`. A
+script that writes to somebody's account by default is one that will eventually
+write to the wrong account.
+
 Webhook signatures are verified against the **raw bytes** — parse the JSON first
 and the bytes you hash are no longer the bytes that were signed. There is a test
 for exactly that mistake.
@@ -464,6 +499,8 @@ npm run message       # what the model drafts, and what the editor refuses
 npm run silence       # how belief in churn moves as asks go unanswered
 npm run rules         # every gate and its source
 npm run codes         # how Razorpay's decline reasons are read, and which are refused
+npm run rzp           # check the test account, read-only
+npm run rzp:demo      # what would be sent to the rail (add -- --write to send it)
 npm run train         # refit the diagnosis model
 
 RAZORPAY_WEBHOOK_SECRET=... npm run webhook   # receive real test-mode webhooks
