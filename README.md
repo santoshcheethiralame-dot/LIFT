@@ -8,8 +8,21 @@ Razorpay AI Buildathon · Track 03, AI Revenue Recovery
 
 ## The number, and the number under it
 
-Seed 4242. 400 subscription payments that failed. A randomly chosen 34.5% of
-them were left completely alone.
+Across **30 independent batches**, this method causes a mean **+24.4 percentage
+points** of recovery — measured against a randomly assigned control arm that is
+left completely alone.
+
+```
+lift by count, 30 batches of 300 records
+
+  mean      +24.4pp      median +25.1pp      range +13.7pp to +32.1pp      sd 4.5pp
+  oracle    +25.0pp      the true per-record counterfactual, mean across the same batches
+```
+
+The estimator is nearly unbiased: it reports +24.4 where the truth is +25.0.
+Run it with `npm run stability`.
+
+One batch in full, seed 4242, 400 records, `npm run batch`:
 
 ```
                         n      recovered        by value      gross        spent
@@ -24,6 +37,13 @@ treatment (the agent) 262          57.3%           61.0%  ₹1,37,800         �
   net lift             ₹81,835   caused, less what acting cost, less the billing that walked
 ```
 
+**That batch runs above the mean, and this is the place to say so.** Seed 4242
+gives +28.3pp against a 30-batch mean of +24.4 with a standard deviation of 4.5
+— nearly a full deviation high. It was picked arbitrarily before any of the
+stability work existed, but "picked before I knew" is not something a reader
+should have to take on trust. The distribution is the claim; the single batch is
+the thing you can watch run.
+
 **Nearly a third of gross recovery is revenue that arrived anyway.** Every
 vendor in this category reports the gross figure and calls it attribution. The
 published baseline for businesses running *no* dunning automation at all is
@@ -36,7 +56,7 @@ Subtracting it is the whole project.
 npm install && npm test && npm run batch
 ```
 
-110 tests, about 13 seconds, no network, no API key, no runtime dependencies.
+127 tests, about 15 seconds, no network, no API key, no runtime dependencies.
 
 ---
 
@@ -56,10 +76,27 @@ lift by value               +34.7pp              +41.5pp    +29.7pp to +52.9pp
 ```
 
 The truth falls inside the interval. This is asserted as a test, not merely
-printed — `the reported interval contains the truth` in `lib/run.test.ts`. The
-oracle is the part that stays in the simulation. The estimator is the part that
-transfers to a real merchant, and it has been shown to be honest about a fact it
-was denied.
+printed — `the reported interval contains the truth` in `lib/run.test.ts`.
+
+One batch proves nothing about an interval, though, so `npm run stability` does
+it thirty times:
+
+```
+  the truth fell inside the reported 95% interval in 30 of 30 batches
+  mean interval width 23.3pp
+```
+
+**Thirty out of thirty is too good, and that is worth stating rather than
+celebrating.** At 95% nominal coverage, a clean sweep of thirty happens about
+one time in five by chance, so the result is consistent with the claim — but
+paired with a mean width of 23pp, the honest reading is that these intervals are
+conservative rather than sharp. At n=300 the Wald interval is wider than it needs
+to be. That is the right direction to err for a number a merchant will act on,
+and it is not the same as being precise.
+
+The oracle is the part that stays in the simulation. The estimator is the part
+that transfers to a real merchant, and across thirty batches it has been shown to
+be honest about a fact it was denied.
 
 ---
 

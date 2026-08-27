@@ -358,3 +358,44 @@ It carries the greedy runs alongside the two arms of the experiment. Without
 them the audit trail never shows a gate actually stopping anything, because the
 planner tracks its own budgets and trips almost nothing — and a refusal nobody
 can point at is a claim rather than a control.
+
+## 2026-08-27 — The headline seed was a lucky one
+
+Everything in this repository reported a single batch, seed 4242, at +28.3pp.
+That invites exactly the right question — did you pick that seed — and the only
+answer worth giving is the distribution, so `npm run stability` runs thirty
+independent batches.
+
+    mean      +24.4pp     median +25.1pp     range +13.7 to +32.1     sd 4.5pp
+    oracle    +25.0pp     the true counterfactual, same batches
+
+Two findings, and the second one is against me.
+
+**The estimator is nearly unbiased.** +24.4 reported against +25.0 true, across
+thirty batches. That is the property the whole design exists for, and one batch
+could never have shown it.
+
+**Seed 4242 runs nearly a full standard deviation above the mean.** I picked it
+arbitrarily, before any of this existed. But "picked before I knew" is not
+something a reader should have to take on trust, so the README now leads with
+the distribution and states plainly that the demo batch sits above it. The
+single batch is the thing you can watch run; it is not the claim.
+
+Seed 1049 is the one to point at in the pitch: the estimate is +13.7pp and the
+truth is +23.7pp. Ten points wrong, and the interval still catches it. That is
+the argument for reporting intervals rather than point estimates, made by the
+data instead of by me.
+
+## 2026-08-27 — Thirty out of thirty is too good
+
+Interval coverage came out at 30/30 against a nominal 95%. The instinct is to
+put that in a slide. The honest reading is different.
+
+A clean sweep of thirty at 95% nominal happens about one time in five by
+chance, so it is consistent with the claim rather than evidence against it. But
+the mean interval width is 23 percentage points. At n=300 the Wald interval is
+simply wider than it needs to be, and an interval that always contains the truth
+because it contains almost everything is not precision.
+
+Being conservative is the right direction to err for a number a merchant will
+act on. It is not the same as being sharp, and the README says so.
