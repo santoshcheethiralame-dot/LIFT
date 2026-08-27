@@ -362,11 +362,14 @@ npm run batch         # the headline run, seed 4242
 npm run report        # writes report.html — one file, no server needed
 npm run view          # or serve it at localhost:4242
 
+npm run stability     # the same method across 30 independent seeds
 npm run calibrate     # does the control arm match the published benchmark
 npm run calibration   # diagnosis accuracy and calibration, held out
 npm run sensitivity   # the contact-price sweep, on the tuning seed
 npm run replies       # keyword matcher vs model, on labelled replies
 npm run probe         # what the planner decides, grouped by what was really wrong
+npm run message       # what the model drafts, and what the editor refuses
+npm run silence       # how belief in churn moves as asks go unanswered
 npm run rules         # every gate and its source
 npm run codes         # how Razorpay's decline reasons are read, and which are refused
 npm run train         # refit the diagnosis model

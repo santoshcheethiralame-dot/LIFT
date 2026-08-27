@@ -1,0 +1,43 @@
+name: ci
+
+# Two jobs, and the second is the point. Anybody can run tests in CI; this also
+# runs the actual batch and re-derives the headline, so a change that quietly
+# moves the number fails the build rather than reaching a README.
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit
+      # No network, no keys. If this ever needs either, something has gone wrong.
+      - run: npm test
+
+  the-number:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: the control arm still matches the published benchmark
+        run: npm run calibrate
+      - name: diagnosis is still calibrated on held-out data
+        run: npm run calibration
+      - name: the headline run
+        run: npm run batch
+      - name: the report regenerates identically
+        run: |
+          npm run report
+          git diff --exit-code --stat report.html \
+            || (echo "report.html is stale — run 'npm run report' and commit it" && exit 1)
