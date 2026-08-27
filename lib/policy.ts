@@ -31,6 +31,19 @@ export type ProposedAction = {
   amountPaise: number;
   /** Why the agent wants this. Recorded whether or not it is allowed. */
   reason: string;
+  /**
+   * The arithmetic behind the choice, where there was any.
+   *
+   * An audit trail that records what was done is a log. One that records what
+   * it was worth, what was believed at the time, and what the alternative was
+   * scored at, is something a person can disagree with six months later.
+   */
+  expectedValuePaise?: number;
+  /** What stopping instead was worth. Always zero, and recorded anyway. */
+  stopValuePaise?: number;
+  /** The leading hypothesis at the moment of the decision, and its weight. */
+  topCause?: string;
+  topP?: number;
 };
 
 /** The state a gate needs, all of it observable. */

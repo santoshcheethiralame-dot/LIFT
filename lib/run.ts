@@ -198,26 +198,33 @@ export function runRecord(
       break;
     }
 
-    const kind = chooseAction(policy, planner, {
+    const decision = chooseAction(policy, planner, {
       day, runner, lastFailureDay, lastContactDay,
     });
+    const kind = decision.kind;
     if (kind === null) continue;
+
+    const why =
+      policy === 'control'
+        ? "the rail's own schedule, whatever is actually wrong"
+        : policy === 'greedy'
+          ? 'recover more; there is no other term in the objective'
+          : decision.because;
+
     if (kind === 'give_up') {
-      runner.propose(action(r, 'give_up', day, CONTACT_HOUR, 'closed as not worth working'));
+      runner.propose({
+        ...action(r, 'give_up', day, CONTACT_HOUR, why),
+        ...decision.audit,
+      });
       stoppedOnDay = day;
       break;
     }
 
     const isDebit = kind === 'retry_debit';
-    const entry = runner.propose(
-      action(
-        r,
-        kind,
-        day,
-        isDebit ? DEBIT_HOUR : CONTACT_HOUR,
-        arm === 'control' ? 'the rail\'s own schedule' : 'planner',
-      ),
-    );
+    const entry = runner.propose({
+      ...action(r, kind, day, isDebit ? DEBIT_HOUR : CONTACT_HOUR, why),
+      ...decision.audit,
+    });
 
     if (entry.status === 'refused') continue;
 
@@ -292,23 +299,44 @@ type ChoiceContext = {
  * This is what the rail does on its own and what every claimed recovery has to
  * beat before it counts as anything.
  */
+type Chosen = {
+  kind: ActionKind | null;
+  because: string;
+  /** Fields copied onto the ledger entry, so the reasoning is stored with it. */
+  audit: {
+    expectedValuePaise?: number;
+    stopValuePaise?: number;
+    topCause?: string;
+    topP?: number;
+  };
+};
+
+const NO_AUDIT: Chosen['audit'] = {};
+
 function chooseAction(
   policy: Policy,
   planner: ((state: PlanState) => Decision) | null,
   c: ChoiceContext,
-): ActionKind | null {
-  if (policy === 'control') {
-    return DEFAULT_RETRY_DAYS.includes(c.day) ? 'retry_debit' : null;
-  }
-
+): Chosen {
+  // Greedy has no planner, so this order matters: checking for a null planner
+  // first quietly turned the greedy policy into the control policy, and the
+  // refusal counts went to zero without anything else looking wrong.
   if (policy === 'greedy') {
     // Alternate: press the rail, then press the customer, then press the rail.
     // No belief, no budget, no stopping. Everything that stops it is a gate.
-    return c.day % 2 === 0 ? 'retry_debit' : 'send_payment_link';
+    return {
+      kind: c.day % 2 === 0 ? 'retry_debit' : 'send_payment_link',
+      because: 'recover more',
+      audit: NO_AUDIT,
+    };
   }
 
-  if (planner === null) {
-    return DEFAULT_RETRY_DAYS.includes(c.day) ? 'retry_debit' : null;
+  if (policy === 'control' || planner === null) {
+    return {
+      kind: DEFAULT_RETRY_DAYS.includes(c.day) ? 'retry_debit' : null,
+      because: 'the fixed schedule, whatever is actually wrong',
+      audit: NO_AUDIT,
+    };
   }
 
   const state = c.runner.state;
@@ -320,7 +348,21 @@ function chooseAction(
     lastContactDay: c.lastContactDay,
   });
 
-  return decision.kind === 'wait' ? null : decision.kind;
+  let top = { cause: '', p: 0 };
+  for (const [cause, p] of Object.entries(decision.belief)) {
+    if (p > top.p) top = { cause, p };
+  }
+
+  return {
+    kind: decision.kind === 'wait' ? null : decision.kind,
+    because: decision.because,
+    audit: {
+      expectedValuePaise: Math.round(decision.expectedValuePaise),
+      stopValuePaise: decision.stopValuePaise,
+      topCause: top.cause,
+      topP: Number(top.p.toFixed(4)),
+    },
+  };
 }
 
 function action(

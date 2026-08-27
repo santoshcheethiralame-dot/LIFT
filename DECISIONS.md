@@ -313,3 +313,48 @@ of the single reading that changes the plan.
 
 Now `appearsIn()`, with the ordinal suffixes, and a test that also pins the
 other direction: 15 must not be found inside 150.
+
+## 2026-08-27 — The audit trail had to hold the reasoning, not just the actions
+
+The ledger recorded what was done. The track's bar is "show the audit trail",
+and a list of actions is a log, not an audit trail. So every entry now carries
+the arithmetic behind it: what the action was worth, what stopping instead was
+worth, what the leading hypothesis was at that moment and how strongly it was
+held.
+
+One record reads, in full:
+
+    d12  re-present  DECLINED  ₹108 vs ₹0 to stop  THIN_BALANCE 94.6%  42% chance the block has lifted since day 0
+    d18  re-present  DECLINED  ₹90  vs ₹0 to stop  THIN_BALANCE 90.8%  55% chance the block has lifted since day 12
+    d20  re-present  DECLINED  ₹24  vs ₹0 to stop  THIN_BALANCE 79.4%  18% chance the block has lifted since day 18
+
+You can watch the belief decay and the expected value fall with it. That is a
+thing somebody can disagree with six months later, which is the difference.
+
+## 2026-08-27 — Greedy had quietly become the control policy
+
+Refactoring `chooseAction` to return the reasoning alongside the action put the
+null-planner check first. Greedy has no planner — only the planner policy
+builds one — so greedy fell through into the control branch and started running
+the fixed schedule.
+
+Nothing looked wrong. The batch ran, the numbers were plausible, every other
+test passed. The only signal was `the greedy policy is stopped by the gates,
+repeatedly` going from 3,534 refusals to zero.
+
+That test was written to make sure the gates kept working. It caught the
+opposite thing: the gates were fine and the policy being gated had evaporated.
+Worth remembering that a test pinning an *effect* catches causes you did not
+think of, and one pinning an implementation catches nothing.
+
+## 2026-08-27 — The report is one file with nothing under it
+
+`npm run report` writes a single self-contained `report.html`: no framework, no
+server, no dependencies, no network, and it opens from the filesystem. The repo
+has zero runtime dependencies and adding a UI framework to draw six tables
+would have been the moment that stopped being true.
+
+It carries the greedy runs alongside the two arms of the experiment. Without
+them the audit trail never shows a gate actually stopping anything, because the
+planner tracks its own budgets and trips almost nothing — and a refusal nobody
+can point at is a claim rather than a control.

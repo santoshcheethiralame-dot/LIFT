@@ -40,6 +40,11 @@ export type LedgerEntry = {
   amountPaise: number;
   /** The agent's stated reason, recorded whether or not the action ran. */
   reason: string;
+  /** The arithmetic behind it, where the policy had any. */
+  expectedValuePaise?: number;
+  stopValuePaise?: number;
+  topCause?: string;
+  topP?: number;
 } & (Executed | Refused);
 
 /**
@@ -77,6 +82,12 @@ export class Runner {
       kind: action.kind,
       amountPaise: action.amountPaise,
       reason: action.reason,
+      ...(action.expectedValuePaise === undefined
+        ? {}
+        : { expectedValuePaise: action.expectedValuePaise }),
+      ...(action.stopValuePaise === undefined ? {} : { stopValuePaise: action.stopValuePaise }),
+      ...(action.topCause === undefined ? {} : { topCause: action.topCause }),
+      ...(action.topP === undefined ? {} : { topP: action.topP }),
     };
 
     if (!verdict.allowed) {

@@ -13,7 +13,9 @@
     "rules": "tsx scripts/rules.ts",
     "probe": "tsx scripts/probe.ts",
     "replies": "tsx scripts/replies.ts",
-    "message": "tsx scripts/message-demo.ts"
+    "message": "tsx scripts/message-demo.ts",
+    "report": "tsx scripts/report.ts",
+    "view": "tsx scripts/serve.ts"
   },
   "devDependencies": {
     "@types/node": "^20",
