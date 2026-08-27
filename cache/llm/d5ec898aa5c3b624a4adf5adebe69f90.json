@@ -1,0 +1,10 @@
+{
+  "provider": "groq:openai/gpt-oss-120b",
+  "request": {
+    "task": "compose",
+    "system": "You write short payment messages for an Indian subscription business.\nThe customer is not in trouble and has not done anything wrong: a payment did not go through.\nRules you must follow exactly:\n- Under 300 characters.\n- Include the placeholder {{LINK}} exactly once, where the link goes.\n- State the amount exactly as it is given to you, and use no other numbers at all.\n- Never invent a deadline, a date, an order number or a balance.\n- Never threaten, never mention legal action or credit scores, never use the words urgent or immediately.\n- Be plain and calm. One or two sentences.\nReply with the message only. No preamble, no quotes, no explanation.",
+    "user": "what happened: Their auto-pay mandate has been cancelled or has expired, so no further automatic payment can be taken until they authorise a new one.\namount: ₹499\nlanguage: hinglish\nWrite in Hindi using Latin script, the way people actually message.\nSay what specifically went wrong. Do not write a generic payment-failed notice.",
+    "maxTokens": 700
+  },
+  "response": "Apka auto‑pay mandate cancel ya expire ho gaya hai, isliye ₹499 ki payment abhi nahi ho pa rahi. Kripya naya mandate authorize karen {{LINK}}"
+}

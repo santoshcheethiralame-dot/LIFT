@@ -215,6 +215,11 @@ day is accepted only if it literally appears in the message. Below 0.55
 confidence the reading is discarded and it escalates to a person, because
 chasing someone who already paid is worse than ten seconds of attention.
 
+Measured against the keyword baseline on 39 labelled replies: **97.4% against
+76.9%**, and 92.9% against 64.3% on the fourteen marked hard. This is the one
+place in the system where a model beat the arithmetic, and it was decided by
+running both rather than by preferring one.
+
 **`llm.ts`** — provider interface, three backends (deterministic stub, Groq,
 Gemini), a PII guard that throws rather than sanitises, and a disk cache keyed
 by request hash that is **committed to the repository**. The recorded answers

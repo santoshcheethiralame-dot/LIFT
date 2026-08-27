@@ -154,8 +154,14 @@ npm run batch
 > message has to come from the amount I supplied, which catches invented
 > deadlines, order numbers and balances in one rule.
 >
-> And it reads replies. Against a keyword matcher that scores seventy-seven per
-> cent, on a labelled set, and whichever wins is what runs.
+> And it reads replies. I built a keyword matcher to compete with it, on
+> thirty-nine hand-labelled English and Hinglish messages. The matcher gets
+> seventy-seven per cent. The model gets ninety-seven.
+>
+> That is the one place in this system where a model beat the arithmetic, and I
+> only know it because I built both and ran them. On the fourteen I marked hard
+> it is ninety-three against sixty-four — "done", "ok 15 ko", "next month 3rd".
+> A keyword list cannot reach those.
 >
 > One thing I will not claim: that better copy recovers more money. My simulated
 > customer does not read — response is drawn from the cause, not the wording. So

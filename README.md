@@ -282,9 +282,24 @@ the same editor, pinned by a test across each kind, language and amount, so the
 worst message this system can send is a correct dull one.
 
 **Reading replies.** Contested, so both were built and both are scored on 39
-hand-written English/Hinglish replies. A keyword matcher gets **76.9%**, with a
-test pinning it above 70% so nobody can quietly weaken the baseline to flatter
-the model. `npm run replies` prints the comparison; whichever wins is what runs.
+hand-written English/Hinglish replies. `npm run replies`:
+
+```
+  keyword matcher   76.9%  (30/39)      on the 14 marked hard: 64.3%
+  language model    97.4%  (38/39)      on the 14 marked hard: 92.9%
+                                        groq, openai/gpt-oss-120b
+```
+
+The model wins, decisively, and it wins where it should: `done`, `ok 15 ko`,
+`next month 3rd`, `someone else used my card` — short, unpunctuated, mixed-script
+messages a keyword list cannot reach. There is a test pinning the baseline above
+70% so nobody can quietly weaken it to flatter the model.
+
+The single miss is arguably the label rather than the model. *"I am not going to
+pay for something I cancelled in 2 months ago"* is labelled `disputes`; the model
+read `cancel_request` at 0.93. Someone billed for a subscription they cancelled
+is doing both, and either reading routes the record to a human, so the
+operational consequence is the same.
 
 The validator is stricter than the classifier. A promise to pay on the 7th is
 accepted only if the customer literally wrote a 7 — no inference. Below 0.55
@@ -424,8 +439,9 @@ smaller than the gross figure a dunning vendor puts on a slide.
   parts that do not — signature verification and the decline-code mapping — are
   tested, and nothing else in the repo depends on the client. `npm run batch`
   never touches it.
-- **No model has been scored on the reply set yet.** Without a key,
-  `npm run replies` scores the offline stub and says so in as many words.
+- **The model's contribution to recovery is unmeasurable here**, by
+  construction — see above. Its 97.4% on reply reading is measured; its effect
+  on money is not, and is not claimed.
 
 ---
 

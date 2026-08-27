@@ -158,7 +158,9 @@ export async function readReply(
       task: 'read-reply',
       system: SYSTEM,
       user: text,
-      maxTokens: 120,
+      // Generous, because a reasoning model that runs out mid-thought
+      // returns an empty string rather than an error.
+      maxTokens: 700,
     });
     reading = validate(res.text, text);
   } catch {

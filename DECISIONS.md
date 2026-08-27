@@ -426,3 +426,52 @@ moving the world.
 rarely the problem, the mechanism this method rests on has less to work on. That
 merchant should buy this for less, and the README says so rather than leaving it
 to be discovered.
+
+## 2026-08-27 — The model won the one contest it was entered in
+
+With a key, `npm run replies` stopped scoring a stub and started scoring a
+model. Groq's Llama models are gone as of this year; `openai/gpt-oss-120b` is
+the strongest thing on the free tier.
+
+    keyword matcher   76.9%  (30/39)      on the 14 marked hard: 64.3%
+    language model    97.4%  (38/39)      on the 14 marked hard: 92.9%
+
+Decisive, and decided by running both rather than by preferring one. It wins
+exactly where it should: `done`, `ok 15 ko`, `next month 3rd`, `someone else
+used my card` — short, unpunctuated, mixed-script, which is what a real reply
+looks like and what a keyword list cannot reach.
+
+The single miss is arguably my label. *"I am not going to pay for something I
+cancelled in 2 months ago"* is labelled `disputes`; the model read
+`cancel_request` at 0.93 confidence. Somebody billed for a subscription they
+cancelled is doing both at once, and either reading sends the record to a human,
+so nothing downstream differs. Left in the set with the disagreement recorded
+rather than relabelled to make the score look better.
+
+One deployment note worth keeping: the default is a reasoning model, and it
+spends most of its token budget thinking. At the 120-token cap the callers
+originally used, it returned an **empty string** rather than an error — a
+silent failure that looks exactly like a model with nothing to say. The budgets
+are now 700.
+
+## 2026-08-27 — A slug is not a fact
+
+The first drafts came back worse than the templates they were meant to beat.
+Every one of them said a version of "we couldn't process your payment", and not
+one said what had actually gone wrong.
+
+The cause was in the prompt. It passed an intent name — `reauthorise`,
+`pay-link`, `update-instrument` — and expected the model to know what those
+meant. A model cannot be specific about something it was never told.
+
+Replacing the slug with the fact in plain English fixed it outright:
+
+    before   We couldn't process your payment of ₹499. Please update your
+             payment details here: {{LINK}}
+
+    after    Your auto-pay mandate for ₹499 has been cancelled or expired, so
+             the payment could not be processed. Please authorize a new
+             payment here: {{LINK}}
+
+Worth recording because the instinct on reading the first output was that the
+model was weak. It was not; it was uninformed, and by me.

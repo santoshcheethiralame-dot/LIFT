@@ -159,17 +159,36 @@ export async function compose(
   brief: Brief,
   provider: Provider,
 ): Promise<Composed> {
-  const intent = {
-    request_new_mandate: 'reauthorise',
-    request_instrument_update: 'update-instrument',
-    send_payment_link: 'pay-link',
-    remind: 'nudge',
+  // The model is told the *fact*, not a slug standing in for it.
+  //
+  // The first version passed an intent name — `reauthorise`, `pay-link` — and
+  // the drafts came back vaguer than the templates they were meant to beat.
+  // Every one of them said some version of "we couldn't process your payment"
+  // and not one said what had actually gone wrong. A model cannot be specific
+  // about something it was never told. The slug was the fault, not the model.
+  const fact = {
+    request_new_mandate:
+      'Their auto-pay mandate has been cancelled or has expired, so no further ' +
+      'automatic payment can be taken until they authorise a new one.',
+    request_instrument_update:
+      'The card saved against their subscription is no longer usable — expired ' +
+      'or replaced — so it needs to be swapped for another.',
+    send_payment_link:
+      'The automatic payment did not go through, and this one is easiest to ' +
+      'settle directly through a link rather than by fixing the saved method.',
+    remind:
+      'Their payment is still outstanding. Nothing is wrong with their setup; ' +
+      'this is a reminder, not a request to fix anything.',
   }[brief.kind];
 
   const user = [
-    `intent: ${intent}`,
+    `what happened: ${fact}`,
     `amount: ${rupees(brief.amountPaise)}`,
     `language: ${brief.language}`,
+    brief.language === 'hinglish'
+      ? 'Write in Hindi using Latin script, the way people actually message.'
+      : 'Write in plain English.',
+    'Say what specifically went wrong. Do not write a generic payment-failed notice.',
   ].join('\n');
 
   let draft = '';
@@ -178,7 +197,7 @@ export async function compose(
       task: 'compose',
       system: SYSTEM,
       user,
-      maxTokens: 200,
+      maxTokens: 700,
     });
     draft = res.text.trim().replace(/^["']|["']$/g, '');
   } catch {
