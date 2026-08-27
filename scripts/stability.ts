@@ -18,6 +18,8 @@
  * cannot be checked from a single run at all.
  */
 
+import { mkdirSync, writeFileSync } from 'node:fs';
+
 import { generateBatch } from '../lib/generate.js';
 import { runBatch } from '../lib/run.js';
 import { measure, oracleLift } from '../lib/measure.js';
@@ -99,6 +101,33 @@ console.log(
 );
 console.log('  mean interval width ' + (meanWidth * 100).toFixed(1) + 'pp');
 console.log('');
+// Written out so the report can draw thirty batches without running them. Half
+// an hour of compute does not belong in a build that has to finish in seconds.
+mkdirSync('data', { recursive: true });
+writeFileSync(
+  'data/stability.json',
+  JSON.stringify(
+    {
+      seeds: SEEDS,
+      count: COUNT,
+      meanLift: mean,
+      medianLift: median,
+      sdLift: sd,
+      minLift: lifts[0],
+      maxLift: lifts[lifts.length - 1],
+      meanOracle: oracleMean,
+      covered,
+      meanWidth,
+      rows,
+    },
+    null,
+    2,
+  ) + '\n',
+);
+console.log('');
+console.log('  written to data/stability.json');
+console.log('');
+
 if (covered / SEEDS >= 0.9) {
   console.log('  An estimator that claims 95% and delivers about 95% is one you can');
   console.log('  hand to a merchant who has no oracle to check it against.');

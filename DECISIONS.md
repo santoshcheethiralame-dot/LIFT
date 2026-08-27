@@ -524,3 +524,62 @@ credential problem — the same key works everywhere else — it is the product 
 being enabled. Subscriptions were the intended source of real `payment.failed`
 events via the test charge, so that path is written and remains untested against
 a live account. Stated rather than left to be discovered.
+
+## 2026-08-27 — The interval was the thesis and the fine print at once
+
+The report argued at length that the interval matters more than the point
+estimate, and then rendered the interval as 12px grey text under a large green
+number. The design contradicted the argument.
+
+It is now the hero: one figure, with the 95% interval drawn beneath it on an
+axis, zero marked, the point marked, and the oracle truth as a tick on the same
+line. You can see the estimate is high *and* that the interval still contains
+the truth without reading a word. Three of the four old stat tiles dropped to a
+supporting row at a third the weight, because four equal figures when the story
+is one number is the commonest way a chart misses its point.
+
+Three charts were added and each replaces something that was prose or a table:
+the stability strip (thirty intervals, sorted, with every oracle tick visible
+inside its interval), the attribution waterfall, and the policy comparison as
+diverging bars — diverging because polarity *is* the finding and a table makes
+you read a minus sign to notice.
+
+## 2026-08-27 — Amber and red cannot be separated by hue
+
+The palette was run through a colour-vision validator rather than chosen by
+eye, and the first four attempts failed the same check: warning and critical sat
+at 1.9–6.0 ΔE under deuteranopia. Both hues collapse toward yellow-brown, so no
+amount of hue adjustment fixes it.
+
+What fixed it was a deliberate **lightness** gap between the two — warning
+lighter, critical darker — which took deutan separation to 8.1 in the light
+theme and 8.7 in the dark. Every check passes in both:
+
+    light   accent #2B4ACF   good #0B7D57   warn #B08016   crit #A0221A
+    dark    accent #6580E5   good #12A574   warn #B58E1E   crit #CE4032
+
+Then a second finding, from measuring rather than assuming. Those values are
+correct as **chart marks**, which need 3:1 against their surface. The same
+values as **small text on a tinted wash** measured 3.1–4.4:1, which fails WCAG
+AA — four elements were failing, including every status chip. Marks and text
+have different contrast requirements and one token cannot serve both. There is
+now a separate `-ink` step for text, and a sweep of nineteen text/background
+pairs passes in both themes.
+
+The light secondary grey failed the same way at 4.05:1 and was darkened until it
+did not.
+
+## 2026-08-27 — Animations that are invisible when they fail
+
+Every animated element renders in its final state by default. A class added by
+an IntersectionObserver applies an animation that runs *from* an offset back to
+that state. If the observer never fires — a hidden tab, no JS, an old browser —
+nothing is missing, it is simply static.
+
+That was not theoretical: the browser used to check this work reported
+`visibilityState: hidden`, so neither `requestAnimationFrame` nor
+`IntersectionObserver` ever fired. The page rendered correctly and unanimated,
+which is exactly the intended fallback and is why it is built that way round.
+
+`prefers-reduced-motion` kills all of it, and there is a print stylesheet
+because somebody will export this to PDF.
