@@ -8,6 +8,23 @@ a demo, and this one takes 26 seconds. And **say the unflattering numbers out
 loud**; they are the strongest thing here, and a panel that has heard forty
 pitches will notice they are the only ones being said.
 
+## Before you press record
+
+Do these first. None of them belong in the video.
+
+- `npm install` — done, off camera.
+- Run `npm run batch` once to warm Node, then clear the terminal. A cold first
+  run is slower and you will be tempted to cut it.
+- Open `report.html` in a second window, scrolled to the top, in **dark mode**.
+  The charts were designed there first.
+- Terminal font at 16pt or larger. A panel may watch this on a laptop.
+- Close every notification. Do not record a Slack toast.
+- Have this deep link on the clipboard — it is the record you open at 2:50:
+
+      report.html#r-treatment-42000305
+
+Record the terminal and the report. **No slides.** Nothing here needs one.
+
 ---
 
 ## 0:00 — 0:35 · The thing nobody subtracts
@@ -65,77 +82,90 @@ npm run batch
 
 ---
 
-## 1:40 — 2:40 · Two results worth the panel's attention
+## 1:20 — 2:10 · Is the estimator honest
 
-*Scroll to the estimator check.*
+*Switch to `report.html`. Top of the page.*
 
-> A hold-out arm is an estimate. Because this world is synthetic I can also run
-> every record down both branches and get the exact counterfactual, which a real
-> merchant can never do.
->
-> Oracle truth: twenty-five point three. Hold-out estimate: twenty-eight point
-> three. Inside the interval. That is asserted as a test, not printed as a
-> claim.
->
-> One batch proves nothing about an interval, so it runs thirty times. The truth
-> landed inside every one of them.
->
-> Thirty out of thirty against a nominal ninety-five is *too good*, and I would
-> rather say that than put it on a slide. It happens about one time in five by
-> chance, so it is consistent — but the mean width is twenty-three points. These
-> intervals are conservative, not sharp. That is the right direction to err for
-> a number somebody acts on, and it is not the same as being precise.
->
-> The best single record for this is seed 1049. The estimate is plus thirteen
-> point seven. The truth is plus twenty-three point seven. Ten points wrong —
-> and the interval still catches it. That is the argument for intervals, made by
-> the data rather than by me.
+> Here is that same lift, and here is the point everything rests on. The
+> interval is drawn, not written in a footnote — zero on the left, the estimate
+> as the dot, and the black tick is the truth. You can see the estimate sits
+> high and the interval still contains the truth.
 
-*Scroll to the three-policy table.*
+*Scroll to the stability strip.*
 
-> Then the result I did not expect. I added a greedy policy — retry every day,
-> message every day, never stop. Not a straw man: it is what you get when the
-> objective is "recover more" and nothing else is written down.
+> One batch proves nothing about an interval, so it runs thirty times. Each row
+> is a batch: the bar is its 95% interval, the dot its estimate, the coloured
+> tick what actually happened.
 >
-> It recovers thirty-nine per cent against the planner's sixty-two. It alienates
-> a hundred and twenty-nine customers. It destroys seventy-one thousand rupees.
+> Every tick is inside its bar. Thirty out of thirty.
 >
-> **The agent that maximises recovery recovers less.** It burns all three NPCI
-> retries by day four, before the blocking conditions have cleared, and chases
-> people until they stop listening.
+> And that is *too good*, which I would rather say than put on a slide. At 95%
+> nominal, a clean sweep of thirty happens about one time in five by chance — so
+> it is consistent, but the mean width is twenty-three points. These intervals
+> are conservative, not sharp.
+
+*Point at the top row — the flagged one.*
+
+> This is the row that earns the whole design. Estimate plus thirteen point
+> seven. Truth plus twenty-three point seven. Ten points wrong — and the
+> interval still catches it. A single number would have been quietly wrong and
+> nobody would have known.
 
 ---
 
-## 2:40 — 3:35 · Why it works
+## 2:10 — 2:50 · The result I did not expect
+
+*Scroll to the policy chart.*
+
+> I added a third policy called greedy: retry every day, message every day,
+> never stop. Not a straw man — it is what you get when the objective is
+> "recover more" and nothing else is written down.
+>
+> Planner to the right, ninety-seven thousand. Greedy to the left, destroying
+> seventy-one thousand.
+>
+> **The agent that maximises recovery recovers less.** Thirty-nine per cent
+> against the planner's sixty-two. It burns all three NPCI retries by day four,
+> before the blocking conditions have cleared, and chases people until they stop
+> listening — and then nothing recovers them.
+
+---
+
+## 2:50 — 3:40 · Why it works, and the audit trail
 
 > The biggest cause of a failed recurring debit is not a dead card. It is a thin
-> balance — forty-four per cent — and a thin balance is not a permanent
-> condition. It is a wait, and the length of the wait is a date the merchant
-> does not have: the day the salary lands.
+> balance — forty-four per cent — and that is not a permanent condition. It is a
+> wait, and its length is a date the merchant does not have: the day the salary
+> lands.
 >
-> But the merchant *has watched this customer's previous failures get paid*. So
-> those days of the month become a posterior over their salary date, and that
-> replaces the population curve with this customer's own.
+> But the merchant has *watched this customer's previous failures get paid*. So
+> those dates become a posterior over their payday.
 
-*Open a thin-balance record in the report.*
+*Paste the deep link: `report.html#r-treatment-42000305`.*
 
-> This customer's block lifts on day ten. The agent knows their payday is the
-> third. It waits nine days doing nothing, and strikes on the day the money
-> arrives. Days one, three and seven miss it completely.
+> This customer has been paid on the 1st, three times. The agent knows their
+> money lands on day nine. So it does nothing for eight days — and strikes on
+> day eight and day nine. Recovered, two thousand rupees, on the day the balance
+> arrived.
 >
-> And every row here is the audit trail: what was proposed, whether it was
-> allowed or refused, what it was worth against stopping, what was believed at
-> that moment, and why. You can watch the belief decay and the expected value
-> fall with it.
+> Days one, three and seven — what the rail does on its own — miss this record
+> completely.
 
-*Switch the filter to greedy, open a refused row.*
+*Point down the ledger rows.*
+
+> And every row is the audit trail. What was proposed, whether it was allowed or
+> refused, what it was worth against stopping, what the agent believed at that
+> moment, and why. You can watch the belief decay and the expected value fall
+> with it.
+
+*Filter to greedy, open a row with a refusal.*
 
 > Nine gates, ordinary code, no model near them. NPCI's retry budget. The
-> non-peak Autopay windows. The RBI e-mandate pre-debit notice. The Fair
-> Practices Code contact hours. Every refusal carries the rule and its source.
+> non-peak Autopay windows. The RBI pre-debit notice. The Fair Practices Code
+> contact hours. Every refusal names the rule and where it comes from.
 >
-> The planner trips almost none of them, which is exactly why the greedy runs
-> are in here — a gate that never refuses is untested, not proven safe.
+> The planner trips almost none of them — which is exactly why greedy is in
+> here. A gate that never refuses is untested, not proven safe.
 
 ---
 
