@@ -23,8 +23,13 @@ pitches will notice they are the only ones being said.
 > This is a recovery agent that reports what it *caused*. It leaves a randomly
 > chosen third of the population completely alone, and the difference between
 > the arms is the only number it claims.
+>
+> Across thirty independent batches that difference is twenty-four point four
+> percentage points, against a true value of twenty-five. The estimator is
+> nearly unbiased, and one batch could never have shown you that.
 
-*On screen: the README's opening block.*
+*On screen: the README's opening block — the distribution first, the single
+batch second.*
 
 ---
 
@@ -33,11 +38,11 @@ pitches will notice they are the only ones being said.
 *Type it. Let it run.*
 
 ```bash
-npm test        # 110 tests, 13 seconds, no network, no key
+npm test        # 127 tests, 15 seconds, no network, no key
 npm run batch
 ```
 
-> A hundred and ten tests, offline, no API key, no runtime dependencies.
+> A hundred and twenty-seven tests, offline, no API key, no runtime dependencies.
 >
 > Four hundred failed subscription payments. A hundred and thirty-eight left
 > alone; the rest worked by the agent.
@@ -46,11 +51,17 @@ npm run batch
 > retries on days one, three and seven, which happen whether or not anybody
 > builds anything. The agent gets fifty-seven.
 >
-> Lift: twenty-eight percentage points, with a confidence interval, because at
-> four hundred records a point estimate on its own is a decoration.
+> Lift: twenty-eight percentage points on this batch, with a confidence
+> interval, because at four hundred records a point estimate on its own is a
+> decoration.
 >
-> And here — thirty-two per cent of gross recovery is unearned. That is the part
-> a dunning invoice would still charge for.
+> And I should say — this batch runs high. Twenty-eight against a thirty-batch
+> mean of twenty-four, which is nearly a full standard deviation. I picked the
+> seed before I had the stability run, and you should not have to take that on
+> trust, so the README leads with the distribution and says so.
+>
+> Thirty-two per cent of gross recovery is unearned. That is the part a dunning
+> invoice would still charge for.
 
 ---
 
@@ -63,11 +74,22 @@ npm run batch
 > merchant can never do.
 >
 > Oracle truth: twenty-five point three. Hold-out estimate: twenty-eight point
-> three. Inside the interval. The oracle stays in the simulation — the estimator
-> is the part that transfers to a real merchant, and I have shown it is honest
-> about a fact it was denied.
+> three. Inside the interval. That is asserted as a test, not printed as a
+> claim.
 >
-> That is asserted as a test, not printed as a claim.
+> One batch proves nothing about an interval, so it runs thirty times. The truth
+> landed inside every one of them.
+>
+> Thirty out of thirty against a nominal ninety-five is *too good*, and I would
+> rather say that than put it on a slide. It happens about one time in five by
+> chance, so it is consistent — but the mean width is twenty-three points. These
+> intervals are conservative, not sharp. That is the right direction to err for
+> a number somebody acts on, and it is not the same as being precise.
+>
+> The best single record for this is seed 1049. The estimate is plus thirteen
+> point seven. The truth is plus twenty-three point seven. Ten points wrong —
+> and the interval still catches it. That is the argument for intervals, made by
+> the data rather than by me.
 
 *Scroll to the three-policy table.*
 
@@ -197,6 +219,13 @@ against a truth it does not get to see.
 it works identically on a real population — that is the point of estimating lift
 rather than computing it. What changes is that the oracle column disappears,
 which is why the estimator was validated against it first.
+
+**"Your model was fitted on the same generator it is tested on."** Held out by
+seed, yes, which controls for sampling and nothing else. So `npm run drift`
+moves the world instead: a customer base that revokes twice as often, a stickier
+rail, a payroll calendar eleven days out, with the model file untouched. The
+pattern is the interesting part — the lift is largest where the control arm is
+weakest, and smallest where the payday mechanism has less to work with.
 
 **"Why is your recovery rate lower than vendor X's?"** Because theirs is gross.
 Mine is gross too, in one column, and it is sixty-one per cent. The other

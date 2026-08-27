@@ -399,3 +399,30 @@ because it contains almost everything is not precision.
 
 Being conservative is the right direction to err for a number a merchant will
 act on. It is not the same as being sharp, and the README says so.
+
+## 2026-08-27 — Moving the world, not the seed
+
+A held-out seed controls for sampling and for nothing else. The model is still
+fitted on the same generator it is scored against, which is the objection a
+panel should raise. So the parameters can now be moved — prevalence, clearing
+hazards, payroll calendar — and everything re-run against a population the
+model was never shown, with `models/causes.json` untouched.
+
+The lift stays positive in all eight worlds, from +13.7pp to +30.2pp. Under
+combined drift the diagnosis loses ten points and the lift loses seven, which
+says most of the value is in *when* the agent acts rather than in being right
+about why.
+
+Two results worth more than the headline.
+
+**Shifting every salary date by eleven days barely registers**: diagnosis
+unchanged at 73.0%, lift +22.9pp. Each customer's payday is inferred from their
+own observed recoveries rather than read off the learned population prior, so
+moving the population hardly touches it. That was built for accuracy. The
+robustness is a consequence I did not plan and would not have found without
+moving the world.
+
+**The worst case is a wealthier customer base, at +13.7pp.** Where balance is
+rarely the problem, the mechanism this method rests on has less to work on. That
+merchant should buy this for less, and the README says so rather than leaving it
+to be discovered.

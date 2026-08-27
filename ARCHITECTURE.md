@@ -224,7 +224,7 @@ are evidence rather than a promise.
 
 ## Testing
 
-110 tests, ~13 seconds, offline. Three kinds:
+127 tests, ~15 seconds, offline. Three kinds:
 
 **Property tests** — the retry budget can never be exceeded by any policy;
 nothing recovers before its block lifts; every executed action is settled with

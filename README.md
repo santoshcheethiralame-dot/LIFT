@@ -100,6 +100,45 @@ be honest about a fact it was denied.
 
 ---
 
+## When the world is not the one it learned
+
+Held out by seed controls for sampling and nothing else. A real merchant's
+population differs in ways a reshuffle never reproduces, so `npm run drift`
+moves the parameters instead and re-runs against a world the model was never
+shown — with the model file untouched.
+
+```
+  world                        diagnosis      lift       net caused
+  as fitted                      73.0%    +24.5pp       ₹77,083
+  more dead mandates             70.0%    +30.2pp     ₹1,06,173
+  wealthier customers            63.5%    +13.7pp       ₹43,976
+  a stickier world               71.0%    +22.8pp       ₹76,119
+  a looser world                 68.3%    +23.4pp       ₹54,987
+  a different payroll calendar   73.0%    +22.9pp       ₹84,478
+  churn epidemic                 62.5%    +21.7pp       ₹77,304
+  everything at once             62.5%    +17.6pp       ₹55,528
+```
+
+**The lift never collapses.** It stays positive everywhere, from +13.7 to +30.2.
+Under combined drift the diagnosis loses ten points of accuracy while the lift
+loses seven — the method degrades more slowly than the model underneath it,
+because most of the value is in *when* it acts rather than in being right about
+why.
+
+**Moving the entire payroll calendar eleven days barely registers.** Diagnosis
+unchanged, lift +22.9pp. That is the payday design validating itself: each
+customer's salary date is inferred from their own observed recoveries, not read
+off the learned population prior, so shifting the population hardly matters. It
+was built that way for accuracy; the robustness was a consequence rather than a
+plan.
+
+**The honest bad case is a wealthier customer base, at +13.7pp.** Where balance
+is rarely the problem, the mechanism this whole method rests on has less to work
+on. This is worth less to that merchant, and there is no reading of the table
+that says otherwise.
+
+---
+
 ## The result worth arguing with
 
 The same 400 records, run under three policies. Not an experiment — a simulation
@@ -394,7 +433,7 @@ smaller than the gross figure a dunning vendor puts on a slide.
 
 ```bash
 npm install
-npm test              # 110 tests, offline, no keys
+npm test              # 127 tests, offline, no keys
 npm run batch         # the headline run, seed 4242
 npm run report        # writes report.html — one file, no server needed
 npm run view          # or serve it at localhost:4242
