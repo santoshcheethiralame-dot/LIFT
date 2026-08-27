@@ -233,6 +233,41 @@ smaller claim than "AI improves recovery by n%", and it is one that holds.
 
 ---
 
+## The Razorpay edge
+
+The decline codes this project reasons about are **Razorpay's own**, not
+categories invented here. That is what makes the diagnosis mean anything
+outside the simulation. `npm run codes` prints the whole table:
+
+```
+insufficient_funds          -> INSUFFICIENT_FUNDS      the account did not have the money at the moment of debit
+bank_technical_error        -> ISSUER_UNAVAILABLE      downtime at the customer's bank
+card_expired                -> CARD_EXPIRED            the saved card is past its expiry
+transaction_limit_exceeded  -> PAYMENT_LIMIT_EXCEEDED  the customer hit a per-day or per-transaction ceiling
+invalid_vpa                 -> MANDATE_NOT_FOUND       JUDGEMENT: under a standing mandate, a VPA that has
+                                                       stopped resolving is a dead mandate in all but name
+```
+
+Two things about that table matter more than its contents.
+
+**Reasons it cannot read become exceptions, never nearest guesses.** A new
+Razorpay reason, or an undocumented one like `credit_failed`, produces an
+exception carrying the raw string. A confident wrong answer here would enter a
+calibrated posterior and corrupt it with nothing looking wrong.
+
+**Customer-present reasons are refused on principle.** `payment_cancelled` and
+`payment_timed_out` describe somebody sitting at a checkout. A recurring debit
+has no customer present, so seeing one against a mandate means the integration
+is wrong, not the customer.
+
+Webhook signatures are verified against the **raw bytes** — parse the JSON first
+and the bytes you hash are no longer the bytes that were signed. There is a test
+for exactly that mistake.
+
+`npm run webhook` starts a receiver that refuses to boot without a secret, on
+the grounds that an endpoint skipping verification is an endpoint anyone can
+post to.
+
 ## The gates
 
 Ordinary code, no model anywhere near it, each rule carrying its source. Every
@@ -309,9 +344,10 @@ smaller than the gross figure a dunning vendor puts on a slide.
 - **The planner's model of the world is not the world's.** It prices a reminder
   as working 12% of the time; the world only lets a reminder work on someone who
   already has the money. That misspecification is real and is not corrected for.
-- **No Razorpay API is wired yet.** Test-mode orders, subscriptions, the
-  test-charge failure path and a live webhook receiver are the next step, and
-  the ledger is shaped for them.
+- **The Razorpay client has no test behind it**, because it needs a key. The
+  parts that do not — signature verification and the decline-code mapping — are
+  tested, and nothing else in the repo depends on the client. `npm run batch`
+  never touches it.
 - **No model has been scored on the reply set yet.** Without a key,
   `npm run replies` scores the offline stub and says so in as many words.
 
@@ -332,7 +368,10 @@ npm run sensitivity   # the contact-price sweep, on the tuning seed
 npm run replies       # keyword matcher vs model, on labelled replies
 npm run probe         # what the planner decides, grouped by what was really wrong
 npm run rules         # every gate and its source
+npm run codes         # how Razorpay's decline reasons are read, and which are refused
 npm run train         # refit the diagnosis model
+
+RAZORPAY_WEBHOOK_SECRET=... npm run webhook   # receive real test-mode webhooks
 ```
 
 Optional, and free: set `GROQ_API_KEY` (30 requests a minute, 14,400 a day, no
@@ -362,6 +401,7 @@ lib/
   llm.ts         provider, PII guard, committed disk cache
   message.ts     the model drafts, the editor decides
   reply.ts       typed readings, validated harder than they are classified
+  razorpay.ts    signature verification, the decline-code mapping, the client
 ```
 
 `lib/boundary.test.ts` enforces the one rule the whole measurement rests on:

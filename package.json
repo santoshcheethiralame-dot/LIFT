@@ -16,7 +16,9 @@
     "message": "tsx scripts/message-demo.ts",
     "report": "tsx scripts/report.ts",
     "view": "tsx scripts/serve.ts",
-    "calibrate": "tsx scripts/calibrate.ts"
+    "calibrate": "tsx scripts/calibrate.ts",
+    "webhook": "tsx scripts/webhook.ts",
+    "codes": "tsx scripts/codes.ts"
   },
   "devDependencies": {
     "@types/node": "^20",
