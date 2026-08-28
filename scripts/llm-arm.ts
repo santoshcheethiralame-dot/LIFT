@@ -13,7 +13,7 @@
  * is scored on identical records. N is reported wherever the number is.
  */
 
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 import { generateBatch } from '../lib/generate.js';
 import { runRecord, runRecordAsync, costOf, type RunResult } from '../lib/run.js';
@@ -27,6 +27,27 @@ const N = Number(process.env['RECORDS'] ?? 60);
 const GAP_MS = Number(process.env['GAP_MS'] ?? 2200);
 
 const provider = defaultProvider();
+
+/**
+ * A transcript, not a request cache.
+ *
+ * The per-request cache in `llm.ts` cannot replay an agent's trajectory, and
+ * finding that out cost an afternoon. If a single call fails mid-run -- a rate
+ * limit, a timeout -- nothing is cached for it, the decision degrades to a
+ * wait, and every request after it in that record is different. One miss forks
+ * the whole path and the replay quietly becomes a fresh run.
+ *
+ * So the sequence of decisions per record is written out and replayed
+ * directly. That is what makes this arm reproducible by somebody with no key,
+ * which is the only way the number in the report means anything to them.
+ */
+type Traj = Record<string, { kind: string | null; because: string }[]>;
+const TRAJ_PATH = 'data/llm-traj.json';
+let traj: Traj = {};
+if (existsSync(TRAJ_PATH) && process.env['FRESH'] !== '1') {
+  try { traj = JSON.parse(readFileSync(TRAJ_PATH, 'utf8')) as Traj; } catch { traj = {}; }
+}
+const recorded: Traj = {};
 const batch = generateBatch({ seed: SEED, count: COUNT });
 const subset = batch.records.slice(0, N);
 
@@ -65,20 +86,39 @@ const greedy = subset.map((r) => runRecord(r, 'greedy', SEED));
 
 // The model.
 const llm: RunResult[] = [];
+const mix: Record<string, number> = {};
 let calls = 0;
 const started = subset.length;
+let replayed = 0;
 for (let i = 0; i < subset.length; i++) {
   const rec = subset[i]!;
+  const id = rec.observable.id;
+  const prior = traj[id];
+  const seq: { kind: string | null; because: string }[] = [];
+  let step = 0;
+
   const out = await runRecordAsync(rec, 'planner', SEED, 'treatment', async (s) => {
     calls++;
-    const c = await decide(s, provider);
-    // Only sleep when the call actually went out; a cache hit costs nothing
-    // and should not be throttled as if it had.
-    if (!provider.name.startsWith('stub')) {
-      await new Promise((r) => setTimeout(r, GAP_MS));
+    let c;
+    if (prior && step < prior.length) {
+      const p = prior[step]!;
+      c = { kind: p.kind as never, because: p.because, audit: {} };
+      replayed++;
+    } else {
+      c = await decide(s, provider);
+      // Only sleep when the call actually went out. A cache hit touched no
+      // remote quota and throttling it turns a free replay into a long one.
+      if (!provider.name.startsWith('stub') && !provider.lastWasCached) {
+        await new Promise((r) => setTimeout(r, GAP_MS));
+      }
     }
+    step++;
+    seq.push({ kind: c.kind, because: c.because });
+    const label = c.kind ?? 'wait';
+    mix[label] = (mix[label] ?? 0) + 1;
     return c;
   });
+  recorded[id] = seq;
   llm.push({ ...out, policy: 'planner' });
   if ((i + 1) % 5 === 0 || i === subset.length - 1) {
     process.stdout.write('\r  ' + (i + 1) + '/' + started + ' records, ' + calls + ' decisions');
@@ -113,6 +153,7 @@ writeFileSync(
   'data/llm-arm.json',
   JSON.stringify({
     seed: SEED, records: N, provider: provider.name, decisions: calls,
+    mix: Object.entries(mix).sort((a, b) => b[1] - a[1]).map(([action, n]) => ({ action, n })),
     rows: rows.map(({ policy, s }) => ({
       policy,
       ...s,
@@ -122,8 +163,13 @@ writeFileSync(
 );
 
 console.log('');
-console.log('  ' + calls + ' decisions asked of the model; answers cached to cache/llm/');
-console.log('  written to data/llm-arm.json');
+console.log('  what it chose, across ' + calls + ' decisions');
+for (const [k, v] of Object.entries(mix).sort((a, b) => b[1] - a[1])) {
+  console.log('    ' + k.padEnd(28) + String(v).padStart(5) + '  ' + ((v / calls) * 100).toFixed(1) + '%');
+}
+console.log('');
+console.log('  ' + calls + ' decisions total, ' + replayed + ' replayed from the transcript');
+console.log('  written to data/llm-arm.json and data/llm-traj.json');
 console.log('');
 if (provider.name.startsWith('stub')) {
   console.log('  No key was set, so the "llm_agent" row is the offline stub and');

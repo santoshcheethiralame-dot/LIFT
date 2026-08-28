@@ -1,68 +1,98 @@
 {
   "seed": 4242,
-  "records": 4,
-  "provider": "stub",
-  "decisions": 52,
+  "records": 5,
+  "provider": "groq:openai/gpt-oss-120b",
+  "decisions": 92,
+  "mix": [
+    {
+      "action": "wait",
+      "n": 77
+    },
+    {
+      "action": "remind",
+      "n": 4
+    },
+    {
+      "action": "retry_debit",
+      "n": 4
+    },
+    {
+      "action": "send_payment_link",
+      "n": 3
+    },
+    {
+      "action": "request_new_mandate",
+      "n": 2
+    },
+    {
+      "action": "request_instrument_update",
+      "n": 1
+    },
+    {
+      "action": "give_up",
+      "n": 1
+    }
+  ],
   "rows": [
     {
       "policy": "control",
-      "n": 4,
+      "n": 5,
       "recovered": 2,
-      "rateByCount": 0.5,
-      "rateByValue": 0.606318347509113,
-      "atRisk": 164600,
+      "rateByCount": 0.4,
+      "rateByValue": 0.5559888579387187,
+      "atRisk": 179500,
       "recoveredValue": 99800,
+      "spend": 2600,
+      "alienated": 0,
+      "alienatedValue": 0,
+      "refused": 0,
+      "actions": 13,
+      "netCaused": -2600
+    },
+    {
+      "policy": "planner",
+      "n": 5,
+      "recovered": 3,
+      "rateByCount": 0.6,
+      "rateByValue": 0.833983286908078,
+      "atRisk": 179500,
+      "recoveredValue": 149700,
       "spend": 2000,
       "alienated": 0,
       "alienatedValue": 0,
       "refused": 0,
       "actions": 10,
-      "netCaused": -1999.9999999999854
-    },
-    {
-      "policy": "planner",
-      "n": 4,
-      "recovered": 3,
-      "rateByCount": 0.75,
-      "rateByValue": 0.9094775212636695,
-      "atRisk": 164600,
-      "recoveredValue": 149700,
-      "spend": 1600,
-      "alienated": 0,
-      "alienatedValue": 0,
-      "refused": 0,
-      "actions": 8,
-      "netCaused": 48300.000000000015
+      "netCaused": 47900
     },
     {
       "policy": "greedy",
-      "n": 4,
+      "n": 5,
       "recovered": 2,
-      "rateByCount": 0.5,
-      "rateByValue": 0.606318347509113,
-      "atRisk": 164600,
+      "rateByCount": 0.4,
+      "rateByValue": 0.5559888579387187,
+      "atRisk": 179500,
       "recoveredValue": 99800,
-      "spend": 3200,
-      "alienated": 1,
-      "alienatedValue": 14900,
-      "refused": 29,
-      "actions": 21,
-      "netCaused": -18099.999999999985
+      "spend": 4200,
+      "alienated": 2,
+      "alienatedValue": 29800,
+      "refused": 43,
+      "actions": 28,
+      "netCaused": -34000
     },
     {
       "policy": "llm_agent",
-      "n": 4,
-      "recovered": 2,
-      "rateByCount": 0.5,
-      "rateByValue": 0.606318347509113,
-      "atRisk": 164600,
-      "recoveredValue": 99800,
-      "spend": 2200,
-      "alienated": 0,
-      "alienatedValue": 0,
+      "n": 5,
+      "recovered": 1,
+      "rateByCount": 0.2,
+      "rateByValue": 0.27799442896935933,
+      "atRisk": 179500,
+      "recoveredValue": 49900,
+      "spend": 1800,
+      "alienated": 1,
+      "alienatedValue": 14900,
       "refused": 0,
-      "actions": 12,
-      "netCaused": -2199.9999999999854
+      "actions": 15,
+      "netCaused": -66600
     }
   ]
 }

@@ -47,6 +47,14 @@ export type LlmResponse = {
 export type Provider = {
   name: string;
   complete(req: LlmRequest): Promise<string>;
+  /**
+   * Whether the last answer came off disk.
+   *
+   * Callers that rate-limit themselves need this: sleeping two seconds after a
+   * cache hit turns a free replay into a twenty-minute one, and the throttle
+   * exists to protect a remote quota that was never touched.
+   */
+  lastWasCached?: boolean;
 };
 
 /** Things that must never reach a model provider. Checked, not trusted. */
@@ -100,14 +108,17 @@ function keyFor(req: LlmRequest, providerName: string): string {
  * a cache entry can be read and argued with rather than merely trusted.
  */
 export function cached(provider: Provider, dir = CACHE_DIR): Provider {
-  return {
+  const wrapper: Provider = {
     name: provider.name,
+    lastWasCached: false,
     async complete(req: LlmRequest): Promise<string> {
       const path = join(dir, keyFor(req, provider.name) + '.json');
       if (existsSync(path)) {
         const entry = JSON.parse(readFileSync(path, 'utf8')) as { response: string };
+        wrapper.lastWasCached = true;
         return entry.response;
       }
+      wrapper.lastWasCached = false;
       const response = await provider.complete(req);
       // An empty answer is a failure -- a truncated reasoning model, a refused
       // generation -- and caching it makes that failure permanent and silent.
@@ -121,6 +132,7 @@ export function cached(provider: Provider, dir = CACHE_DIR): Provider {
       return response;
     },
   };
+  return wrapper;
 }
 
 /**
