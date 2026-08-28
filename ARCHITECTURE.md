@@ -164,6 +164,26 @@ Solved once per record and queried each day. `cooldown` replaces the raw
 last-contact day because only `day − lastContact ≥ 3` ever mattered, which cut
 the state space fivefold.
 
+### The loop, as a coroutine — `run.ts`
+
+Four policies now run against the world: the rail's fixed schedule, the
+planner, a greedy one, and a language model choosing its own actions. Three are
+synchronous and one has to be awaited.
+
+The usual way out of that is two copies of the loop, which drift. Instead the
+loop is a generator: it **yields** when it needs a decision and **resumes** when
+it is handed one. `runRecord` feeds it directly; `runRecordAsync` awaits first.
+One implementation of what happens to a record, two ways of deciding — which is
+the only reason four policies can appear in the same table.
+
+What it yields is a `Situation`: the observable half plus the budgets, and
+nothing else. A policy that wants more than that is a policy that has left the
+boundary.
+
+The refactor was verified the only way that means anything: the full suite still
+passes and `report.html` regenerates byte-for-byte identical to the build from
+before it.
+
 ### Act — `ledger.ts` and `gates.ts`
 
 One door. A proposal becomes a ledger entry marked executed, or one marked

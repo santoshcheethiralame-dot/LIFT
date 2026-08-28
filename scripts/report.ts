@@ -54,6 +54,30 @@ try {
   stability = null;
 }
 
+type LlmArm = {
+  seed: number; records: number; provider: string; decisions: number;
+  rows: {
+    policy: string; n: number; recovered: number; rateByCount: number; rateByValue: number;
+    atRisk: number; recoveredValue: number; spend: number; alienated: number;
+    alienatedValue: number; refused: number; actions: number; netCaused: number;
+  }[];
+};
+
+/**
+ * The language-model arm, if it has been run.
+ *
+ * It is a smaller sample than everything else on the page and is reported
+ * separately for that reason. Folding sixty records into a table built from
+ * four hundred would be the kind of quiet mismatch this project exists to
+ * complain about.
+ */
+let llmArm: LlmArm | null = null;
+try {
+  llmArm = JSON.parse(readFileSync('data/llm-arm.json', 'utf8')) as LlmArm;
+} catch {
+  llmArm = null;
+}
+
 const esc = (s: unknown) =>
   String(s).replace(/[&<>"']/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
@@ -379,6 +403,46 @@ function beliefBar(e: { belief3?: { cause: string; p: number }[] }): string {
       b[1] ? ` <span class="quiet">· then ${esc(b[1].cause)} ${(b[1].p * 100).toFixed(0)}%</span>` : ''
     }</span>
   </span>`;
+}
+
+/**
+ * Four policies on one identical set of records, including one where a
+ * language model chose every action.
+ *
+ * Same axis rules as the three-policy chart: net caused, diverging from zero,
+ * because polarity is the finding. Recovery rate stays off this axis for the
+ * same reason it does there.
+ */
+function llmBars(arm: LlmArm): string {
+  const rows = arm.rows;
+  const L = 140, W = 610, top = 52, rh = 46;
+  const max = Math.max(...rows.map((r) => Math.abs(r.netCaused))) * 1.15 || 1;
+  const mid = L + W * 0.46;
+  const sc = (v: number) => (Math.abs(v) / max) * (W * 0.46);
+
+  const out: string[] = [
+    `<line x1="${mid.toFixed(1)}" y1="${top - 14}" x2="${mid.toFixed(1)}" y2="${top + rows.length * rh - 10}" class="zero"/>`,
+    `<text x="${mid.toFixed(1)}" y="${top - 22}" class="ax-t" text-anchor="middle">0</text>`,
+  ];
+
+  rows.forEach((r, i) => {
+    const v = r.netCaused;
+    const y = top + i * rh;
+    const w = Math.max(sc(v), 2);
+    const x0 = v >= 0 ? mid : mid - w;
+    out.push(`<g class="pol-row" style="--i:${i};--org:${v >= 0 ? '0%' : '100%'}"
+      data-tip="${esc(r.policy)} · recovered ${pc(r.rateByValue)} by value · ${r.actions} actions · ${r.refused} refused · ${r.alienated} walked">
+      <rect x="${x0.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="22" rx="3"
+        class="pol-bar ${v >= 0 ? 'pos' : 'neg'}"/>
+    </g>`);
+    const nm = r.policy === 'llm_agent' ? 'llm agent' : r.policy;
+    out.push(`<text x="${L - 16}" y="${y + 16}" class="pol-name" text-anchor="end">${esc(nm)}</text>`);
+    const lx = v >= 0 ? x0 + w + 11 : x0 - 11;
+    out.push(`<text x="${lx.toFixed(1)}" y="${y + 16}" class="pol-fig" text-anchor="${v >= 0 ? 'start' : 'end'}">${v >= 0 ? '+' : '−'}${rs(Math.abs(v))}</text>`);
+  });
+
+  return `<svg viewBox="0 0 820 ${top + rows.length * rh + 16}" class="chart pol-chart" role="img"
+    aria-label="Net value caused by four policies on the same ${arm.records} records">${out.join('')}</svg>`;
 }
 
 /** Belief over the life of a record, drawn as the line those numbers describe. */
@@ -896,7 +960,7 @@ nav a{position:relative}
   <li><a href="#honest">Is it honest</a></li>
   <li><a href="#drift">Drift</a></li>
   <li><a href="#policies">Policies</a></li>
-  <li><a href="#gates">Gates</a></li>
+  ${llmArm ? `<li><a href="#llm">LLM agent</a></li>` : ''}<li><a href="#gates">Gates</a></li>
   <li><a href="#exceptions">Exceptions</a></li>
   <li><a href="#records">Records</a></li>
   <li class="tgl" role="group" aria-label="Colour theme">
@@ -1063,7 +1127,44 @@ nav a{position:relative}
   </div>
 </section>
 
-<section id="gates">
+${llmArm ? `<section id="llm">
+  <div class="eyebrow">A model choosing the actions</div>
+  <h2>The claim this project had not earned</h2>
+  <p class="lede">Everything above says diagnosis and scheduling are better as arithmetic
+  than as a language model. That was a judgement, asserted — and assertion is exactly what
+  this project refuses to take from anybody else. So the model was given a real turn: each
+  day it is handed one record's observable state and a typed tool surface, and it picks the
+  action. Same world, same gates, same records, same measurement.</p>
+  <p class="lede">It is told the constraints — the retry budget, the contact spacing, the
+  horizon — because a comparison where one side is kept ignorant of the rules measures the
+  briefing rather than the reasoning.</p>
+
+  <div class="chartbox reveal">${llmBars(llmArm)}</div>
+
+  <div class="scroll panel" style="margin-top:20px"><table>
+    <thead><tr><th>policy</th><th class="num">recovered</th><th class="num">by value</th>
+      <th class="num">actions</th><th class="num">refused</th><th class="num">walked</th>
+      <th class="num">net caused</th></tr></thead>
+    <tbody>${llmArm.rows.map((r) => `<tr><td><b>${esc(r.policy === 'llm_agent' ? 'llm agent' : r.policy)}</b></td>
+      <td class="num">${pc(r.rateByCount)}</td>
+      <td class="num">${pc(r.rateByValue)}</td>
+      <td class="num">${r.actions}</td>
+      <td class="num">${r.refused}</td>
+      <td class="num">${r.alienated}</td>
+      <td class="num"><b>${r.netCaused >= 0 ? '' : '−'}${rs(Math.abs(r.netCaused))}</b></td></tr>`).join('')}</tbody></table></div>
+
+  <div class="callout">
+    <p><b>Read the sample size before the result.</b> This is ${llmArm.records} records, not
+    the ${COUNT} everything else on this page uses, because ${llmArm.decisions} model
+    decisions is what a free tier affords. It is the same ${llmArm.records} records for all
+    four policies, so the comparison is fair; it is simply narrower, and a narrower sample
+    means a wider interval than any drawn here.</p>
+    <p>Model: <span class="mono">${esc(llmArm.provider)}</span>. Every answer is cached into
+    the repository, so this table replays with no key and no network.</p>
+  </div>
+</section>
+
+` : ''}<section id="gates">
   <div class="eyebrow">The gates</div>
   <h2>Ordinary code, with no model anywhere near it</h2>
   <p class="lede">Each rule carries the thing that says it, and every refusal in the ledger

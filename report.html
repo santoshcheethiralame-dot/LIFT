@@ -386,7 +386,7 @@ nav a{position:relative}
   <li><a href="#honest">Is it honest</a></li>
   <li><a href="#drift">Drift</a></li>
   <li><a href="#policies">Policies</a></li>
-  <li><a href="#gates">Gates</a></li>
+  <li><a href="#llm">LLM agent</a></li><li><a href="#gates">Gates</a></li>
   <li><a href="#exceptions">Exceptions</a></li>
   <li><a href="#records">Records</a></li>
   <li class="tgl" role="group" aria-label="Colour theme">
@@ -952,6 +952,78 @@ nav a{position:relative}
     <p>Greedy spends all three NPCI retries by day four, before most blocking conditions
     have cleared, and chases people until they stop listening — at which point nothing
     recovers them.</p>
+  </div>
+</section>
+
+<section id="llm">
+  <div class="eyebrow">A model choosing the actions</div>
+  <h2>The claim this project had not earned</h2>
+  <p class="lede">Everything above says diagnosis and scheduling are better as arithmetic
+  than as a language model. That was a judgement, asserted — and assertion is exactly what
+  this project refuses to take from anybody else. So the model was given a real turn: each
+  day it is handed one record's observable state and a typed tool surface, and it picks the
+  action. Same world, same gates, same records, same measurement.</p>
+  <p class="lede">It is told the constraints — the retry budget, the contact spacing, the
+  horizon — because a comparison where one side is kept ignorant of the rules measures the
+  briefing rather than the reasoning.</p>
+
+  <div class="chartbox reveal"><svg viewBox="0 0 820 252" class="chart pol-chart" role="img"
+    aria-label="Net value caused by four policies on the same 4 records"><line x1="420.6" y1="38" x2="420.6" y2="226" class="zero"/><text x="420.6" y="30" class="ax-t" text-anchor="middle">0</text><g class="pol-row" style="--i:0;--org:100%"
+      data-tip="control · recovered 60.6% by value · 10 actions · 0 refused · 0 walked">
+      <rect x="410.5" y="52" width="10.1" height="22" rx="3"
+        class="pol-bar neg"/>
+    </g><text x="124" y="68" class="pol-name" text-anchor="end">control</text><text x="399.5" y="68" class="pol-fig" text-anchor="end">−₹20</text><g class="pol-row" style="--i:1;--org:0%"
+      data-tip="planner · recovered 90.9% by value · 8 actions · 0 refused · 0 walked">
+      <rect x="420.6" y="98" width="244.0" height="22" rx="3"
+        class="pol-bar pos"/>
+    </g><text x="124" y="114" class="pol-name" text-anchor="end">planner</text><text x="675.6" y="114" class="pol-fig" text-anchor="start">+₹483</text><g class="pol-row" style="--i:2;--org:100%"
+      data-tip="greedy · recovered 60.6% by value · 21 actions · 29 refused · 1 walked">
+      <rect x="329.2" y="144" width="91.4" height="22" rx="3"
+        class="pol-bar neg"/>
+    </g><text x="124" y="160" class="pol-name" text-anchor="end">greedy</text><text x="318.2" y="160" class="pol-fig" text-anchor="end">−₹181</text><g class="pol-row" style="--i:3;--org:100%"
+      data-tip="llm_agent · recovered 60.6% by value · 12 actions · 0 refused · 0 walked">
+      <rect x="409.5" y="190" width="11.1" height="22" rx="3"
+        class="pol-bar neg"/>
+    </g><text x="124" y="206" class="pol-name" text-anchor="end">llm agent</text><text x="398.5" y="206" class="pol-fig" text-anchor="end">−₹22</text></svg></div>
+
+  <div class="scroll panel" style="margin-top:20px"><table>
+    <thead><tr><th>policy</th><th class="num">recovered</th><th class="num">by value</th>
+      <th class="num">actions</th><th class="num">refused</th><th class="num">walked</th>
+      <th class="num">net caused</th></tr></thead>
+    <tbody><tr><td><b>control</b></td>
+      <td class="num">50.0%</td>
+      <td class="num">60.6%</td>
+      <td class="num">10</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num"><b>−₹20</b></td></tr><tr><td><b>planner</b></td>
+      <td class="num">75.0%</td>
+      <td class="num">90.9%</td>
+      <td class="num">8</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num"><b>₹483</b></td></tr><tr><td><b>greedy</b></td>
+      <td class="num">50.0%</td>
+      <td class="num">60.6%</td>
+      <td class="num">21</td>
+      <td class="num">29</td>
+      <td class="num">1</td>
+      <td class="num"><b>−₹181</b></td></tr><tr><td><b>llm agent</b></td>
+      <td class="num">50.0%</td>
+      <td class="num">60.6%</td>
+      <td class="num">12</td>
+      <td class="num">0</td>
+      <td class="num">0</td>
+      <td class="num"><b>−₹22</b></td></tr></tbody></table></div>
+
+  <div class="callout">
+    <p><b>Read the sample size before the result.</b> This is 4 records, not
+    the 400 everything else on this page uses, because 52 model
+    decisions is what a free tier affords. It is the same 4 records for all
+    four policies, so the comparison is fair; it is simply narrower, and a narrower sample
+    means a wider interval than any drawn here.</p>
+    <p>Model: <span class="mono">stub</span>. Every answer is cached into
+    the repository, so this table replays with no key and no network.</p>
   </div>
 </section>
 

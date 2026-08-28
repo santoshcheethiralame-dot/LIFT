@@ -151,14 +151,49 @@ function resolveAsk(
   return arrives < HORIZON_DAYS ? arrives : null;
 }
 
-/** One record, one arm, all the way to the horizon. */
-export function runRecord(
+/**
+ * What a decider is handed each day.
+ *
+ * Deliberately the observable half only, plus the budgets. A policy that wants
+ * more than this is a policy that has left the boundary.
+ */
+export type Situation = {
+  day: number;
+  daysLeft: number;
+  amountPaise: number;
+  rail: Record_['observable']['rail'];
+  attempts: readonly Attempt[];
+  priorSuccessfulCycles: number;
+  priorRecoveredFailures: number;
+  priorRecoveryDaysOfMonth: readonly number[];
+  failureDayOfMonth: number;
+  retriesLeft: number;
+  contactsLeft: number;
+  lastFailureDay: number;
+  lastContactDay: number;
+  /** The gate state, for policies that plan against their own budgets. */
+  runner: Runner;
+};
+
+/**
+ * The world, as a coroutine.
+ *
+ * Every policy here -- the rail's fixed schedule, the planner, the greedy one,
+ * and a language model choosing its own actions -- has to run against exactly
+ * the same physics, or comparing them means nothing. A language model has to
+ * be awaited and the others do not, and the usual way out of that is two
+ * copies of the loop which quietly drift apart.
+ *
+ * So the loop yields when it needs a decision and resumes when it is given
+ * one. The synchronous driver feeds it directly; the asynchronous one awaits
+ * first. One implementation of what happens to a record, two ways of deciding.
+ */
+export function* recordMachine(
   r: Record_,
   policy: Policy,
   seed: number,
-  arm: Arm = policy === 'control' ? 'control' : 'treatment',
-  contactCostPaise?: number,
-): RunResult {
+  arm: Arm,
+): Generator<Situation, RunResult, Chosen> {
   const draw = rng(seed ^ hash(r.observable.id));
   const runner = new Runner(freshContext(r));
   const world: WorldState = {
@@ -171,27 +206,6 @@ export function runRecord(
   const failureDayOfMonth = new Date(
     r.observable.firstFailureIsoDate + 'T00:00:00Z',
   ).getUTCDate();
-
-  const prior = diagnose({
-    rail: r.observable.rail,
-    attempts,
-    priorSuccessfulCycles: r.observable.priorSuccessfulCycles,
-    priorRecoveredFailures: r.observable.priorRecoveredFailures,
-  }).posterior;
-
-  // Solved once per record and queried each day. The value function depends on
-  // the state, not on which morning you ask.
-  const planner =
-    policy === 'planner'
-      ? makePlanner({
-          amountPaise: r.observable.amountPaise,
-          prior,
-          failureDayOfMonth,
-          observedRecoveryDays: r.observable.priorRecoveryDaysOfMonth,
-          contactBudget: CONTACT_BUDGET,
-          ...(contactCostPaise === undefined ? {} : { contactCostPaise }),
-        })
-      : null;
 
   let recoveredOnDay: number | null = null;
   let via: RunResult['via'] = null;
@@ -207,9 +221,24 @@ export function runRecord(
       break;
     }
 
-    const decision = chooseAction(policy, planner, {
-      day, runner, lastFailureDay, lastContactDay,
-    });
+    const st = runner.state;
+    const decision: Chosen = yield {
+      day,
+      daysLeft: HORIZON_DAYS - day,
+      amountPaise: r.observable.amountPaise,
+      rail: r.observable.rail,
+      attempts,
+      priorSuccessfulCycles: r.observable.priorSuccessfulCycles,
+      priorRecoveredFailures: r.observable.priorRecoveredFailures,
+      priorRecoveryDaysOfMonth: r.observable.priorRecoveryDaysOfMonth,
+      failureDayOfMonth,
+      retriesLeft: Math.max(0, 3 - st.representmentsUsed),
+      contactsLeft: Math.max(0, CONTACT_BUDGET - st.contactsMade),
+      lastFailureDay,
+      lastContactDay,
+      runner,
+    };
+
     const kind = decision.kind;
     if (kind === null) continue;
 
@@ -294,6 +323,79 @@ export function runRecord(
     trueCause: r.latent.cause,
     blockLiftedOnDay: r.latent.conditionClearsDay,
   };
+}
+
+/** The day-zero posterior the planner is built around. */
+function priorFor(r: Record_) {
+  return diagnose({
+    rail: r.observable.rail,
+    attempts: r.observable.attempts,
+    priorSuccessfulCycles: r.observable.priorSuccessfulCycles,
+    priorRecoveredFailures: r.observable.priorRecoveredFailures,
+  }).posterior;
+}
+
+/** One record, one arm, all the way to the horizon. */
+export function runRecord(
+  r: Record_,
+  policy: Policy,
+  seed: number,
+  arm: Arm = policy === 'control' ? 'control' : 'treatment',
+  contactCostPaise?: number,
+): RunResult {
+  const failureDayOfMonth = new Date(
+    r.observable.firstFailureIsoDate + 'T00:00:00Z',
+  ).getUTCDate();
+
+  // Solved once per record and queried each day. The value function depends on
+  // the state, not on which morning you ask.
+  const planner =
+    policy === 'planner'
+      ? makePlanner({
+          amountPaise: r.observable.amountPaise,
+          prior: priorFor(r),
+          failureDayOfMonth,
+          observedRecoveryDays: r.observable.priorRecoveryDaysOfMonth,
+          contactBudget: CONTACT_BUDGET,
+          ...(contactCostPaise === undefined ? {} : { contactCostPaise }),
+        })
+      : null;
+
+  const g = recordMachine(r, policy, seed, arm);
+  let step = g.next();
+  while (!step.done) {
+    step = g.next(
+      chooseAction(policy, planner, {
+        day: step.value.day,
+        runner: step.value.runner,
+        lastFailureDay: step.value.lastFailureDay,
+        lastContactDay: step.value.lastContactDay,
+      }),
+    );
+  }
+  return step.value;
+}
+
+/**
+ * The same machine, driven by something that has to be awaited.
+ *
+ * This is what a language model choosing its own actions runs through. Same
+ * physics, same gates, same records as everything else -- which is the only
+ * reason its number is allowed to sit in the same table.
+ */
+export async function runRecordAsync(
+  r: Record_,
+  policy: Policy,
+  seed: number,
+  arm: Arm,
+  decide: (s: Situation) => Promise<Chosen>,
+): Promise<RunResult> {
+  const g = recordMachine(r, policy, seed, arm);
+  let step = g.next();
+  while (!step.done) {
+    step = g.next(await decide(step.value));
+  }
+  return step.value;
 }
 
 type ChoiceContext = {

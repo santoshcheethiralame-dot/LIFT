@@ -134,6 +134,7 @@ export function stubProvider(): Provider {
     async complete(req: LlmRequest): Promise<string> {
       if (req.task === 'compose') return stubCompose(req.user);
       if (req.task === 'read-reply') return stubReadReply(req.user);
+      if (req.task === 'choose-action') return stubChooseAction(req.user);
       return '';
     },
   };
@@ -160,6 +161,33 @@ function stubCompose(user: string): string {
   return hinglish
     ? `${amount} ka payment abhi tak nahi hua hai. Yahan se pay karein: {{LINK}}`
     : `The ${amount} payment is still outstanding. You can pay here: {{LINK}}`;
+}
+
+/**
+ * Enough of a policy to exercise the loop offline: re-present on the days the
+ * rail would, ask once where the codes look like a dead mandate, otherwise
+ * hold. It is not a model, and the comparison script says so in as many words.
+ * It exists so somebody cloning this repository without a key can still run
+ * every path in it.
+ */
+function stubChooseAction(user: string): string {
+  const num = (re: RegExp) => Number(re.exec(user)?.[1] ?? 0);
+  const day = num(/day: (\d+)/);
+  const retries = num(/retries left: (\d+)/);
+  const contacts = num(/contacts left: (\d+)/);
+  const dead = /MANDATE_NOT_FOUND|MANDATE_EXPIRED/.test(user);
+  const pick = (action: string, why: string) => JSON.stringify({ action, why });
+
+  if (dead && contacts > 0 && day === 0) {
+    return pick('request_new_mandate', 'the codes say the mandate is gone');
+  }
+  if (retries > 0 && (day === 1 || day === 3 || day === 7)) {
+    return pick('retry_debit', 'the schedule the rail would have used');
+  }
+  if (day === 12 && contacts > 0) {
+    return pick('send_payment_link', 'nothing else has worked');
+  }
+  return pick('wait', 'holding the budget');
 }
 
 function stubReadReply(user: string): string {

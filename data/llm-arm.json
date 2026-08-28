@@ -1,0 +1,68 @@
+{
+  "seed": 4242,
+  "records": 4,
+  "provider": "stub",
+  "decisions": 52,
+  "rows": [
+    {
+      "policy": "control",
+      "n": 4,
+      "recovered": 2,
+      "rateByCount": 0.5,
+      "rateByValue": 0.606318347509113,
+      "atRisk": 164600,
+      "recoveredValue": 99800,
+      "spend": 2000,
+      "alienated": 0,
+      "alienatedValue": 0,
+      "refused": 0,
+      "actions": 10,
+      "netCaused": -1999.9999999999854
+    },
+    {
+      "policy": "planner",
+      "n": 4,
+      "recovered": 3,
+      "rateByCount": 0.75,
+      "rateByValue": 0.9094775212636695,
+      "atRisk": 164600,
+      "recoveredValue": 149700,
+      "spend": 1600,
+      "alienated": 0,
+      "alienatedValue": 0,
+      "refused": 0,
+      "actions": 8,
+      "netCaused": 48300.000000000015
+    },
+    {
+      "policy": "greedy",
+      "n": 4,
+      "recovered": 2,
+      "rateByCount": 0.5,
+      "rateByValue": 0.606318347509113,
+      "atRisk": 164600,
+      "recoveredValue": 99800,
+      "spend": 3200,
+      "alienated": 1,
+      "alienatedValue": 14900,
+      "refused": 29,
+      "actions": 21,
+      "netCaused": -18099.999999999985
+    },
+    {
+      "policy": "llm_agent",
+      "n": 4,
+      "recovered": 2,
+      "rateByCount": 0.5,
+      "rateByValue": 0.606318347509113,
+      "atRisk": 164600,
+      "recoveredValue": 99800,
+      "spend": 2200,
+      "alienated": 0,
+      "alienatedValue": 0,
+      "refused": 0,
+      "actions": 12,
+      "netCaused": -2199.9999999999854
+    }
+  ]
+}
