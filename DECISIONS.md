@@ -633,3 +633,62 @@ nothing floats, nothing moves that is not explaining an order or a link.
 
 Cost of all of it: 2.5 MB, 52,756 nodes, 722 ms to load, 7 ms to filter, 75 ms
 to sort. Measured rather than assumed.
+
+## 2026-08-28 — The model waited 92% of the time, and its reasoning was right
+
+The project claimed diagnosis and scheduling are better as arithmetic than as a
+language model, and had not earned it. So the model got a real turn: a typed
+tool surface, one decision a day, the same world, the same gates, the same
+records, and the constraints spelled out — because a comparison where one side
+does not know the rules measures the briefing.
+
+    control     31.7%   net   −₹308
+    planner     45.0%   net  ₹7,782
+    greedy      38.3%   net −₹12,355
+    llm_agent   16.7%   net  −₹9,612
+
+Last, below even the rail's fixed schedule. But the interesting part is not the
+ranking, it is the mix. Across 1,168 decisions the model chose **wait 92% of the
+time**, and spent 33 re-presentments out of the 180 available to it. Two full
+runs produced the same result to within three rupees, so it is not a fluke of
+one sampling.
+
+Its stated reasons are *correct*: "insufficient funds likely temporary; wait
+before using a retry". That is the planner's own insight, arrived at
+independently. What the model could not do was convert the instinct into a date
+— that needs the payday posterior and an expected-value comparison across 21
+days and four budget states — so it held its budget until the horizon closed.
+
+Zero refusals. It never broke a rule, never over-contacted anyone, never
+proposed anything a gate had to stop. Perfectly well-behaved, and it never acted
+at the right moment.
+
+This is a better argument for the architecture than the assertion it replaces:
+the model recognises well and times badly, which is exactly why it reads replies
+at 97.4% and why the dynamic program keeps the schedule. And the failure mode is
+over-caution, which is the opposite of what the greedy arm trains you to expect.
+
+Stated as limits rather than left to be found: one model, one prompt, no prompt
+iteration, 60 records, a free-tier open model. Not evidence that language models
+cannot plan.
+
+## 2026-08-28 — A request cache cannot replay an agent trajectory
+
+The per-request cache made every earlier LLM result replayable, so I assumed it
+would do the same for an agent. It cannot, and the reason is worth keeping.
+
+If one call fails mid-run — a rate limit, a timeout — nothing is written for it.
+That decision degrades to a wait, the record's state diverges from the recorded
+path, and every request after it is different. One miss forks the trajectory and
+the replay silently becomes a fresh run. I found it by timing: a "cached" replay
+of five records still took ninety-five seconds, which is not what a cache hit
+costs.
+
+A trajectory needs a transcript, not a request cache. The decision sequence per
+record is now written to `data/llm-traj.json` and replayed directly, so the arm
+reproduces exactly for somebody with no key — which is the only way that table
+means anything to them.
+
+Second, smaller fault found alongside it: the throttle slept after cache hits
+too, against a remote quota those calls never touched. The comment claimed
+otherwise, which is how it survived review.

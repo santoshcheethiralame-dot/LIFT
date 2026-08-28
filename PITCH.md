@@ -169,7 +169,50 @@ npm run batch
 
 ---
 
-## 3:35 — 4:15 · Where the model is, and where it is not
+## 3:20 — 4:00 · I gave the model a real turn
+
+*Scroll to the LLM agent section.*
+
+> Everything I have said so far claims the arithmetic beats a language model
+> here. That was my judgement, asserted — and assertion is exactly what this
+> project refuses to take from anybody else.
+>
+> So the model got a real turn. A typed tool surface, one decision a day, the
+> same world, the same gates, the same records. I told it the constraints,
+> because a comparison where one side does not know the rules measures the
+> briefing.
+>
+> It came last. Sixteen per cent, below even the rail's fixed schedule.
+>
+> But look at *why*, because "the model is bad at this" is the lazy reading and
+> it is not what happened.
+
+*Point at the action mix.*
+
+> It chose to wait ninety-two per cent of the time. Its reasons were things like
+> "insufficient funds likely temporary, wait before using a retry" — which is
+> the planner's own insight, arrived at independently. It knew what kind of
+> thing was going on.
+>
+> What it could not do was turn that into a *date*. That needs the payday
+> posterior and an expected-value comparison across twenty-one days and four
+> budget states. So it waited, and waited, and hit the horizon still holding
+> thirty-three of the hundred and eighty retries it had.
+>
+> And zero refusals. It never broke a rule. Perfectly well-behaved, and it never
+> acted at the right moment.
+>
+> That is a better argument for this architecture than my opinion was: the model
+> recognises well and times badly. Which is exactly why it reads customer
+> replies here at ninety-seven per cent, and why a dynamic program keeps the
+> schedule.
+>
+> One model, one prompt, sixty records, a free-tier model. Not proof that
+> language models cannot plan. Evidence about this problem, briefed this way.
+
+---
+
+## 4:00 — 4:25 · Where the model is, and where it is not
 
 > Diagnosis is a posterior over seven causes: seventy-two per cent accuracy
 > held out, two point two per cent calibration error. Calibration is the point —

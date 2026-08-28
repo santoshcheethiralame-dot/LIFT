@@ -394,6 +394,75 @@ for exactly that mistake.
 the grounds that an endpoint skipping verification is an endpoint anyone can
 post to.
 
+## A model choosing the actions
+
+Everything above says diagnosis and scheduling are better as arithmetic than as
+a language model. That was a judgement, asserted — and assertion is exactly what
+this project refuses to take from anybody else.
+
+So the model was given a real turn. Each day it is handed one record's
+observable state and a typed tool surface, and it picks the action. Same world,
+same gates, same records, same measurement. It is told the constraints — the
+retry budget, the contact spacing, the horizon — because a comparison where one
+side is kept ignorant of the rules measures the briefing rather than the
+reasoning. `npm run llm-arm`:
+
+```
+policy       recovered   by value   spent   walked  refused   net caused
+control         31.7%      37.3%     ₹308      0        0        −₹308
+planner         45.0%      57.5%     ₹210      0        0       ₹7,782
+greedy          38.3%      38.2%     ₹470     19      527     −₹12,355
+llm_agent       16.7%      16.1%     ₹125      4        0      −₹9,612
+```
+
+**The model came last, below even the rail's fixed schedule.** But "the model is
+bad at this" is the lazy reading and it is not what happened. Here is what it
+actually chose, across 1,168 decisions:
+
+```
+wait                        1072   91.8%
+retry_debit                   33    2.8%
+request_new_mandate           21    1.8%
+send_payment_link             20    1.7%
+remind                        12    1.0%
+request_instrument_update      6    0.5%
+give_up                        4    0.3%
+```
+
+And its own stated reasons for waiting:
+
+> *"Insufficient funds likely temporary; wait before using a retry"*
+> *"insufficient funds may clear soon, preserve retries for later attempts"*
+
+**That reasoning is correct.** It is the same insight the planner has — do not
+burn a retry on a balance that has not been topped up yet. The model knew what
+kind of thing was going on. What it could not do was turn that instinct into a
+*date*, because that needs the payday posterior and an expected-value comparison
+across 21 days and four budget states. So it waited, and waited, and reached the
+horizon still holding most of its budget: 33 re-presentments spent out of 180
+available.
+
+It also produced **zero refusals**. It never broke a rule, never over-contacted
+anybody, never proposed anything the gates had to stop. It was perfectly
+well-behaved and it simply never acted at the right moment.
+
+That is a better argument for this architecture than my assertion was. The model
+is good at *recognising* and weak at *timing under a budget* — which is exactly
+why it reads customer replies here at 97.4%, and why a dynamic program does the
+scheduling.
+
+**What this is not.** It is one model, one prompt, with no prompt iteration, on
+60 records, using a free-tier open model rather than a frontier one. It is not
+evidence that language models cannot plan. It is evidence that *this* planning
+problem, briefed *this* way, is one where an unaided model underperforms a fixed
+schedule — and that the failure mode is over-caution rather than recklessness,
+which is the opposite of what the greedy arm suggests to expect.
+
+Every decision is written to `data/llm-traj.json` as a transcript, so the whole
+arm replays exactly with no key and no network.
+
+---
+
 ## The gates
 
 Ordinary code, no model anywhere near it, each rule carrying its source. Every
@@ -502,6 +571,7 @@ npm run message       # what the model drafts, and what the editor refuses
 npm run silence       # how belief in churn moves as asks go unanswered
 npm run rules         # every gate and its source
 npm run codes         # how Razorpay's decline reasons are read, and which are refused
+npm run llm-arm       # a language model choosing the actions, against the other three
 npm run rzp           # check the test account, read-only
 npm run rzp:demo      # what would be sent to the rail (add -- --write to send it)
 npm run train         # refit the diagnosis model

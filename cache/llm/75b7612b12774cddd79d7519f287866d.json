@@ -1,0 +1,10 @@
+{
+  "provider": "groq:openai/gpt-oss-120b",
+  "request": {
+    "task": "choose-action",
+    "system": "You are recovering a failed subscription payment for an Indian merchant.\nEach day you choose exactly one action. You will be asked again tomorrow.\n\nWhat you are working against:\n- A payment recovers only if the underlying block has lifted AND you re-present after it lifts.\n- Blocks lift for different reasons. A short balance clears when the salary lands. A degraded\n  bank clears within hours. A revoked or expired mandate never clears, and no retry can work.\n- You get ONE execution attempt plus THREE retries per mandate, total, for the whole 21 days.\n  Spending one early means not having it later.\n- You may contact the customer at most 4 times, and never twice within 3 days.\n- Contacting somebody too often makes them leave, and then nothing recovers them.\n\nYour tools:\n  retry_debit — Re-present the failed debit on the existing mandate. Spends one of three retries, for ever.\n  request_new_mandate — Ask the customer to authorise a fresh mandate. The only thing that works if the mandate is dead.\n  request_instrument_update — Ask the customer to replace the saved card.\n  send_payment_link — Send a one-off link on a different rail.\n  remind — A plain nudge. Only works on someone who already has the money.\n  wait — Do nothing today. Costs nothing, keeps every option.\n  give_up — Close the record. Nothing further will be attempted.\n\nReply with JSON only, no other text:\n{\"action\": \"...\", \"why\": \"one short sentence\"}",
+    "user": "day: 11 of 21 (10 left)\namount: ₹149\nrail: upi_autopay\nfailed attempts so far: d0 PAYMENT_LIMIT_EXCEEDED\nthe original debit fell on day-of-month 16\nthis customer has previously been paid on day-of-month: never seen\nbilling cycles they have paid without incident: 8\ntimes they have failed and come back before: 0\nretries left: 3\ncontacts left: 4\nyou have not contacted them yet",
+    "maxTokens": 700
+  },
+  "response": "{\"action\": \"wait\", \"why\": \"Payment limit likely temporary; waiting lets the block lift before retrying\"}"
+}

@@ -56,6 +56,7 @@ try {
 
 type LlmArm = {
   seed: number; records: number; provider: string; decisions: number;
+  mix?: { action: string; n: number }[];
   rows: {
     policy: string; n: number; recovered: number; rateByCount: number; rateByValue: number;
     atRisk: number; recoveredValue: number; spend: number; alienated: number;
@@ -310,8 +311,17 @@ function policyBars(): string {
         class="pol-bar ${v >= 0 ? 'pos' : 'neg'}"/>
     </g>`);
     out.push(`<text x="${L - 16}" y="${y + 17}" class="pol-name" text-anchor="end">${esc(r.policy)}</text>`);
-    const lx = v >= 0 ? x0 + w + 11 : x0 - 11;
-    out.push(`<text x="${lx.toFixed(1)}" y="${y + 17}" class="pol-fig" text-anchor="${v >= 0 ? 'start' : 'end'}">${v >= 0 ? '+' : '−'}${rs(Math.abs(v))}</text>`);
+    const fig = (v >= 0 ? '+' : '−') + rs(Math.abs(v));
+    const figW = fig.length * 6.9;
+    const outsideX = v >= 0 ? x0 + w + 11 : x0 - 11;
+    const roomOutside = v >= 0 ? true : outsideX - figW > L - 12;
+    // Where the bar is too long to label on its outside edge, the figure moves
+    // to the empty side of the zero line rather than inside the bar. Text on a
+    // saturated fill only reached 3.7:1 in the dark theme, and a label nobody
+    // can read is not a label.
+    const lx = roomOutside ? outsideX : mid + 11;
+    const anchor = roomOutside ? (v >= 0 ? 'start' : 'end') : 'start';
+    out.push(`<text x="${lx.toFixed(1)}" y="${y + 17}" class="pol-fig" text-anchor="${anchor}">${fig}</text>`);
   });
 
   // Anchored to the left edge of the greedy bar, not right-anchored to the
@@ -437,8 +447,21 @@ function llmBars(arm: LlmArm): string {
     </g>`);
     const nm = r.policy === 'llm_agent' ? 'llm agent' : r.policy;
     out.push(`<text x="${L - 16}" y="${y + 16}" class="pol-name" text-anchor="end">${esc(nm)}</text>`);
-    const lx = v >= 0 ? x0 + w + 11 : x0 - 11;
-    out.push(`<text x="${lx.toFixed(1)}" y="${y + 16}" class="pol-fig" text-anchor="${v >= 0 ? 'start' : 'end'}">${v >= 0 ? '+' : '−'}${rs(Math.abs(v))}</text>`);
+    // A long negative bar pushes its figure into the name gutter, and the
+    // check has to account for the width of the figure itself -- comparing
+    // only its anchor point leaves the text overlapping the label it was
+    // supposed to clear. Where it will not fit outside, it goes inside.
+    const fig = (v >= 0 ? '+' : '−') + rs(Math.abs(v));
+    const figW = fig.length * 6.9;
+    const outsideX = v >= 0 ? x0 + w + 11 : x0 - 11;
+    const roomOutside = v >= 0 ? true : outsideX - figW > L - 12;
+    // Where the bar is too long to label on its outside edge, the figure moves
+    // to the empty side of the zero line rather than inside the bar. Text on a
+    // saturated fill only reached 3.7:1 in the dark theme, and a label nobody
+    // can read is not a label.
+    const lx = roomOutside ? outsideX : mid + 11;
+    const anchor = roomOutside ? (v >= 0 ? 'start' : 'end') : 'start';
+    out.push(`<text x="${lx.toFixed(1)}" y="${y + 16}" class="pol-fig" text-anchor="${anchor}">${fig}</text>`);
   });
 
   return `<svg viewBox="0 0 820 ${top + rows.length * rh + 16}" class="chart pol-chart" role="img"
@@ -841,6 +864,8 @@ b.ok{color:var(--good-ink)} b.no{color:var(--crit-ink)}
 .bbar i{display:block;height:100%}
 .bb-0{background:var(--acc)} .bb-1{background:var(--wire)} .bb-2{background:var(--rule-2)}
 .bb-r{background:transparent}
+.mixbar{display:block;height:6px;border-radius:3px;background:var(--panel-3);overflow:hidden}
+.mixbar i{display:block;height:100%;background:var(--acc);border-radius:3px}
 .btxt{display:block;font-size:11.5px;margin-top:4px}
 
 /* ---------- theme toggle ---------- */
@@ -1153,14 +1178,45 @@ ${llmArm ? `<section id="llm">
       <td class="num">${r.alienated}</td>
       <td class="num"><b>${r.netCaused >= 0 ? '' : '−'}${rs(Math.abs(r.netCaused))}</b></td></tr>`).join('')}</tbody></table></div>
 
+  ${llmArm.mix && llmArm.mix.length ? `<h3 style="margin:30px 0 8px;font-size:1.05rem">What it actually chose</h3>
+  <p class="lede">The ranking is the less interesting half. This is the mix across
+  ${llmArm.decisions.toLocaleString('en-IN')} decisions.</p>
+  <div class="scroll panel"><table>
+    <thead><tr><th>action</th><th class="num">n</th><th class="num">share</th><th></th></tr></thead>
+    <tbody>${llmArm.mix.map((mm) => {
+      const share = mm.n / llmArm!.decisions;
+      return `<tr><td class="mono">${esc(mm.action)}</td><td class="num">${mm.n.toLocaleString('en-IN')}</td>
+        <td class="num">${pc(share)}</td>
+        <td style="width:46%"><span class="mixbar"><i style="width:${(share * 100).toFixed(1)}%"></i></span></td></tr>`;
+    }).join('')}</tbody></table></div>
+
+  <div class="callout good">
+    <p><b>Its reasoning was right and its timing was not.</b> The model chose to wait
+    ${pc((llmArm.mix.find((mm) => mm.action === 'wait')?.n ?? 0) / llmArm.decisions)} of the
+    time, giving reasons like <em>"insufficient funds likely temporary; wait before using a
+    retry"</em> — which is the planner's own insight, arrived at independently.</p>
+    <p>What it could not do was turn that instinct into a <em>date</em>. That needs the
+    payday posterior and an expected-value comparison across 21 days and four budget
+    states. So it held its budget until the horizon closed, spending
+    ${llmArm.mix.find((mm) => mm.action === 'retry_debit')?.n ?? 0} re-presentments out of
+    the ${llmArm.records * 3} available to it.</p>
+    <p><b>And zero refusals.</b> It never broke a rule, never over-contacted anybody, never
+    proposed anything a gate had to stop. Perfectly well-behaved, and it never acted at the
+    right moment. The failure mode is over-caution — the opposite of what the greedy arm
+    trains you to expect.</p>
+  </div>` : ''}
+
   <div class="callout">
     <p><b>Read the sample size before the result.</b> This is ${llmArm.records} records, not
     the ${COUNT} everything else on this page uses, because ${llmArm.decisions} model
     decisions is what a free tier affords. It is the same ${llmArm.records} records for all
     four policies, so the comparison is fair; it is simply narrower, and a narrower sample
     means a wider interval than any drawn here.</p>
-    <p>Model: <span class="mono">${esc(llmArm.provider)}</span>. Every answer is cached into
-    the repository, so this table replays with no key and no network.</p>
+    <p>Model: <span class="mono">${esc(llmArm.provider)}</span>, one prompt, no prompt
+    iteration. This is not evidence that language models cannot plan — it is evidence that
+    this planning problem, briefed this way, is one where an unaided model underperforms a
+    fixed schedule. Every decision is written out as a transcript, so the arm replays
+    exactly with no key and no network.</p>
   </div>
 </section>
 

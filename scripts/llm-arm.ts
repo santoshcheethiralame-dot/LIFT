@@ -162,6 +162,11 @@ writeFileSync(
   }, null, 2) + '\n',
 );
 
+// The transcript. Written second and deliberately not conditional on anything,
+// because the previous version claimed in its output that it had written this
+// file while never doing so — a log line is not evidence that work happened.
+writeFileSync(TRAJ_PATH, JSON.stringify(recorded, null, 2) + '\n');
+
 console.log('');
 console.log('  what it chose, across ' + calls + ' decisions');
 for (const [k, v] of Object.entries(mix).sort((a, b) => b[1] - a[1])) {
