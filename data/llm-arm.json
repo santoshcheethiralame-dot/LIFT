@@ -2,23 +2,23 @@
   "seed": 4242,
   "records": 60,
   "provider": "groq:openai/gpt-oss-120b",
-  "decisions": 1168,
+  "decisions": 1166,
   "mix": [
     {
       "action": "wait",
-      "n": 1072
+      "n": 1075
     },
     {
       "action": "retry_debit",
-      "n": 33
-    },
-    {
-      "action": "request_new_mandate",
-      "n": 21
+      "n": 31
     },
     {
       "action": "send_payment_link",
       "n": 20
+    },
+    {
+      "action": "request_new_mandate",
+      "n": 19
     },
     {
       "action": "remind",
@@ -30,7 +30,7 @@
     },
     {
       "action": "give_up",
-      "n": 4
+      "n": 3
     }
   ],
   "rows": [
@@ -82,17 +82,17 @@
     {
       "policy": "llm_agent",
       "n": 60,
-      "recovered": 10,
-      "rateByCount": 0.16666666666666666,
-      "rateByValue": 0.16054697391744746,
+      "recovered": 11,
+      "rateByCount": 0.18333333333333332,
+      "rateByValue": 0.16432008103317294,
       "atRisk": 3949000,
-      "recoveredValue": 634000,
-      "spend": 12500,
+      "recoveredValue": 648900,
+      "spend": 11900,
       "alienated": 4,
       "alienatedValue": 109600,
       "refused": 0,
-      "actions": 96,
-      "netCaused": -961200
+      "actions": 91,
+      "netCaused": -945700
     }
   ]
 }

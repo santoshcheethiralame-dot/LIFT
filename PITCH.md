@@ -182,7 +182,7 @@ npm run batch
 > because a comparison where one side does not know the rules measures the
 > briefing.
 >
-> It came last. Sixteen per cent, below even the rail's fixed schedule.
+> It came last. Eighteen per cent, below even the rail's fixed schedule.
 >
 > But look at *why*, because "the model is bad at this" is the lazy reading and
 > it is not what happened.
@@ -197,7 +197,7 @@ npm run batch
 > What it could not do was turn that into a *date*. That needs the payday
 > posterior and an expected-value comparison across twenty-one days and four
 > budget states. So it waited, and waited, and hit the horizon still holding
-> thirty-three of the hundred and eighty retries it had.
+> thirty-one of the hundred and eighty retries it had.
 >
 > And zero refusals. It never broke a rule. Perfectly well-behaved, and it never
 > acted at the right moment.

@@ -645,13 +645,11 @@ does not know the rules measures the briefing.
     control     31.7%   net   −₹308
     planner     45.0%   net  ₹7,782
     greedy      38.3%   net −₹12,355
-    llm_agent   16.7%   net  −₹9,612
+    llm_agent   18.3%   net  −₹9,457
 
 Last, below even the rail's fixed schedule. But the interesting part is not the
-ranking, it is the mix. Across 1,168 decisions the model chose **wait 92% of the
-time**, and spent 33 re-presentments out of the 180 available to it. Two full
-runs produced the same result to within three rupees, so it is not a fluke of
-one sampling.
+ranking, it is the mix. Across 1,166 decisions the model chose **wait 92.2% of
+the time**, and spent 31 re-presentments out of the 180 available to it.
 
 Its stated reasons are *correct*: "insufficient funds likely temporary; wait
 before using a retry". That is the planner's own insight, arrived at
@@ -692,3 +690,27 @@ means anything to them.
 Second, smaller fault found alongside it: the throttle slept after cache hits
 too, against a remote quota those calls never touched. The comment claimed
 otherwise, which is how it survived review.
+
+## 2026-08-28 — The transcript, and what it exposed about the number
+
+The replay works: 1,166 decisions in seven seconds instead of twenty-five
+minutes, every one of them from the transcript rather than the network.
+
+It also exposed something the request cache had been hiding. Two independent
+live runs of this arm landed at 16.7% and 18.3% — a gap of exactly one record
+out of sixty. The cause is the same forking problem: a transient API failure
+degrades one decision to a wait, and the record's path diverges from there. Not
+model temperature; the calls are made at temperature zero.
+
+So the honest statement is two-part. The arm is *now* exactly reproducible, and
+the published figures are the ones anybody can regenerate. But a live run of a
+tool-calling agent against a rate-limited endpoint is not reproducible by
+default, and anybody reporting one without pinning the trajectory is reporting a
+number they cannot get back.
+
+One more thing worth recording, because it is the same mistake twice. The script
+printed "written to data/llm-traj.json" while never writing it — an earlier
+patch had silently failed to apply and I read the log line instead of the
+filesystem. That is the second time this session a success message stood in for
+evidence; the first was a heredoc that reported success and left `run.ts`
+untouched. A log line is a claim about work, not proof of it.

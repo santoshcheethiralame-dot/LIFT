@@ -412,21 +412,21 @@ policy       recovered   by value   spent   walked  refused   net caused
 control         31.7%      37.3%     ₹308      0        0        −₹308
 planner         45.0%      57.5%     ₹210      0        0       ₹7,782
 greedy          38.3%      38.2%     ₹470     19      527     −₹12,355
-llm_agent       16.7%      16.1%     ₹125      4        0      −₹9,612
+llm_agent       18.3%      16.4%     ₹119      4        0      −₹9,457
 ```
 
 **The model came last, below even the rail's fixed schedule.** But "the model is
 bad at this" is the lazy reading and it is not what happened. Here is what it
-actually chose, across 1,168 decisions:
+actually chose, across 1,166 decisions:
 
 ```
-wait                        1072   91.8%
-retry_debit                   33    2.8%
-request_new_mandate           21    1.8%
+wait                        1075   92.2%
+retry_debit                   31    2.7%
 send_payment_link             20    1.7%
+request_new_mandate           19    1.6%
 remind                        12    1.0%
 request_instrument_update      6    0.5%
-give_up                        4    0.3%
+give_up                        3    0.3%
 ```
 
 And its own stated reasons for waiting:
@@ -439,7 +439,7 @@ burn a retry on a balance that has not been topped up yet. The model knew what
 kind of thing was going on. What it could not do was turn that instinct into a
 *date*, because that needs the payday posterior and an expected-value comparison
 across 21 days and four budget states. So it waited, and waited, and reached the
-horizon still holding most of its budget: 33 re-presentments spent out of 180
+horizon still holding most of its budget: 31 re-presentments spent out of 180
 available.
 
 It also produced **zero refusals**. It never broke a rule, never over-contacted
@@ -459,7 +459,15 @@ schedule — and that the failure mode is over-caution rather than recklessness,
 which is the opposite of what the greedy arm suggests to expect.
 
 Every decision is written to `data/llm-traj.json` as a transcript, so the whole
-arm replays exactly with no key and no network.
+arm replays exactly with no key and no network — 1,166 decisions in seven
+seconds rather than twenty-five minutes.
+
+One honest note on variance. Before that transcript existed, two independent
+live runs of this arm landed at 16.7% and 18.3%. That gap is one record out of
+sixty, and it is not model temperature — the calls are made at zero. It is a
+transient API failure degrading one decision to a wait and forking the record's
+path from there. The transcript removes it: the arm is now exactly reproducible,
+and the figures above are the ones anybody can regenerate.
 
 ---
 

@@ -1,0 +1,4786 @@
+{
+  "atr_4242000000": [
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait for balance to clear before retry"
+    },
+    {
+      "kind": null,
+      "because": "allow time for the insufficient funds issue to resolve before retrying"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; give time for balance to clear before retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; waiting lets balance recover before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely a short balance; waiting lets the block lift before consuming a retry"
+    },
+    {
+      "kind": null,
+      "because": "insufficient funds likely temporary, wait for balance to clear"
+    },
+    {
+      "kind": null,
+      "because": "insufficient funds likely temporary"
+    },
+    {
+      "kind": null,
+      "because": "Allow time for funds to arrive before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; waiting may let balance clear before retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait for balance to clear before retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely a short‑balance block; waiting preserves retries until the customer's balance clears"
+    },
+    {
+      "kind": "send_payment_link",
+      "because": "Insufficient funds; offer a one‑off link to collect payment via another rail"
+    },
+    {
+      "kind": null,
+      "because": "Need to avoid contacting too soon and allow balance to replenish before retry"
+    },
+    {
+      "kind": null,
+      "because": "Cannot contact yet and need to allow possible balance block to lift before retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; conserve retries for later attempts"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "send_payment_link",
+      "because": "Insufficient funds; use a one‑off link to collect now before window closes"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely persist until salary; wait to retry closer to payday"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000001": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Allow time for funds to clear before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "balance may clear soon, preserve retries"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely a temporary short balance; wait for funds before retrying"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely short‑balance; waiting may let funds arrive before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "remind",
+      "because": "Insufficient funds likely short‑balance; nudge them to add money before retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Can't contact yet and retry may still fail; wait for balance to clear"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model did not return JSON; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely clear after salary on day 19; waiting preserves retries for when block lifts"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "remind",
+      "because": "insufficient funds may clear; nudge before final retry"
+    }
+  ],
+  "atr_4242000002": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Give the block a chance to lift before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Allow possible block to lift before consuming a retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Likely a temporary block; waiting may let balance clear before retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "request_instrument_update",
+      "because": "Card likely blocked; need fresh card before retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Try to capture now before contacting, using a retry while block may have lifted"
+    }
+  ],
+  "atr_4242000003": [
+    {
+      "kind": null,
+      "because": "allow short balance to clear before retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "allow short‑balance block to lift before retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "send_payment_link",
+      "because": "Insufficient funds; request immediate payment via link before retries expire"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; waiting avoids premature retries or contacts."
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely short; wait for balance to clear and respect contact gap"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; conserve retries and contact for later"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely to clear later; preserve retries and contacts"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "insufficient funds may clear soon, preserve retries for later attempts"
+    },
+    {
+      "kind": null,
+      "because": "Give the customer time to clear insufficient funds before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "insufficient funds likely to clear near salary day"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "balance likely to clear with salary tomorrow, so retry after block lifts"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000004": [
+    {
+      "kind": null,
+      "because": "Give the block time to lift before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Give the block time to lift before using a limited retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "remind",
+      "because": "nudge the customer to check funds before retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Attempt capture now; block may have lifted and retries are still available"
+    },
+    {
+      "kind": "remind",
+      "because": "Prompt the customer to ensure funds before consuming limited retries"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "await likely salary credit on day 11 before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Retry now; block may have lifted and we have retries left"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Last attempt was DO_NOT_HONOUR; use final retry now hoping block lifts"
+    },
+    {
+      "kind": "request_new_mandate",
+      "because": "No retries left; need a fresh mandate to recover payment"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "request_new_mandate",
+      "because": "No retries left; need a fresh mandate to recover payment"
+    },
+    {
+      "kind": "give_up",
+      "because": "No retries or contacts left; cannot recover payment"
+    }
+  ],
+  "atr_4242000005": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "allow short balance to clear before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "insufficient funds likely to clear soon, preserve retries"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait before retrying"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait for balance to clear before retry"
+    },
+    {
+      "kind": null,
+      "because": "balance likely to clear soon, preserve retries"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely to clear later; preserve retries"
+    },
+    {
+      "kind": null,
+      "because": "allow short‑balance block to lift before retrying"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "insufficient funds likely short‑balance; waiting lets it clear before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Give the customer time to replenish funds before using a limited retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "send_payment_link",
+      "because": "Insufficient funds; ask them to pay via a one‑off link before retries run out"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "send_payment_link",
+      "because": "bypass blocked UPI mandate and capture payment before deadline"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000006": [
+    {
+      "kind": null,
+      "because": "allow short balance to clear before retry"
+    },
+    {
+      "kind": null,
+      "because": "allow time for the customer's balance to clear before retrying"
+    },
+    {
+      "kind": null,
+      "because": "allow time for insufficient funds to clear before retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely to clear soon; wait before using retries"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely a short balance; waiting may let funds arrive before using retries"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; waiting lets balance recover before retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait before consuming retries"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely a short balance; waiting may let it clear before retry"
+    },
+    {
+      "kind": null,
+      "because": "allow short balance to clear before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "remind",
+      "because": "Insufficient funds likely temporary; prompt customer to add money before retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; waiting may let balance clear before retry"
+    },
+    {
+      "kind": "send_payment_link",
+      "because": "Insufficient funds; give customer an alternate way to pay before retries run out"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "send_payment_link",
+      "because": "customer likely lacks funds; a payment link provides an alternative payment method without consuming retries"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Last chance to capture before window closes"
+    }
+  ],
+  "atr_4242000007": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "request_new_mandate",
+      "because": "authentication failure likely means the mandate is dead, so request a fresh one"
+    },
+    {
+      "kind": null,
+      "because": "avoid contacting too soon and preserve retries while block may lift"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Attempt recovery now as authentication block may lift quickly"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "request_new_mandate",
+      "because": "authentication failures likely blocked the mandate; a fresh mandate is needed"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "need to respect 3‑day gap before contacting and preserve retries"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "request_new_mandate",
+      "because": "authentication failures suggest the current mandate is blocked; need fresh authorization"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Retry now; block may have lifted and we have retries left"
+    },
+    {
+      "kind": "request_new_mandate",
+      "because": "Authentication failures suggest the mandate is dead; need fresh authorization"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "last retry left, attempt to recover before period ends"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "give_up",
+      "because": "No retries or contacts remain; cannot recover payment"
+    }
+  ],
+  "atr_4242000008": [
+    {
+      "kind": null,
+      "because": "Give the block a chance to lift before using a retry or contacting the customer"
+    },
+    {
+      "kind": null,
+      "because": "Give the block a chance to lift before using a retry or contacting the customer"
+    },
+    {
+      "kind": null,
+      "because": "Give the block time to lift before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Give the card block a chance to lift before using retries or contacting the customer"
+    },
+    {
+      "kind": "request_instrument_update",
+      "because": "First contact to resolve possible card issue after DO_NOT_HONOUR"
+    },
+    {
+      "kind": null,
+      "because": "avoid premature retry; need to space contacts"
+    },
+    {
+      "kind": null,
+      "because": "Cannot contact yet; waiting may let the block lift before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "remind",
+      "because": "Prompt them to ensure funds before retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Attempt capture now; DO_NOT_HONOUR may clear soon and we have retries left"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Attempt another debit while retries remain, hoping the block lifts"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "send_payment_link",
+      "because": "Alternative rail may succeed while retry limit is low"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Preserve the final retry for a later day when the block may have lifted"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "request_new_mandate",
+      "because": "Multiple DO_NOT_HONOUR declines suggest the mandate is dead; use last contact to get fresh authorization"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "One retry remains; attempt to capture if block has lifted."
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000009": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "request_new_mandate",
+      "because": "Mandate expired; only a fresh mandate can succeed"
+    }
+  ],
+  "atr_4242000010": [
+    {
+      "kind": null,
+      "because": "Insufficient funds likely short; give time for balance to clear before retry"
+    },
+    {
+      "kind": null,
+      "because": "allow short balance to clear before retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait for balance to clear before retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely to clear; wait before retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely a short balance; wait before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; waiting lets balance recover before using retries"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait for balance to clear before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds may clear soon; waiting preserves retries for later attempts"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait for balance to clear before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely short balance; wait for funds to arrive before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely a short balance; waiting lets the block lift before retrying"
+    },
+    {
+      "kind": null,
+      "because": "Give time for balance to clear before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "allow time for the insufficient funds to clear before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "insufficient funds likely to clear later"
+    },
+    {
+      "kind": null,
+      "because": "allow time for balance to replenish before consuming a retry"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Attempt capture before deadline while balance may have cleared"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "send_payment_link",
+      "because": "Insufficient funds likely persist; a one‑off link gives immediate payment chance"
+    },
+    {
+      "kind": null,
+      "because": "Cannot contact today; give time for funds to clear before using remaining retries"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000011": [
+    {
+      "kind": null,
+      "because": "Give the customer time for funds to arrive before retrying the debit"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; waiting may let balance clear before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait for balance to clear before retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait for balance to clear before retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait for balance to clear before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait for salary before retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely short; wait for balance to clear before retrying"
+    },
+    {
+      "kind": "send_payment_link",
+      "because": "Insufficient funds; give customer an alternate payment option now"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds may clear later; cannot contact yet and want to preserve retries"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; waiting preserves retries for when balance clears"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; waiting may let the balance clear before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Attempt capture now; insufficient funds may have cleared since original attempt"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "send_payment_link",
+      "because": "Provide an immediate alternative before retries expire"
+    },
+    {
+      "kind": null,
+      "because": "avoid premature retry and respect contact gap while hoping funds clear"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000012": [
+    {
+      "kind": null,
+      "because": "Insufficient funds likely short; wait for balance to clear before retrying"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely a short balance; waiting preserves retries for when funds arrive"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait for balance to clear before retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely a short balance; waiting preserves retries until funds arrive"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely clear later; wait for salary before retry"
+    },
+    {
+      "kind": null,
+      "because": "insufficient funds likely to clear soon"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely due to low balance; salary arrives around day 20, so wait before retrying"
+    },
+    {
+      "kind": null,
+      "because": "Balance likely low now; wait for salary before retrying"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "insufficient funds likely temporary until salary arrives"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait for balance to clear before using retries"
+    },
+    {
+      "kind": null,
+      "because": "Balance likely low now; waiting preserves retries for when funds arrive"
+    },
+    {
+      "kind": null,
+      "because": "await salary credit before retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely to clear after salary; wait for balance before retry"
+    },
+    {
+      "kind": null,
+      "because": "balance likely to clear before next retry"
+    },
+    {
+      "kind": null,
+      "because": "Balance likely clears after salary around day 20; waiting preserves retries for when funds are available"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely to clear after salary lands around day 20; waiting preserves retries"
+    },
+    {
+      "kind": null,
+      "because": "balance likely clears by next day"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Balance likely cleared; retry now before final day"
+    }
+  ],
+  "atr_4242000013": [
+    {
+      "kind": null,
+      "because": "Payment limit likely temporary; waiting preserves retries for when block lifts"
+    },
+    {
+      "kind": null,
+      "because": "payment limit likely temporary, wait for block to lift"
+    },
+    {
+      "kind": null,
+      "because": "Payment limit likely temporary; waiting may let the block lift before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Payment limit likely temporary; waiting may let the block lift before retrying"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Payment limit likely temporary; waiting lets the block lift before retrying"
+    },
+    {
+      "kind": null,
+      "because": "Payment limit likely temporary; wait for limit to reset before retrying"
+    },
+    {
+      "kind": null,
+      "because": "Give the payment limit block time to lift before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Payment limit likely due to temporary block; waiting may let it lift before using retries"
+    },
+    {
+      "kind": null,
+      "because": "Payment limit likely temporary; waiting may let block lift while preserving retries and contacts"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "send_payment_link",
+      "because": "bypass card limit"
+    },
+    {
+      "kind": null,
+      "because": "block may lift soon; preserve retries"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Payment limit likely temporary; waiting preserves retries for when the block lifts"
+    },
+    {
+      "kind": null,
+      "because": "Allow the payment limit block to lift before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Try to capture before deadline; limit may lift soon"
+    },
+    {
+      "kind": "send_payment_link",
+      "because": "limit exceeded, need an alternative rail to capture payment before due date"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Last chance to use remaining retries before deadline"
+    }
+  ],
+  "atr_4242000014": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait before using retries"
+    },
+    {
+      "kind": null,
+      "because": "Give the customer time to replenish funds before retrying"
+    },
+    {
+      "kind": null,
+      "because": "insufficient funds may clear soon, preserve retries"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Allow time for funds to arrive before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "allow short‑balance block to lift before retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; waiting for balance to clear before retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait before retrying"
+    },
+    {
+      "kind": null,
+      "because": "allow short‑balance block to lift before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait to preserve retries"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Allow time for funds to arrive before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Allow time for funds to clear before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Balance likely short; waiting preserves retries for when funds clear"
+    },
+    {
+      "kind": "remind",
+      "because": "insufficient funds may clear after they add money"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000015": [
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait before retrying"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; waiting may let balance clear before retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait before retry"
+    },
+    {
+      "kind": null,
+      "because": "Give the customer time to resolve insufficient funds before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait before using a retry"
+    },
+    {
+      "kind": "remind",
+      "because": "Insufficient funds likely temporary; a nudge may prompt the customer to add money before retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely clear later; wait before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait for salary before retrying"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely clear with next salary; wait to retry after block lifts"
+    },
+    {
+      "kind": null,
+      "because": "Preserve retries while the insufficient funds block may lift soon"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "give the short‑balance block time to lift before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "preserve retries while short‑balance block likely lifts soon"
+    },
+    {
+      "kind": "remind",
+      "because": "Prompt the customer to add funds so the next retry can succeed"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Try to capture now before funds potentially clear, using a remaining retry"
+    }
+  ],
+  "atr_4242000016": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "allow potential block to lift before using retries or contacting"
+    },
+    {
+      "kind": null,
+      "because": "Give the block time to lift before retrying"
+    },
+    {
+      "kind": null,
+      "because": "Allow possible short‑balance or bank block to clear before using a retry"
+    },
+    {
+      "kind": "request_instrument_update",
+      "because": "DO_NOT_HONOUR suggests a card issue; ask the customer to update their card early"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Attempt capture now; DO_NOT_HONOUR may be temporary and we have retries left"
+    }
+  ],
+  "atr_4242000017": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely temporary; wait before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable is likely temporary; waiting may let the block lift before retrying"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely temporary; wait for block to lift before retry"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely clears soon; waiting avoids using a retry prematurely"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely temporary; wait before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely clears soon; waiting preserves retries"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Issuer unavailable likely temporary; retry now before deadline"
+    }
+  ],
+  "atr_4242000018": [
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely temporary; wait for block to lift before using retries"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely temporary; wait for block to lift before retry"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely temporary; wait before retrying"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely clears soon; waiting preserves retries for when block lifts"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely temporary; wait before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely clears soon; wait before retrying"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely temporary; waiting lets block lift before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely temporary; waiting may let the block lift before retrying"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely temporary; waiting lets block lift before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely temporary; waiting may let the block lift before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely temporary; wait for block to lift before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely temporary; wait to see if block lifts before using a retry"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Issuer unavailable likely temporary; retry now to capture after block lifts"
+    }
+  ],
+  "atr_4242000019": [
+    {
+      "kind": null,
+      "because": "ISSUER_UNAVAILABLE likely temporary; wait to see if block lifts before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely temporary; conserve retries for later attempts"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely clears soon; waiting preserves retries for when the block lifts"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely clears soon; waiting preserves retries"
+    },
+    {
+      "kind": null,
+      "because": "Allow issuer issue to clear before consuming a retry"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely temporary; waiting may let block lift before using retries"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely clears soon; waiting preserves retries for later attempts"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Issuer likely temporary; retry now before exhausting retries"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Issuer unavailable is likely temporary; retry now before retries run out"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "One retry remains; issuer issue may resolve quickly, so attempt now before contacting"
+    },
+    {
+      "kind": "send_payment_link",
+      "because": "No retries left; need a fresh collection method to recover payment"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "No retries left and cannot contact until day 13, so must wait"
+    },
+    {
+      "kind": "request_new_mandate",
+      "because": "No retries left; need fresh mandate to recover payment"
+    },
+    {
+      "kind": null,
+      "because": "No retries left and cannot contact until day 16"
+    },
+    {
+      "kind": null,
+      "because": "No retries left and cannot contact the customer until day 16"
+    },
+    {
+      "kind": "send_payment_link",
+      "because": "No retries left; use a one‑off link to collect payment before deadline"
+    },
+    {
+      "kind": null,
+      "because": "No retries left and contact not allowed until day 19"
+    },
+    {
+      "kind": null,
+      "because": "No retries left and cannot contact today; preserve the final contact for a later day"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "send_payment_link",
+      "because": "No retries left; use one-off link to collect payment now"
+    }
+  ],
+  "atr_4242000020": [
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; give time for balance to clear before retry"
+    },
+    {
+      "kind": null,
+      "because": "allow time for funds to clear before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; waiting may let balance clear before retry"
+    },
+    {
+      "kind": null,
+      "because": "Allow time for funds to replenish before consuming a retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; waiting lets balance recover before retry"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely to clear soon; wait before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Balance may clear soon; preserve retries and contacts"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; wait for balance to clear before retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely temporary; waiting preserves retries for when balance clears"
+    },
+    {
+      "kind": null,
+      "because": "Allow the insufficient funds block to lift before consuming a retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "remind",
+      "because": "Prompt them to add funds before we use a retry"
+    },
+    {
+      "kind": null,
+      "because": "balance may clear before retry"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Attempt capture now; insufficient funds may have cleared"
+    },
+    {
+      "kind": "send_payment_link",
+      "because": "Insufficient funds likely persist; use a fresh payment link to let the customer pay via another rail before retries run out"
+    },
+    {
+      "kind": null,
+      "because": "Give the customer time for funds to arrive before using limited retries"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "send_payment_link",
+      "because": "Insufficient funds; use a one‑off link to get payment now"
+    }
+  ],
+  "atr_4242000021": [
+    {
+      "kind": "request_instrument_update",
+      "because": "Card likely declined; ask to update card details before using retries"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000022": [
+    {
+      "kind": null,
+      "because": "Payment limit likely lifts soon; wait before retrying"
+    },
+    {
+      "kind": null,
+      "because": "limit likely temporary; wait for it to lift before retry"
+    },
+    {
+      "kind": null,
+      "because": "Payment limit likely resets soon; preserve retries for later attempts"
+    },
+    {
+      "kind": null,
+      "because": "Payment limit likely temporary; wait for block to lift before retrying"
+    },
+    {
+      "kind": null,
+      "because": "Payment limit likely lifts soon; waiting avoids another failed retry"
+    },
+    {
+      "kind": null,
+      "because": "Payment limit block likely lifts soon; waiting preserves retries for when it clears"
+    },
+    {
+      "kind": null,
+      "because": "Payment limit likely resets tomorrow; waiting avoids wasting a retry."
+    },
+    {
+      "kind": null,
+      "because": "Payment limit likely a temporary block; waiting lets it lift before retrying"
+    },
+    {
+      "kind": null,
+      "because": "Payment limit likely temporary; waiting lets the limit reset while preserving retries"
+    },
+    {
+      "kind": null,
+      "because": "Payment limit likely resets tomorrow; waiting avoids wasting a retry."
+    },
+    {
+      "kind": null,
+      "because": "Payment limit likely a temporary block; waiting may let it lift before retry"
+    },
+    {
+      "kind": null,
+      "because": "Payment limit likely a temporary block; waiting preserves retries for when the block lifts"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Likely a temporary limit block; waiting may let it lift before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Payment limit likely temporary; waiting lets the block lift before using a retry"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Attempt to capture before the 21‑day window closes"
+    },
+    {
+      "kind": "send_payment_link",
+      "because": "Payment limit likely still active; a fresh link on another rail can collect now"
+    },
+    {
+      "kind": null,
+      "because": "limit likely lifts tomorrow, preserve retries"
+    }
+  ],
+  "atr_4242000023": [
+    {
+      "kind": null,
+      "because": "Give the block time to lift before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "Give the block a chance to lift before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "likely a temporary block; conserve retries for later attempts"
+    },
+    {
+      "kind": null,
+      "because": "Allow possible short‑balance block to clear before retrying"
+    },
+    {
+      "kind": null,
+      "because": "Likely a temporary block; give time before retry"
+    },
+    {
+      "kind": "request_instrument_update",
+      "because": "Card declined; ask for updated card before using retries"
+    },
+    {
+      "kind": null,
+      "because": "cannot contact today; waiting may allow short‑balance block to lift before retry"
+    },
+    {
+      "kind": null,
+      "because": "Need to let possible block lift before retry; cannot contact today"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "DO_NOT_HONOUR often clears quickly; retry now before retries run out"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Attempt another debit while retries remain; block may have lifted"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "last retry available; try to capture now before requesting new mandate"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "request_new_mandate",
+      "because": "no retries left; need fresh mandate to recover payment"
+    },
+    {
+      "kind": null,
+      "because": "no retries left and must wait 3 days before next customer contact"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "request_new_mandate",
+      "because": "No retries left; need fresh mandate to recover payment"
+    },
+    {
+      "kind": "give_up",
+      "because": "No retries left and cannot contact the customer before deadline"
+    }
+  ],
+  "atr_4242000024": [
+    {
+      "kind": "request_new_mandate",
+      "because": "Auth failure suggests mandate issue; need fresh authorization"
+    },
+    {
+      "kind": null,
+      "because": "Allow potential block to lift before using limited retries"
+    },
+    {
+      "kind": null,
+      "because": "Cannot contact yet; waiting may let authentication block lift before retry"
+    },
+    {
+      "kind": null,
+      "because": "Allow possible block to lift before using a retry"
+    },
+    {
+      "kind": "request_new_mandate",
+      "because": "Auth failure likely dead mandate; need fresh authorization"
+    },
+    {
+      "kind": null,
+      "because": "Give the authentication block time to lift before retrying; cannot contact the customer yet"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Use a retry now while still have attempts before contacting limit"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Attempt to capture now; block may have lifted and retries remain"
+    }
+  ],
+  "atr_4242000025": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000026": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Payment limit likely temporary; waiting may let block lift before retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Payment limit likely temporary; waiting lets the block lift before retrying"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Payment limit likely temporary; waiting lets it lift before using a retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000027": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "remind",
+      "because": "Payment limit likely temporary; a nudge may prompt them to ensure funds/limit is cleared"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000028": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000029": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000030": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "retry_debit",
+      "because": "Try to capture before deadline while block may have lifted"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000031": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000032": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000033": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "request_new_mandate",
+      "because": "Mandate expired; only a fresh mandate can succeed"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000034": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "request_new_mandate",
+      "because": "Mandate expired; only a fresh mandate can succeed"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000035": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000036": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000037": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000038": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "request_new_mandate",
+      "because": "Mandate expired; need fresh authorization"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000039": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely clear soon; waiting preserves retries for when balance is available"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000040": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000041": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000042": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000043": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Issuer unavailable likely temporary; waiting preserves retries until block lifts"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000044": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "request_instrument_update",
+      "because": "Card likely blocked; need fresh card info before retrying"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "request_new_mandate",
+      "because": "DO_NOT_HONOUR suggests the mandate may be dead; a fresh mandate is needed"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000045": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000046": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000047": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000048": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000049": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Payment limit likely temporary; waiting lets the block lift before retrying"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000050": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "remind",
+      "because": "Prompt them to ensure sufficient balance before retry"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "Insufficient funds likely persist; waiting preserves retries for when balance clears"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000051": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000052": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "request_new_mandate",
+      "because": "Mandate expired; only a fresh mandate can recover the payment"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000053": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000054": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000055": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "request_new_mandate",
+      "because": "Auth failure suggests dead mandate; need fresh authorization"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000056": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": "send_payment_link",
+      "because": "Offer immediate payment while awaiting fund availability"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000057": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000058": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ],
+  "atr_4242000059": [
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    },
+    {
+      "kind": null,
+      "because": "the model could not be reached; waited"
+    }
+  ]
+}

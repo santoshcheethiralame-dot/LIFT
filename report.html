@@ -983,10 +983,10 @@ nav a{position:relative}
       <rect x="176.6" y="144" width="244.0" height="22" rx="3"
         class="pol-bar neg"/>
     </g><text x="124" y="160" class="pol-name" text-anchor="end">greedy</text><text x="431.6" y="160" class="pol-fig" text-anchor="start">−₹12,355</text><g class="pol-row" style="--i:3;--org:100%"
-      data-tip="llm_agent · recovered 16.1% by value · 96 actions · 0 refused · 4 walked">
-      <rect x="230.8" y="190" width="189.8" height="22" rx="3"
+      data-tip="llm_agent · recovered 16.4% by value · 91 actions · 0 refused · 4 walked">
+      <rect x="233.8" y="190" width="186.8" height="22" rx="3"
         class="pol-bar neg"/>
-    </g><text x="124" y="206" class="pol-name" text-anchor="end">llm agent</text><text x="219.8" y="206" class="pol-fig" text-anchor="end">−₹9,612</text></svg></div>
+    </g><text x="124" y="206" class="pol-name" text-anchor="end">llm agent</text><text x="222.8" y="206" class="pol-fig" text-anchor="end">−₹9,457</text></svg></div>
 
   <div class="scroll panel" style="margin-top:20px"><table>
     <thead><tr><th>policy</th><th class="num">recovered</th><th class="num">by value</th>
@@ -1011,43 +1011,43 @@ nav a{position:relative}
       <td class="num">527</td>
       <td class="num">19</td>
       <td class="num"><b>−₹12,355</b></td></tr><tr><td><b>llm agent</b></td>
-      <td class="num">16.7%</td>
-      <td class="num">16.1%</td>
-      <td class="num">96</td>
+      <td class="num">18.3%</td>
+      <td class="num">16.4%</td>
+      <td class="num">91</td>
       <td class="num">0</td>
       <td class="num">4</td>
-      <td class="num"><b>−₹9,612</b></td></tr></tbody></table></div>
+      <td class="num"><b>−₹9,457</b></td></tr></tbody></table></div>
 
   <h3 style="margin:30px 0 8px;font-size:1.05rem">What it actually chose</h3>
   <p class="lede">The ranking is the less interesting half. This is the mix across
-  1,168 decisions.</p>
+  1,166 decisions.</p>
   <div class="scroll panel"><table>
     <thead><tr><th>action</th><th class="num">n</th><th class="num">share</th><th></th></tr></thead>
-    <tbody><tr><td class="mono">wait</td><td class="num">1,072</td>
-        <td class="num">91.8%</td>
-        <td style="width:46%"><span class="mixbar"><i style="width:91.8%"></i></span></td></tr><tr><td class="mono">retry_debit</td><td class="num">33</td>
-        <td class="num">2.8%</td>
-        <td style="width:46%"><span class="mixbar"><i style="width:2.8%"></i></span></td></tr><tr><td class="mono">request_new_mandate</td><td class="num">21</td>
-        <td class="num">1.8%</td>
-        <td style="width:46%"><span class="mixbar"><i style="width:1.8%"></i></span></td></tr><tr><td class="mono">send_payment_link</td><td class="num">20</td>
+    <tbody><tr><td class="mono">wait</td><td class="num">1,075</td>
+        <td class="num">92.2%</td>
+        <td style="width:46%"><span class="mixbar"><i style="width:92.2%"></i></span></td></tr><tr><td class="mono">retry_debit</td><td class="num">31</td>
+        <td class="num">2.7%</td>
+        <td style="width:46%"><span class="mixbar"><i style="width:2.7%"></i></span></td></tr><tr><td class="mono">send_payment_link</td><td class="num">20</td>
         <td class="num">1.7%</td>
-        <td style="width:46%"><span class="mixbar"><i style="width:1.7%"></i></span></td></tr><tr><td class="mono">remind</td><td class="num">12</td>
+        <td style="width:46%"><span class="mixbar"><i style="width:1.7%"></i></span></td></tr><tr><td class="mono">request_new_mandate</td><td class="num">19</td>
+        <td class="num">1.6%</td>
+        <td style="width:46%"><span class="mixbar"><i style="width:1.6%"></i></span></td></tr><tr><td class="mono">remind</td><td class="num">12</td>
         <td class="num">1.0%</td>
         <td style="width:46%"><span class="mixbar"><i style="width:1.0%"></i></span></td></tr><tr><td class="mono">request_instrument_update</td><td class="num">6</td>
         <td class="num">0.5%</td>
-        <td style="width:46%"><span class="mixbar"><i style="width:0.5%"></i></span></td></tr><tr><td class="mono">give_up</td><td class="num">4</td>
+        <td style="width:46%"><span class="mixbar"><i style="width:0.5%"></i></span></td></tr><tr><td class="mono">give_up</td><td class="num">3</td>
         <td class="num">0.3%</td>
         <td style="width:46%"><span class="mixbar"><i style="width:0.3%"></i></span></td></tr></tbody></table></div>
 
   <div class="callout good">
     <p><b>Its reasoning was right and its timing was not.</b> The model chose to wait
-    91.8% of the
+    92.2% of the
     time, giving reasons like <em>"insufficient funds likely temporary; wait before using a
     retry"</em> — which is the planner's own insight, arrived at independently.</p>
     <p>What it could not do was turn that instinct into a <em>date</em>. That needs the
     payday posterior and an expected-value comparison across 21 days and four budget
     states. So it held its budget until the horizon closed, spending
-    33 re-presentments out of
+    31 re-presentments out of
     the 180 available to it.</p>
     <p><b>And zero refusals.</b> It never broke a rule, never over-contacted anybody, never
     proposed anything a gate had to stop. Perfectly well-behaved, and it never acted at the
@@ -1057,7 +1057,7 @@ nav a{position:relative}
 
   <div class="callout">
     <p><b>Read the sample size before the result.</b> This is 60 records, not
-    the 400 everything else on this page uses, because 1168 model
+    the 400 everything else on this page uses, because 1166 model
     decisions is what a free tier affords. It is the same 60 records for all
     four policies, so the comparison is fair; it is simply narrower, and a narrower sample
     means a wider interval than any drawn here.</p>
